@@ -1,0 +1,2098 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VAULTX FINANCE — Nocturne Dashboard</title>
+
+  <!-- Critical Inline First-Paint Styles (Prevents Blank White Flash) -->
+  <style>
+    html, body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      background-color: #000000;
+      color: #E9E2FF;
+      font-family: 'Dafora', 'Madiosa', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    html:not(.dark), html:not(.dark) body {
+      background-color: #F6F7FB;
+      color: #09090B;
+    }
+  </style>
+
+  <!-- Editorial & Geometric Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      window.tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              editorial: ['"Loreal Shilone Serif"', '"Galcia Rechas"', '"Morika"', '"Cormorant Garamond"', '"Cinzel"', 'serif'],
+              sans: ['"Dafora"', '"Madiosa"', '"Plus Jakarta Sans"', '"Space Grotesk"', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace'],
+            },
+            colors: {
+              vaultx: {
+                black: '#000000',
+                graphite: '#0F0F14',
+                midnight: '#4B2FA8',
+                violet: '#7D39EB',
+                glow: '#7C5CFF',
+                lavender: '#E9E2FF',
+                lime: '#C6FF33',
+              }
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    @font-face { font-family: 'Morika'; src: local('Morika'), url('Morika.ttf') format('truetype'); font-display: swap; }
+    @font-face { font-family: 'Dafora'; src: local('Dafora'), url('Dafora.ttf') format('truetype'); font-display: swap; }
+    @font-face { font-family: 'Loreal Shilone Serif'; src: local('Loreal Shilone Serif'), url('Loreal Shilone Serif.ttf') format('truetype'); font-display: swap; }
+    @font-face { font-family: 'Galcia Rechas'; src: local('Galcia Rechas'), url('Galcia Rechas.ttf') format('truetype'); font-display: swap; }
+    @font-face { font-family: 'Madiosa'; src: local('Madiosa'), url('Madiosa.ttf') format('truetype'); font-display: swap; }
+
+    .font-constantia {
+      font-family: 'Constantia', 'Georgia', 'Times New Roman', serif;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
+    }
+
+    :root {
+      --card-bg: #FFFFFF;
+      --card-border: rgba(9, 9, 11, 0.08);
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(9, 9, 11, 0.1);
+      --text-muted: #64748B;
+    }
+
+    html.dark {
+      --card-bg: #0F0F14;
+      --card-border: rgba(124, 92, 255, 0.22);
+      --glass-bg: rgba(15, 15, 20, 0.78);
+      --glass-border: rgba(124, 92, 255, 0.3);
+      --text-muted: #94A3B8;
+    }
+
+    body {
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Violet & VectorShift Diagonal Silk Aurora Background */
+    .aurora-bg {
+      background:
+        radial-gradient(ellipse 52% 68% at 6% 42%, rgba(124, 92, 255, 0.56) 0%, rgba(75, 47, 168, 0.28) 42%, transparent 74%),
+        radial-gradient(ellipse 46% 52% at 88% 72%, rgba(125, 57, 235, 0.28) 0%, transparent 68%),
+        linear-gradient(
+          132deg,
+          rgba(0, 0, 0, 0.96) 0%,
+          rgba(75, 47, 168, 0.42) 18%,
+          rgba(10, 6, 22, 0.94) 34%,
+          rgba(125, 57, 235, 0.48) 52%,
+          rgba(8, 5, 18, 0.96) 68%,
+          rgba(124, 92, 255, 0.36) 85%,
+          rgba(0, 0, 0, 0.98) 100%
+        ),
+        #000000;
+      background-size: 135% 135%;
+      animation: silkWaveDrift 14s ease-in-out infinite alternate;
+    }
+
+    html:not(.dark) .aurora-bg {
+      background:
+        radial-gradient(ellipse 50% 65% at 8% 35%, rgba(125, 57, 235, 0.18) 0%, transparent 65%),
+        radial-gradient(ellipse 45% 50% at 92% 75%, rgba(198, 255, 51, 0.24) 0%, transparent 65%),
+        linear-gradient(132deg, #FFFFFF 0%, rgba(233, 226, 255, 0.55) 38%, #F8F9FC 68%, rgba(233, 226, 255, 0.42) 100%);
+    }
+
+    @keyframes silkWaveDrift {
+      0% { background-position: 0% 15%; }
+      100% { background-position: 100% 85%; }
+    }
+
+    /* Bento & Frosted Glass Surfaces */
+    .bento-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 1.75rem;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    html.dark .bento-card:hover {
+      border-color: rgba(124, 92, 255, 0.48);
+      box-shadow: 0 12px 36px -12px rgba(124, 92, 255, 0.25);
+    }
+
+    .glass-frosted {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--glass-border);
+    }
+
+    /* Border Glow & Prismatic Ripple */
+    .border-glow-pill {
+      position: relative;
+      overflow: hidden;
+    }
+    .border-glow-pill::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 9999px;
+      padding: 2px;
+      background: linear-gradient(90deg, #7D39EB, #C6FF33, #7C5CFF, #7D39EB);
+      background-size: 250% 100%;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: borderSweep 3.5s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes borderSweep {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 250% 50%; }
+    }
+
+    .prismatic-btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+    .prismatic-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Wallet Fan-Out Stack */
+    .wallet-stack-container {
+      position: relative;
+      height: 198px;
+      perspective: 900px;
+    }
+    .wallet-stack-item {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-radius: 1.25rem;
+      padding: 0.9rem 1.1rem;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .wallet-stack-item[data-idx="0"] { top: 0px; z-index: 1; transform: scale(0.92); }
+    .wallet-stack-item[data-idx="1"] { top: 26px; z-index: 2; transform: scale(0.95); }
+    .wallet-stack-item[data-idx="2"] { top: 52px; z-index: 3; transform: scale(0.98); }
+    .wallet-stack-item[data-idx="3"] { top: 78px; z-index: 4; transform: scale(1); }
+
+    .wallet-stack-container:hover .wallet-stack-item[data-idx="0"],
+    .wallet-stack-container.fanned .wallet-stack-item[data-idx="0"] {
+      transform: translateY(-10px) rotate(-2deg) scale(0.98);
+    }
+    .wallet-stack-container:hover .wallet-stack-item[data-idx="1"],
+    .wallet-stack-container.fanned .wallet-stack-item[data-idx="1"] {
+      transform: translateY(4px) rotate(1.2deg) scale(0.99);
+    }
+    .wallet-stack-container:hover .wallet-stack-item[data-idx="2"],
+    .wallet-stack-container.fanned .wallet-stack-item[data-idx="2"] {
+      transform: translateY(18px) rotate(-0.8deg) scale(1);
+    }
+    .wallet-stack-container:hover .wallet-stack-item[data-idx="3"],
+    .wallet-stack-container.fanned .wallet-stack-item[data-idx="3"] {
+      transform: translateY(34px) scale(1.02);
+      box-shadow: 0 18px 35px -10px rgba(125, 57, 235, 0.45);
+    }
+
+    /* Morphing FAB Menu */
+    .fab-menu-card {
+      opacity: 0;
+      transform: translateY(14px) scale(0.92);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #fabContainer.open .fab-menu-card {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    #fabContainer.open .fab-icon-plus {
+      transform: rotate(45deg);
+    }
+    .fab-icon-plus {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Custom Thin Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(124, 92, 255, 0.35); border-radius: 9999px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-vaultx-lime selection:text-black">
+
+  <!-- =========================================================
+       DYNAMIC ISLAND NOTIFICATION PILL (DASHBOARD ONLY)
+  ========================================================== -->
+  <div id="dynamicIslandWrapper" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-40 pointer-events-none flex flex-col items-center w-full max-w-md px-4">
+    <div id="dynamicIsland" class="pointer-events-auto flex items-center gap-2.5 px-4 py-2 rounded-full bg-black text-white border border-vaultx-glow/40 shadow-[0_0_25px_rgba(124,92,255,0.35)] text-xs font-medium">
+      <span id="islandDot" class="w-2 h-2 rounded-full bg-vaultx-lime animate-pulse"></span>
+      <span id="islandText" class="truncate max-w-[220px] sm:max-w-[290px]">VAULTX FINANCE • Blank State (Rp 0)</span>
+      <button type="button" onclick="openModal('settingsModal')" class="ml-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-[10px] font-mono text-vaultx-lavender transition">
+        Drive
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VIEW 1: PURE HERO WELCOME WEB VIEW (VIOLET & VECTORSHIFT)
+  ========================================================== -->
+  <section id="welcomeView" class="min-h-screen w-full aurora-bg relative flex flex-col justify-between overflow-hidden">
+    <!-- Minimalist Top Navigation Bar -->
+    <header class="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-10 pt-6 sm:pt-8 pb-4 flex items-center justify-between">
+      <!-- Left: VAULTX FINANCE Logo -->
+      <div class="flex items-center gap-3 select-none">
+        <div class="w-9 h-9 rounded-xl bg-black/85 border border-vaultx-glow/55 flex items-center justify-center shadow-[0_0_22px_rgba(124,92,255,0.5)]">
+          <svg class="w-5 h-5" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="13" stroke="#7C5CFF" stroke-width="2" />
+            <path d="M12.5 13.5L18 23.5L23.5 13.5" stroke="#E9E2FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="18" cy="12.5" r="1.8" fill="#C6FF33" />
+          </svg>
+        </div>
+        <div class="flex items-baseline gap-1.5">
+          <span class="font-editorial font-bold tracking-[0.14em] text-lg sm:text-xl dark:text-white text-zinc-950">VAULTX</span>
+          <span class="font-sans font-semibold text-[11px] tracking-[0.22em] text-vaultx-violet dark:text-vaultx-lavender uppercase">FINANCE</span>
+        </div>
+      </div>
+
+      <!-- Right: Subtle Theme Toggle & Hubungkan Drive Button -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div class="flex items-center p-0.5 rounded-full glass-frosted">
+          <button type="button" onclick="setTheme('light')" id="welcomeLightBtn" class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition text-zinc-500">Light</button>
+          <button type="button" onclick="setTheme('dark')" id="welcomeDarkBtn" class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition bg-vaultx-violet text-white">Nocturne</button>
+        </div>
+
+        <button type="button" onclick="openModal('settingsModal')" class="prismatic-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-black/10 dark:border-white/15 dark:text-white text-zinc-900 font-semibold text-xs backdrop-blur-md transition">
+          <span>Hubungkan Drive</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Pure Centered Editorial Hero -->
+    <main class="relative z-10 max-w-5xl w-full mx-auto px-5 sm:px-8 my-auto py-12 text-center flex flex-col items-center justify-center">
+      <h1 class="font-editorial font-bold text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] tracking-tight leading-[1.08] dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-b dark:from-white dark:via-vaultx-lavender dark:to-vaultx-glow/90 text-zinc-950 max-w-4xl">
+        Brankas Digital untuk Kekayaan &amp; Neraca Anda.
+      </h1>
+
+      <p class="mt-6 text-sm sm:text-base md:text-lg dark:text-zinc-300/90 text-zinc-600 max-w-xl leading-relaxed font-normal">
+        Kendalikan arus kas, empat model diagram portofolio, dan neraca kekayaan bersih bersama <strong class="dark:text-white text-zinc-900 font-semibold">VAULTX FINANCE</strong> — tersinkronisasi langsung ke Google Drive.
+      </p>
+
+      <!-- Dual CTA Buttons -->
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
+        <button type="button" onclick="enterDashboard('overview')" class="border-glow-pill prismatic-btn group inline-flex items-center gap-3 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white text-black font-bold text-sm sm:text-base shadow-[0_0_40px_rgba(124,92,255,0.5)] hover:scale-[1.03] transition">
+          <span class="w-6 h-6 rounded-full bg-black flex items-center justify-center shrink-0">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="13" stroke="#7C5CFF" stroke-width="2.4" />
+              <path d="M12.5 13.5L18 23.5L23.5 13.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="18" cy="12.5" r="2" fill="#C6FF33" />
+            </svg>
+          </span>
+          <span>Get started</span>
+        </button>
+
+        <button type="button" onclick="openModal('settingsModal')" class="prismatic-btn inline-flex items-center gap-2 px-6 sm:px-7 py-3.5 sm:py-4 rounded-full bg-black/5 dark:bg-white/[0.07] hover:bg-black/10 dark:hover:bg-white/[0.12] border border-black/10 dark:border-white/15 dark:text-white text-zinc-900 font-semibold text-sm sm:text-base backdrop-blur-md transition">
+          <span>Hubungkan Drive</span>
+          <span class="text-xs opacity-75">›</span>
+        </button>
+      </div>
+    </main>
+
+    <div class="h-10 sm:h-14"></div>
+  </section>
+
+  <!-- =========================================================
+       POP-UP SIDEBAR DRAWER (FROSTED GLASS)
+  ========================================================== -->
+  <div id="sidebarBackdrop" onclick="togglePopupSidebar(false)" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm transition-opacity"></div>
+
+  <aside id="popupSidebar" class="fixed top-4 bottom-4 left-4 z-50 w-72 max-w-[84vw] glass-frosted rounded-[2rem] p-5 flex flex-col justify-between shadow-2xl -translate-x-[125%] transition-transform duration-300 ease-out">
+    <div class="space-y-6">
+      <!-- Drawer Header -->
+      <div class="flex items-center justify-between px-1">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="togglePopupSidebar(false); showWelcome();">
+          <div class="w-9 h-9 rounded-xl bg-black border border-vaultx-glow/50 flex items-center justify-center shadow-[0_0_15px_rgba(124,92,255,0.4)]">
+            <svg class="w-5 h-5" viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="13" stroke="#7C5CFF" stroke-width="2" />
+              <path d="M12.5 13.5L18 23.5L23.5 13.5" stroke="#E9E2FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="18" cy="12.5" r="1.8" fill="#C6FF33" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-editorial font-bold text-base tracking-wider leading-none">VAULTX</div>
+            <div class="font-sans text-[10px] tracking-[0.22em] text-vaultx-violet dark:text-vaultx-lavender mt-0.5">FINANCE</div>
+          </div>
+        </div>
+        <button type="button" onclick="togglePopupSidebar(false)" aria-label="Tutup Menu" class="w-8 h-8 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-vaultx-violet/20 flex items-center justify-center transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Minimalist 1.5px Vector Navigation -->
+      <nav class="space-y-1.5" id="drawerNav">
+        <button type="button" onclick="switchTab('overview'); togglePopupSidebar(false);" data-tab="overview" class="nav-pill w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-bold transition bg-black text-white dark:bg-vaultx-violet dark:text-white shadow-md">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span>Nocturne Dashboard</span>
+        </button>
+
+        <button type="button" onclick="switchTab('neraca'); togglePopupSidebar(false);" data-tab="neraca" class="nav-pill w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:bg-black/5 dark:hover:bg-white/5 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18M5 8l7-3 7 3M3 14l2-6 2 6a2.5 2.5 0 0 1-4 0zm14 0l2-6 2 6a2.5 2.5 0 0 1-4 0z" />
+          </svg>
+          <span>Neraca (Aset &amp; Kewajiban)</span>
+        </button>
+
+        <button type="button" onclick="switchTab('transaksi'); togglePopupSidebar(false);" data-tab="transaksi" class="nav-pill w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:bg-black/5 dark:hover:bg-white/5 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 10l5-5 5 5M17 14l-5 5-5-5" />
+          </svg>
+          <span>Buku Besar Transaksi</span>
+        </button>
+
+        <button type="button" onclick="togglePopupSidebar(false); openModal('balanceModal');" class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:bg-black/5 dark:hover:bg-white/5 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 8v8M8 12h8" />
+          </svg>
+          <span>Atur Saldo Awal &amp; Akun</span>
+        </button>
+
+        <button type="button" onclick="togglePopupSidebar(false); openModal('settingsModal');" class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:bg-black/5 dark:hover:bg-white/5 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <span>Koneksi Google Drive</span>
+        </button>
+
+        <button type="button" onclick="togglePopupSidebar(false); openModal('resetModal');" class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-semibold text-rose-500 hover:bg-rose-500/10 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" />
+          </svg>
+          <span>Reset Data (Blank State)</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Drawer Bottom Assistant & Sync Widget -->
+    <div class="rounded-2xl bg-black text-white p-4 border border-vaultx-glow/30 space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="text-[10px] font-mono uppercase tracking-wider text-vaultx-lime">GOOGLE DRIVE SYNC</span>
+        <span id="sidebarSyncDot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
+      </div>
+      <p class="text-[11px] text-zinc-300 leading-relaxed">
+        Terhubung dua arah ke <span class="font-mono text-vaultx-lavender">Database Tracking Keuangan</span>.
+      </p>
+      <div class="flex gap-2">
+        <button type="button" onclick="togglePopupSidebar(false); syncFromGoogleSheets();" class="flex-1 py-2 px-3 rounded-xl bg-vaultx-violet hover:bg-vaultx-glow text-white text-[11px] font-bold transition prismatic-btn">
+          Sync Drive
+        </button>
+        <button type="button" onclick="togglePopupSidebar(false); showWelcome();" class="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-zinc-300 text-[11px] font-semibold transition">
+          Home
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       VIEW 2: NOCTURNE DASHBOARD (FULL-WIDTH BENTO APPLICATION)
+  ========================================================== -->
+  <div id="dashboardView" class="hidden min-h-screen pb-28 lg:pb-10 pt-14 lg:pt-6 px-3 sm:px-6 max-w-[1440px] mx-auto">
+    <div class="w-full space-y-5">
+
+      <!-- TOP HEADER BAR -->
+      <header class="bento-card px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <!-- Pop-Up Sidebar Drawer Trigger -->
+          <button type="button" onclick="togglePopupSidebar(true)" aria-label="Buka Menu Navigasi" class="w-10 h-10 rounded-2xl bg-black text-white dark:bg-white/10 border border-vaultx-glow/40 hover:border-vaultx-lime flex items-center justify-center transition prismatic-btn">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="M4 7h16M4 12h10M4 17h16" />
+            </svg>
+          </button>
+
+          <div onclick="showWelcome()" class="w-9 h-9 rounded-xl bg-black border border-vaultx-glow/50 flex items-center justify-center cursor-pointer shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="13" stroke="#7C5CFF" stroke-width="2.2" />
+              <path d="M12.5 13.5L18 23.5L23.5 13.5" stroke="#E9E2FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="18" cy="12.5" r="2" fill="#C6FF33" />
+            </svg>
+          </div>
+
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-editorial text-xl sm:text-2xl font-bold tracking-tight">Nocturne Dashboard</h1>
+              <span class="hidden sm:inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-vaultx-lime text-black">
+                VAULTX
+              </span>
+            </div>
+            <p id="currentDateLabel" class="text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400">
+              Siap mencatat keuangan
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Controls: Period Filter, Dual Theme Toggle, Sync Button -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <select id="periodFilter" onchange="renderAll()" class="px-3 py-2 rounded-full text-xs font-semibold bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/15 focus:outline-none">
+            <option value="ALL" class="bg-zinc-900 text-white">Semua Periode</option>
+            <option value="MONTH" class="bg-zinc-900 text-white">Bulan Ini</option>
+            <option value="WEEK" class="bg-zinc-900 text-white">7 Hari Terakhir</option>
+          </select>
+
+          <!-- Dual Theme Toggle -->
+          <div class="flex items-center p-1 rounded-full bg-black/5 dark:bg-white/10 border border-black/5 dark:border-white/10">
+            <button type="button" onclick="setTheme('light')" id="dashLightBtn" class="px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-bold transition flex items-center gap-1 text-zinc-500">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+              </svg>
+              <span>Light</span>
+            </button>
+            <button type="button" onclick="setTheme('dark')" id="dashDarkBtn" class="px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-bold transition bg-vaultx-violet text-white flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+              <span>Nocturne</span>
+            </button>
+          </div>
+
+          <button type="button" onclick="syncFromGoogleSheets()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-black text-white dark:bg-vaultx-lime dark:text-black text-xs font-bold transition prismatic-btn">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8" />
+              <path d="M3 21v-5h5M21 3v5h-5" />
+            </svg>
+            <span>Sync</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- =====================================================
+           TAB 1: OVERVIEW (NOCTURNE BENTO GRID + 4 SVG CHARTS)
+      ====================================================== -->
+      <div id="tab-overview" class="tab-section space-y-5">
+
+        <!-- ROW 1: 4 BENTO KPI CARDS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 font-constantia">
+          <!-- KPI 1: Kekayaan Bersih (Hero Lime/Violet Highlight Card) -->
+          <div class="rounded-[1.75rem] p-5 bg-gradient-to-br from-vaultx-lime via-[#d8ff72] to-[#b5f51d] text-black shadow-[0_12px_32px_-10px_rgba(198,255,51,0.45)] flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider opacity-80">Kekayaan Bersih</span>
+              <span id="badgeNetWorth" class="px-2.5 py-0.5 rounded-full bg-black text-vaultx-lime text-[11px] font-bold">0.0%</span>
+            </div>
+            <div class="my-3">
+              <div id="kpiNetWorth" class="text-2xl sm:text-3xl font-bold tracking-tight">Rp 0</div>
+              <p class="text-[11px] font-medium opacity-75 mt-1">Total Aset dikurangi Kewajiban</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-black/15 text-[11px] font-semibold">
+              <span>Status Neraca</span>
+              <span id="kpiNetStatus">Blank State</span>
+            </div>
+          </div>
+
+          <!-- KPI 2: Total Pemasukan -->
+          <div class="bento-card p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Total Pemasukan</span>
+              <span id="badgeIncome" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 text-[11px] font-bold">+0%</span>
+            </div>
+            <div class="my-3">
+              <div id="kpiIncome" class="text-2xl sm:text-3xl font-bold tracking-tight">Rp 0</div>
+              <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1">Akumulasi arus kas masuk</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-black/5 dark:border-white/10 text-[11px] text-zinc-500">
+              <span>Frekuensi</span>
+              <span id="kpiIncomeCount" class="font-semibold">0 transaksi</span>
+            </div>
+          </div>
+
+          <!-- KPI 3: Total Pengeluaran -->
+          <div class="bento-card p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Total Pengeluaran</span>
+              <span id="badgeExpense" class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-500 text-[11px] font-bold">-0%</span>
+            </div>
+            <div class="my-3">
+              <div id="kpiExpense" class="text-2xl sm:text-3xl font-bold tracking-tight">Rp 0</div>
+              <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1">Akumulasi arus kas keluar</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-black/5 dark:border-white/10 text-[11px] text-zinc-500">
+              <span>Frekuensi</span>
+              <span id="kpiExpenseCount" class="font-semibold">0 transaksi</span>
+            </div>
+          </div>
+
+          <!-- KPI 4: Rasio Aset / Kewajiban (Violet Accent Card) -->
+          <div class="rounded-[1.75rem] p-5 bg-gradient-to-br from-vaultx-violet to-vaultx-midnight text-white shadow-[0_12px_32px_-10px_rgba(125,57,235,0.45)] flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-vaultx-lavender">Rasio Solvabilitas</span>
+              <span id="badgeRatio" class="px-2.5 py-0.5 rounded-full bg-white/15 text-white text-[11px] font-bold">100% Aset</span>
+            </div>
+            <div class="my-3">
+              <div id="kpiTotalAssets" class="text-2xl sm:text-3xl font-bold tracking-tight">Rp 0</div>
+              <p class="text-[11px] text-vaultx-lavender/80 mt-1">Total Aset Bruto Tersimpan</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-white/15 text-[11px] text-vaultx-lavender">
+              <span>Total Kewajiban</span>
+              <span id="kpiTotalLiabilities" class="font-bold">Rp 0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 2: STOCK-STYLE CURVE (8 COLS) + FAN-OUT WALLET STACK (4 COLS) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Chart 1: Stock-Style Area/Line Chart (Pure Interactive SVG) -->
+          <div class="lg:col-span-8 rounded-[1.75rem] bg-black text-white p-5 sm:p-6 border border-vaultx-glow/30 shadow-xl flex flex-col justify-between">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-vaultx-lime"></span>
+                  <h2 class="font-editorial text-base sm:text-lg font-bold tracking-tight">Kurva Kekayaan &amp; Portofolio (Model Saham)</h2>
+                </div>
+                <p class="text-xs text-zinc-400 mt-0.5">Arahkan kursor atau sentuh grafik untuk inspeksi nilai per tanggal</p>
+              </div>
+
+              <!-- Live Stock Crosshair Readout Pill -->
+              <div id="stockReadoutPill" class="px-3.5 py-1.5 rounded-full bg-white/10 border border-vaultx-glow/40 flex items-center gap-2.5 text-xs">
+                <span id="stockHoverDate" class="font-mono text-zinc-400">Posisi Saat Ini</span>
+                <span id="stockHoverVal" class="font-mono font-bold text-vaultx-lime">Rp 0</span>
+              </div>
+            </div>
+
+            <!-- Custom Responsive SVG Stock Chart -->
+            <div id="svgStockChart" class="w-full h-60 sm:h-64 relative select-none"></div>
+          </div>
+
+          <!-- Interactive Wallet Card Stack Fan-Out -->
+          <div class="lg:col-span-4 bento-card p-5 sm:p-6 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="font-editorial text-base font-bold">Dompet &amp; Aset Utama</h2>
+                <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Sentuh / arahkan kursor untuk membuka tumpukan</p>
+              </div>
+              <button type="button" onclick="openModal('balanceModal')" class="px-3 py-1 rounded-full text-[11px] font-bold bg-vaultx-violet/15 text-vaultx-violet dark:text-vaultx-lavender hover:bg-vaultx-violet hover:text-white transition">
+                + Saldo
+              </button>
+            </div>
+
+            <div id="walletFanContainer" onclick="this.classList.toggle('fanned')" class="wallet-stack-container my-2">
+              <!-- Populated dynamically by JS -->
+            </div>
+
+            <div class="pt-3 border-t border-black/5 dark:border-white/10 flex items-center justify-between text-xs">
+              <span class="text-zinc-500 dark:text-zinc-400">Likuiditas Segera</span>
+              <span id="walletLiquidTotal" class="font-mono font-bold">Rp 0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 3: 3 CHARTS (GROUPED BAR + DONUT + STACKED BAR) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-5">
+          <!-- Chart 2: Grouped Bar Chart (Pemasukan vs Pengeluaran) -->
+          <div class="xl:col-span-5 bento-card p-5 sm:p-6 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="font-editorial text-base font-bold">Arus Kas (Diagram Batang)</h2>
+                <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Perbandingan Pemasukan vs. Pengeluaran</p>
+              </div>
+              <div class="flex items-center gap-3 text-[11px] font-semibold">
+                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-vaultx-lime inline-block"></i> Masuk</span>
+                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-vaultx-violet inline-block"></i> Keluar</span>
+              </div>
+            </div>
+            <div id="svgBarChart" class="w-full h-56 relative select-none"></div>
+          </div>
+
+          <!-- Chart 3: Donut Chart (Komposisi Pengeluaran + Centered Total) -->
+          <div class="xl:col-span-3 bento-card p-5 sm:p-6 flex flex-col justify-between">
+            <div class="mb-2">
+              <h2 class="font-editorial text-base font-bold">Porsi Pengeluaran</h2>
+              <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Distribusi per kategori</p>
+            </div>
+            <div id="svgDonutChart" class="w-full h-44 flex items-center justify-center relative select-none"></div>
+            <div id="donutLegendList" class="mt-2 space-y-1 text-[11px]"></div>
+          </div>
+
+          <!-- Chart 4: Horizontal Stacked Bar Chart (Struktur Neraca: Aset vs Kewajiban) -->
+          <div class="md:col-span-2 xl:col-span-4 bento-card p-5 sm:p-6 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="font-editorial text-base font-bold">Struktur Neraca (Bertumpuk)</h2>
+                <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Komposisi Aset vs. Kewajiban</p>
+              </div>
+              <span id="stackedHealthTag" class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-vaultx-lime/20 text-vaultx-violet dark:text-vaultx-lime">0% Utang</span>
+            </div>
+            <div id="svgStackedChart" class="w-full flex-1 flex flex-col justify-center space-y-4 py-2"></div>
+          </div>
+        </div>
+
+        <!-- ROW 4: RECENT TRANSACTIONS (7 COLS) + COMPACT NERACA SNAPSHOT (5 COLS) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Recent Transactions Bento -->
+          <div class="lg:col-span-7 bento-card p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h2 class="font-editorial text-base font-bold">Mutasi Transaksi Terbaru</h2>
+                <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Catatan arus kas terkini</p>
+              </div>
+              <button type="button" onclick="switchTab('transaksi')" class="text-xs font-bold text-vaultx-violet dark:text-vaultx-lavender hover:underline">
+                Lihat Semua ›
+              </button>
+            </div>
+            <div id="recentTransactionsList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Compact Neraca Snapshot Bento -->
+          <div class="lg:col-span-5 bento-card p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h2 class="font-editorial text-base font-bold">Ringkasan Neraca</h2>
+                  <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Posisi Aset &amp; Kewajiban real-time</p>
+                </div>
+                <button type="button" onclick="switchTab('neraca')" class="text-xs font-bold text-vaultx-violet dark:text-vaultx-lavender hover:underline">
+                  Detail Neraca ›
+                </button>
+              </div>
+              <div id="compactNeracaList" class="space-y-2.5"></div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-black/5 dark:border-white/10 flex items-center justify-between">
+              <span class="text-xs font-bold">Ekuitas / Kekayaan Bersih</span>
+              <span id="compactEquityVal" class="font-mono text-sm font-extrabold text-vaultx-violet dark:text-vaultx-lime">Rp 0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           TAB 2: NERACA LENGKAP (ASET, KEWAJIBAN, EKUITAS)
+      ====================================================== -->
+      <div id="tab-neraca" class="tab-section hidden space-y-5">
+        <div class="bento-card p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="font-editorial text-xl font-bold">Laporan Neraca Keuangan (Balance Sheet)</h2>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400">Persamaan Akuntansi: Total Aset = Total Kewajiban + Kekayaan Bersih</p>
+          </div>
+          <button type="button" onclick="openModal('balanceModal')" class="px-4 py-2.5 rounded-full bg-vaultx-violet text-white text-xs font-bold shadow hover:brightness-110 transition prismatic-btn">
+            Atur Saldo Awal Akun
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Kolom Aset -->
+          <div class="bento-card p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-3">
+              <h3 class="font-editorial text-lg font-bold text-emerald-500">I. ASET (HARTA)</h3>
+              <span id="neracaFullAssets" class="font-mono font-bold text-base">Rp 0</span>
+            </div>
+            <div id="neracaAssetsTable" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Kolom Kewajiban & Ekuitas -->
+          <div class="space-y-5">
+            <div class="bento-card p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-3">
+                <h3 class="font-editorial text-lg font-bold text-rose-500">II. KEWAJIBAN (UTANG)</h3>
+                <span id="neracaFullLiabilities" class="font-mono font-bold text-base">Rp 0</span>
+              </div>
+              <div id="neracaLiabilitiesTable" class="space-y-2.5"></div>
+            </div>
+
+            <div class="rounded-[1.75rem] p-6 bg-black text-white border border-vaultx-lime/40 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-mono uppercase tracking-wider text-vaultx-lime">III. EKUITAS / KEKAYAAN BERSIH</div>
+                <p class="text-[11px] text-zinc-400 mt-0.5">Selisih bersih Aset dikurangi seluruh Kewajiban</p>
+              </div>
+              <div id="neracaFullEquity" class="font-editorial text-2xl sm:text-3xl font-extrabold text-vaultx-lime">Rp 0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           TAB 3: BUKU BESAR TRANSAKSI
+      ====================================================== -->
+      <div id="tab-transaksi" class="tab-section hidden space-y-5">
+        <div class="bento-card p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-editorial text-xl font-bold">Buku Besar Mutasi Transaksi</h2>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400">Riwayat lengkap pemasukan, pengeluaran, dan transfer antar dompet</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="filterTipeTx" onchange="renderTransactionsTable()" class="px-3 py-2 rounded-full text-xs font-semibold bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/15">
+              <option value="ALL" class="bg-zinc-900 text-white">Semua Tipe</option>
+              <option value="Pemasukan" class="bg-zinc-900 text-white">Pemasukan</option>
+              <option value="Pengeluaran" class="bg-zinc-900 text-white">Pengeluaran</option>
+              <option value="Transfer" class="bg-zinc-900 text-white">Transfer</option>
+            </select>
+            <button type="button" onclick="openTransactionModal('Pengeluaran')" class="px-4 py-2 rounded-full bg-vaultx-lime text-black text-xs font-bold prismatic-btn">
+              + Catat Baru
+            </button>
+          </div>
+        </div>
+
+        <div class="bento-card p-4 sm:p-6 overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="border-b border-black/10 dark:border-white/10 text-[11px] font-mono uppercase text-zinc-500">
+                <th class="py-3 px-3">Tanggal</th>
+                <th class="py-3 px-3">Tipe</th>
+                <th class="py-3 px-3">Kategori</th>
+                <th class="py-3 px-3">Akun / Dompet</th>
+                <th class="py-3 px-3">Deskripsi</th>
+                <th class="py-3 px-3 text-right">Nominal</th>
+                <th class="py-3 px-3 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="fullTransactionsBody" class="divide-y divide-black/5 dark:divide-white/5 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MORPHING FLOATING ACTION BUTTON & QUICK-ACTION CARDS
+  ========================================================== -->
+  <div id="fabContainer" class="hidden fixed bottom-20 lg:bottom-7 right-4 sm:right-7 z-40 flex flex-col items-end gap-3">
+    <div class="grid grid-cols-2 gap-2.5 mb-1">
+      <button type="button" onclick="openTransactionModal('Pengeluaran')" class="fab-menu-card glass-frosted p-3.5 rounded-2xl shadow-xl text-left hover:scale-105 transition border border-rose-500/30 w-36">
+        <div class="w-7 h-7 rounded-xl bg-rose-500/20 text-rose-500 flex items-center justify-center mb-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14" /></svg>
+        </div>
+        <div class="text-xs font-extrabold">Pengeluaran</div>
+        <div class="text-[10px] text-zinc-500 dark:text-zinc-400">Belanja &amp; tagihan</div>
+      </button>
+
+      <button type="button" onclick="openTransactionModal('Pemasukan')" class="fab-menu-card glass-frosted p-3.5 rounded-2xl shadow-xl text-left hover:scale-105 transition border border-vaultx-lime/40 w-36">
+        <div class="w-7 h-7 rounded-xl bg-vaultx-lime text-black flex items-center justify-center mb-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+        </div>
+        <div class="text-xs font-extrabold">Pemasukan</div>
+        <div class="text-[10px] text-zinc-500 dark:text-zinc-400">Gaji, proyek, hasil</div>
+      </button>
+
+      <button type="button" onclick="openTransactionModal('Transfer')" class="fab-menu-card glass-frosted p-3.5 rounded-2xl shadow-xl text-left hover:scale-105 transition border border-vaultx-glow/40 w-36">
+        <div class="w-7 h-7 rounded-xl bg-vaultx-violet text-white flex items-center justify-center mb-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5-5 5 5M17 14l-5 5-5-5" /></svg>
+        </div>
+        <div class="text-xs font-extrabold">Transfer</div>
+        <div class="text-[10px] text-zinc-500 dark:text-zinc-400">Pindah antar dompet</div>
+      </button>
+
+      <button type="button" onclick="openModal('balanceModal'); toggleFab(false);" class="fab-menu-card glass-frosted p-3.5 rounded-2xl shadow-xl text-left hover:scale-105 transition border border-white/20 w-36">
+        <div class="w-7 h-7 rounded-xl bg-black text-white dark:bg-white dark:text-black flex items-center justify-center mb-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l7-3 7 3M3 14l2-6 2 6a2.5 2.5 0 0 1-4 0zm14 0l2-6 2 6a2.5 2.5 0 0 1-4 0z" /></svg>
+        </div>
+        <div class="text-xs font-extrabold">Saldo Awal</div>
+        <div class="text-[10px] text-zinc-500 dark:text-zinc-400">Atur posisi neraca</div>
+      </button>
+    </div>
+
+    <button type="button" onclick="toggleFab()" aria-label="Catat Transaksi Cepat" class="prismatic-btn w-14 h-14 rounded-full bg-vaultx-lime text-black shadow-[0_8px_30px_rgba(198,255,51,0.45)] flex items-center justify-center border-2 border-black">
+      <svg class="fab-icon-plus w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MOBILE BOTTOM NAVIGATION BAR
+  ========================================================== -->
+  <nav id="mobileBottomNav" class="hidden lg:hidden fixed bottom-0 inset-x-0 z-30 glass-frosted border-t border-black/10 dark:border-vaultx-glow/25 px-4 py-2.5 flex items-center justify-around rounded-t-3xl">
+    <button type="button" onclick="switchTab('overview')" data-mob-tab="overview" class="mob-nav-btn flex flex-col items-center gap-1 text-vaultx-violet dark:text-vaultx-lime font-bold text-[10px]">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" />
+      </svg>
+      <span>Nocturne</span>
+    </button>
+    <button type="button" onclick="switchTab('neraca')" data-mob-tab="neraca" class="mob-nav-btn flex flex-col items-center gap-1 text-zinc-500 font-semibold text-[10px]">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v18M5 8l7-3 7 3M3 14l2-6 2 6a2.5 2.5 0 0 1-4 0zm14 0l2-6 2 6a2.5 2.5 0 0 1-4 0z" />
+      </svg>
+      <span>Neraca</span>
+    </button>
+    <button type="button" onclick="openTransactionModal('Pengeluaran')" class="flex flex-col items-center gap-1 text-zinc-500 font-semibold text-[10px]">
+      <span class="w-9 h-9 rounded-full bg-vaultx-violet text-white flex items-center justify-center shadow">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+      </span>
+    </button>
+    <button type="button" onclick="switchTab('transaksi')" data-mob-tab="transaksi" class="mob-nav-btn flex flex-col items-center gap-1 text-zinc-500 font-semibold text-[10px]">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 10l5-5 5 5M17 14l-5 5-5-5" />
+      </svg>
+      <span>Mutasi</span>
+    </button>
+    <button type="button" onclick="togglePopupSidebar(true)" class="flex flex-col items-center gap-1 text-zinc-500 font-semibold text-[10px]">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path d="M4 7h16M4 12h12M4 17h16" />
+      </svg>
+      <span>Menu</span>
+    </button>
+  </nav>
+
+  <!-- =========================================================
+       MODAL 1: ZERO-FRICTION TRANSACTION QUICK ENTRY
+  ========================================================== -->
+  <div id="transactionModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="glass-frosted w-full sm:max-w-lg rounded-t-[2rem] sm:rounded-[2rem] p-6 shadow-2xl border border-vaultx-glow/40 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-editorial text-xl font-bold">Catat Transaksi Cepat</h3>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Otomatis memperbarui Neraca &amp; Google Drive</p>
+        </div>
+        <button type="button" onclick="closeModal('transactionModal')" class="w-8 h-8 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center text-sm font-bold">×</button>
+      </div>
+
+      <form id="txForm" onsubmit="handleSaveTransaction(event)" class="space-y-3.5">
+        <!-- Segmented Type Switcher -->
+        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-black/5 dark:bg-white/5">
+          <button type="button" onclick="setTxType('Pengeluaran')" id="btnTypePengeluaran" class="py-2 rounded-xl text-xs font-bold transition bg-rose-500 text-white">Pengeluaran</button>
+          <button type="button" onclick="setTxType('Pemasukan')" id="btnTypePemasukan" class="py-2 rounded-xl text-xs font-bold transition text-zinc-500">Pemasukan</button>
+          <button type="button" onclick="setTxType('Transfer')" id="btnTypeTransfer" class="py-2 rounded-xl text-xs font-bold transition text-zinc-500">Transfer</button>
+        </div>
+        <input type="hidden" id="txTipe" value="Pengeluaran" />
+
+        <!-- Nominal (Numeric Keypad on Mobile) -->
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Nominal (IDR)</label>
+          <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 font-mono font-bold text-sm text-vaultx-violet dark:text-vaultx-lime">Rp</span>
+            <input id="txNominal" type="text" inputmode="numeric" placeholder="0" required oninput="formatCurrencyInput(this)"
+              class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-vaultx-glow/40 font-mono text-xl font-extrabold focus:outline-none focus:border-vaultx-lime" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Akun / Dompet</label>
+            <select id="txAkun" class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 text-xs font-semibold focus:outline-none">
+              <option value="Rekening Bank Utama" class="bg-zinc-900 text-white">Rekening Bank Utama</option>
+              <option value="Kas Tunai" class="bg-zinc-900 text-white">Kas Tunai</option>
+              <option value="E-Wallet" class="bg-zinc-900 text-white">E-Wallet</option>
+              <option value="Aset Investasi" class="bg-zinc-900 text-white">Aset Investasi</option>
+              <option value="Piutang" class="bg-zinc-900 text-white">Piutang</option>
+              <option value="Kartu Kredit" class="bg-zinc-900 text-white">Kartu Kredit</option>
+              <option value="Cicilan / Pinjaman" class="bg-zinc-900 text-white">Cicilan / Pinjaman</option>
+            </select>
+          </div>
+
+          <div id="txAkunTujuanWrapper" class="hidden">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Dompet Tujuan</label>
+            <select id="txAkunTujuan" class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 text-xs font-semibold focus:outline-none">
+              <option value="E-Wallet" class="bg-zinc-900 text-white">E-Wallet</option>
+              <option value="Kas Tunai" class="bg-zinc-900 text-white">Kas Tunai</option>
+              <option value="Rekening Bank Utama" class="bg-zinc-900 text-white">Rekening Bank Utama</option>
+              <option value="Aset Investasi" class="bg-zinc-900 text-white">Aset Investasi</option>
+            </select>
+          </div>
+
+          <div id="txKategoriWrapper">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Kategori</label>
+            <select id="txKategori" class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 text-xs font-semibold focus:outline-none"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Tanggal</label>
+            <input id="txTanggal" type="date" required class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 text-xs font-mono focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Deskripsi</label>
+            <input id="txDeskripsi" type="text" placeholder="Contoh: Makan siang / Gaji" class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 text-xs focus:outline-none" />
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-vaultx-lime text-black font-extrabold text-xs sm:text-sm tracking-wide shadow-[0_8px_24px_rgba(198,255,51,0.35)] hover:brightness-105 transition prismatic-btn">
+          Simpan Transaksi
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: ATUR SALDO AWAL NERACA
+  ========================================================== -->
+  <div id="balanceModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="glass-frosted w-full sm:max-w-lg rounded-t-[2rem] sm:rounded-[2rem] p-6 shadow-2xl border border-vaultx-glow/40 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-editorial text-xl font-bold">Saldo Awal Neraca</h3>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Default kosong (Rp 0). Isi saldo awal tiap pos di bawah.</p>
+        </div>
+        <button type="button" onclick="closeModal('balanceModal')" class="w-8 h-8 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center text-sm font-bold">×</button>
+      </div>
+
+      <form id="openingBalanceForm" onsubmit="handleSaveOpeningBalances(event)" class="space-y-3">
+        <div id="openingBalanceFields" class="space-y-2.5"></div>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-vaultx-violet text-white font-bold text-xs sm:text-sm shadow-lg hover:brightness-110 transition prismatic-btn">
+          Simpan Posisi Saldo Awal
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: KONEKSI GOOGLE SHEETS APPS SCRIPT
+  ========================================================== -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="glass-frosted w-full sm:max-w-lg rounded-t-[2rem] sm:rounded-[2rem] p-6 shadow-2xl border border-vaultx-glow/40 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-editorial text-xl font-bold">Koneksi Google Drive</h3>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Hubungkan ke URL Web App Google Apps Script</p>
+        </div>
+        <button type="button" onclick="closeModal('settingsModal')" class="w-8 h-8 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center text-sm font-bold">×</button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">URL Apps Script Web App</label>
+          <input id="settingsScriptUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-vaultx-glow/40 text-xs font-mono focus:outline-none focus:border-vaultx-lime" />
+        </div>
+
+        <p id="settingsStatusText" class="text-[11px] text-zinc-500 dark:text-zinc-400">
+          Belum ada URL terpasang (berjalan dalam Mode Lokal).
+        </p>
+
+        <div class="flex gap-2.5 pt-1">
+          <button type="button" onclick="saveScriptUrlFromSettings()" class="flex-1 py-3 rounded-2xl bg-vaultx-lime text-black font-extrabold text-xs prismatic-btn">
+            Simpan &amp; Sync Drive
+          </button>
+          <button type="button" onclick="closeModal('settingsModal')" class="px-4 py-3 rounded-2xl bg-black/10 dark:bg-white/10 text-xs font-bold">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: RESET KE BLANK STATE (Rp 0) & SIMULASI DEMO OPSIONAL
+  ========================================================== -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="glass-frosted w-full sm:max-w-md rounded-t-[2rem] sm:rounded-[2rem] p-6 shadow-2xl border border-vaultx-glow/40 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-editorial text-xl font-bold">Kelola State Data</h3>
+        <button type="button" onclick="closeModal('resetModal')" class="w-8 h-8 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center text-sm font-bold">×</button>
+      </div>
+      <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+        Kembalikan seluruh saldo dan transaksi lokal ke kondisi bersih <strong>Blank State (Rp 0)</strong>, atau muat simulasi sementara untuk menguji visualisasi 4 diagram.
+      </p>
+      <div class="space-y-2.5">
+        <button type="button" onclick="resetToBlankState()" class="w-full py-3 rounded-2xl bg-rose-500 text-white font-bold text-xs shadow hover:brightness-110 transition prismatic-btn">
+          Reset Semua ke Rp 0 (Blank State)
+        </button>
+        <button type="button" onclick="loadOptionalDemoData()" class="w-full py-3 rounded-2xl bg-black/10 dark:bg-white/10 hover:bg-vaultx-violet/20 font-bold text-xs transition">
+          Uji Coba Visual dengan Data Simulasi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SELF-CONTAINED APPLICATION LOGIC & CUSTOM SVG CHARTS
+  ========================================================== -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. SAFE STORAGE WRAPPER (NO SANDBOX SECURITY ERRORS)
+    // ---------------------------------------------------------
+    const memoryFallback = {};
+    const safeStorage = {
+      get(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          return Object.prototype.hasOwnProperty.call(memoryFallback, key) ? memoryFallback[key] : null;
+        }
+      },
+      set(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (e) {
+          memoryFallback[key] = val;
+        }
+      }
+    };
+
+    // ---------------------------------------------------------
+    // 2. APPLICATION STATE (DEFAULT BLANK STATE = Rp 0)
+    // ---------------------------------------------------------
+    const ACCOUNTS_CONFIG = [
+      { name: 'Rekening Bank Utama', group: 'Aset', color: '#7D39EB', badge: 'BANK' },
+      { name: 'Kas Tunai', group: 'Aset', color: '#C6FF33', badge: 'CASH' },
+      { name: 'E-Wallet', group: 'Aset', color: '#38BDF8', badge: 'DIGITAL' },
+      { name: 'Aset Investasi', group: 'Aset', color: '#A855F7', badge: 'INVEST' },
+      { name: 'Piutang', group: 'Aset', color: '#34D399', badge: 'PIUTANG' },
+      { name: 'Kartu Kredit', group: 'Kewajiban', color: '#FB7185', badge: 'KREDIT' },
+      { name: 'Cicilan / Pinjaman', group: 'Kewajiban', color: '#F43F5E', badge: 'CICILAN' }
+    ];
+
+    const CATEGORIES_BY_TYPE = {
+      Pengeluaran: ['Kebutuhan Pokok', 'Tagihan & Utilitas', 'Transportasi', 'Operasional & Bisnis', 'Gaya Hidup & Hiburan', 'Kesehatan', 'Lainnya'],
+      Pemasukan: ['Gaji & Tunjangan', 'Proyek & Jasa', 'Hasil Investasi', 'Bonus & Komisi', 'Pemasukan Lainnya'],
+      Transfer: ['Transfer Antar Dompet']
+    };
+
+    const state = {
+      theme: 'dark',
+      scriptUrl: '',
+      openingBalances: {
+        'Rekening Bank Utama': 0,
+        'Kas Tunai': 0,
+        'E-Wallet': 0,
+        'Aset Investasi': 0,
+        'Piutang': 0,
+        'Kartu Kredit': 0,
+        'Cicilan / Pinjaman': 0
+      },
+      transactions: [] // Strictly empty (Blank State) on initial load
+    };
+
+    // ---------------------------------------------------------
+    // 3. INITIALIZATION
+    // ---------------------------------------------------------
+    function initApp() {
+      loadStateFromStorage();
+      applyTheme(state.theme);
+      updateDateDisplay();
+      populateCategoryDropdown('Pengeluaran');
+      setDefaultTxDate();
+      renderAll();
+    }
+
+    function loadStateFromStorage() {
+      const savedTheme = safeStorage.get('vaultx_theme');
+      const savedUrl = safeStorage.get('vaultx_script_url');
+      const savedBalances = safeStorage.get('vaultx_balances');
+      const savedTx = safeStorage.get('vaultx_transactions');
+
+      if (savedTheme) state.theme = savedTheme;
+      if (savedUrl) {
+        state.scriptUrl = savedUrl;
+        const inp = document.getElementById('settingsScriptUrlInput');
+        if (inp) inp.value = savedUrl;
+        updateSyncIndicators('connected', 'URL Drive Terpasang');
+      }
+      if (savedBalances) {
+        try {
+          const parsed = JSON.parse(savedBalances);
+          state.openingBalances = { ...state.openingBalances, ...parsed };
+        } catch (e) {}
+      }
+      if (savedTx) {
+        try {
+          const parsedTx = JSON.parse(savedTx);
+          if (Array.isArray(parsedTx)) state.transactions = parsedTx;
+        } catch (e) {}
+      }
+    }
+
+    function saveStateToStorage() {
+      safeStorage.set('vaultx_theme', state.theme);
+      safeStorage.set('vaultx_script_url', state.scriptUrl);
+      safeStorage.set('vaultx_balances', JSON.stringify(state.openingBalances));
+      safeStorage.set('vaultx_transactions', JSON.stringify(state.transactions));
+    }
+
+    function updateDateDisplay() {
+      const el = document.getElementById('currentDateLabel');
+      if (!el) return;
+      const now = new Date();
+      el.textContent = now.toLocaleDateString('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    // ---------------------------------------------------------
+    // 4. NAVIGATION, THEME & DRAWER CONTROLS
+    // ---------------------------------------------------------
+    function setTheme(mode) {
+      state.theme = mode;
+      applyTheme(mode);
+      saveStateToStorage();
+      renderAll();
+    }
+
+    function applyTheme(mode) {
+      const html = document.documentElement;
+      if (mode === 'dark') {
+        html.classList.add('dark');
+      } else {
+        html.classList.remove('dark');
+      }
+
+      const activeClass = 'bg-vaultx-violet text-white';
+      const inactiveClass = 'text-zinc-500';
+
+      ['welcome', 'dash'].forEach(prefix => {
+        const lBtn = document.getElementById(prefix + 'LightBtn');
+        const dBtn = document.getElementById(prefix + 'DarkBtn');
+        if (lBtn && dBtn) {
+          if (mode === 'light') {
+            lBtn.className = `px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-bold transition flex items-center gap-1 ${activeClass}`;
+            dBtn.className = `px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-bold transition flex items-center gap-1 ${inactiveClass}`;
+          } else {
+            dBtn.className = `px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-bold transition flex items-center gap-1 ${activeClass}`;
+            lBtn.className = `px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-bold transition flex items-center gap-1 ${inactiveClass}`;
+          }
+        }
+      });
+    }
+
+    function enterDashboard(tabName = 'overview') {
+      document.getElementById('welcomeView').classList.add('hidden');
+      document.getElementById('dashboardView').classList.remove('hidden');
+      document.getElementById('mobileBottomNav').classList.remove('hidden');
+      document.getElementById('dynamicIslandWrapper').classList.remove('hidden');
+      document.getElementById('fabContainer').classList.remove('hidden');
+      switchTab(tabName);
+      renderAll();
+      showIslandToast('Nocturne Dashboard Aktif');
+    }
+
+    function showWelcome() {
+      togglePopupSidebar(false);
+      document.getElementById('dashboardView').classList.add('hidden');
+      document.getElementById('mobileBottomNav').classList.add('hidden');
+      document.getElementById('dynamicIslandWrapper').classList.add('hidden');
+      document.getElementById('fabContainer').classList.add('hidden');
+      document.getElementById('welcomeView').classList.remove('hidden');
+    }
+
+    function togglePopupSidebar(forceOpen) {
+      const sidebar = document.getElementById('popupSidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      if (!sidebar || !backdrop) return;
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : sidebar.classList.contains('-translate-x-[125%]');
+      if (shouldOpen) {
+        backdrop.classList.remove('hidden');
+        sidebar.classList.remove('-translate-x-[125%]');
+      } else {
+        sidebar.classList.add('-translate-x-[125%]');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.className = 'nav-pill w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-bold transition bg-black text-white dark:bg-vaultx-violet dark:text-white shadow-md';
+        } else {
+          btn.className = 'nav-pill w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:bg-black/5 dark:hover:bg-white/5 transition';
+        }
+      });
+
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        if (btn.dataset.mobTab === tabName) {
+          btn.classList.add('text-vaultx-violet', 'dark:text-vaultx-lime', 'font-bold');
+          btn.classList.remove('text-zinc-500');
+        } else {
+          btn.classList.remove('text-vaultx-violet', 'dark:text-vaultx-lime', 'font-bold');
+          btn.classList.add('text-zinc-500');
+        }
+      });
+
+      renderAll();
+    }
+
+    function toggleFab(forceState) {
+      const fab = document.getElementById('fabContainer');
+      if (!fab) return;
+      if (typeof forceState === 'boolean') {
+        fab.classList.toggle('open', forceState);
+      } else {
+        fab.classList.toggle('open');
+      }
+    }
+
+    function openModal(id) {
+      if (id === 'balanceModal') renderOpeningBalanceInputs();
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        togglePopupSidebar(false);
+        toggleFab(false);
+        ['transactionModal', 'balanceModal', 'settingsModal', 'resetModal'].forEach(closeModal);
+      }
+    });
+
+    // ---------------------------------------------------------
+    // 5. FINANCIAL ENGINE (BALANCE SHEET & CASHFLOW)
+    // ---------------------------------------------------------
+    function formatIDR(num) {
+      const n = Math.round(Number(num) || 0);
+      const sign = n < 0 ? '-' : '';
+      return sign + 'Rp ' + Math.abs(n).toLocaleString('id-ID');
+    }
+
+    function formatShortIDR(num) {
+      const n = Number(num) || 0;
+      const abs = Math.abs(n);
+      const sign = n < 0 ? '-' : '';
+      if (abs >= 1e9) return sign + 'Rp ' + (abs / 1e9).toFixed(1) + 'M';
+      if (abs >= 1e6) return sign + 'Rp ' + (abs / 1e6).toFixed(1) + 'Jt';
+      if (abs >= 1e3) return sign + 'Rp ' + (abs / 1e3).toFixed(0) + 'Rb';
+      return sign + 'Rp ' + abs.toLocaleString('id-ID');
+    }
+
+    function computeFinancialSnapshot() {
+      const period = document.getElementById('periodFilter') ? document.getElementById('periodFilter').value : 'ALL';
+      const now = new Date();
+
+      const filteredTx = state.transactions.filter(tx => {
+        if (period === 'ALL') return true;
+        const d = new Date(tx.tanggal);
+        if (isNaN(d.getTime())) return true;
+        if (period === 'MONTH') {
+          return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+        }
+        if (period === 'WEEK') {
+          const diffDays = (now - d) / (1000 * 60 * 60 * 24);
+          return diffDays >= 0 && diffDays <= 7;
+        }
+        return true;
+      });
+
+      // Account balances from Opening Balances + All Transactions
+      const accountBalances = {};
+      ACCOUNTS_CONFIG.forEach(acc => {
+        accountBalances[acc.name] = Number(state.openingBalances[acc.name]) || 0;
+      });
+
+      state.transactions.forEach(tx => {
+        const nom = Number(tx.nominal) || 0;
+        const acc = tx.akun;
+        const isLiability = acc === 'Kartu Kredit' || acc === 'Cicilan / Pinjaman';
+
+        if (tx.tipe === 'Pemasukan') {
+          if (Object.prototype.hasOwnProperty.call(accountBalances, acc)) {
+            accountBalances[acc] += isLiability ? -nom : nom;
+          }
+        } else if (tx.tipe === 'Pengeluaran') {
+          if (Object.prototype.hasOwnProperty.call(accountBalances, acc)) {
+            accountBalances[acc] += isLiability ? nom : -nom;
+          }
+        } else if (tx.tipe === 'Transfer') {
+          if (Object.prototype.hasOwnProperty.call(accountBalances, acc)) {
+            accountBalances[acc] -= nom;
+          }
+          if (tx.akunTujuan && Object.prototype.hasOwnProperty.call(accountBalances, tx.akunTujuan)) {
+            const destLiability = tx.akunTujuan === 'Kartu Kredit' || tx.akunTujuan === 'Cicilan / Pinjaman';
+            accountBalances[tx.akunTujuan] += destLiability ? -nom : nom;
+          }
+        }
+      });
+
+      let totalAssets = 0;
+      let totalLiabilities = 0;
+      ACCOUNTS_CONFIG.forEach(acc => {
+        const val = accountBalances[acc.name] || 0;
+        if (acc.group === 'Aset') totalAssets += val;
+        else totalLiabilities += val;
+      });
+
+      const netWorth = totalAssets - totalLiabilities;
+
+      let totalIncome = 0;
+      let incomeCount = 0;
+      let totalExpense = 0;
+      let expenseCount = 0;
+      const expenseByCategory = {};
+
+      filteredTx.forEach(tx => {
+        const nom = Number(tx.nominal) || 0;
+        if (tx.tipe === 'Pemasukan') {
+          totalIncome += nom;
+          incomeCount++;
+        } else if (tx.tipe === 'Pengeluaran') {
+          totalExpense += nom;
+          expenseCount++;
+          const cat = tx.kategori || 'Lainnya';
+          expenseByCategory[cat] = (expenseByCategory[cat] || 0) + nom;
+        }
+      });
+
+      return {
+        filteredTx,
+        accountBalances,
+        totalAssets,
+        totalLiabilities,
+        netWorth,
+        totalIncome,
+        incomeCount,
+        totalExpense,
+        expenseCount,
+        expenseByCategory
+      };
+    }
+
+    // ---------------------------------------------------------
+    // 6. MASTER RENDER PIPELINE
+    // ---------------------------------------------------------
+    function renderAll() {
+      const snap = computeFinancialSnapshot();
+
+      // KPIs
+      document.getElementById('kpiNetWorth').textContent = formatIDR(snap.netWorth);
+      document.getElementById('kpiIncome').textContent = formatIDR(snap.totalIncome);
+      document.getElementById('kpiExpense').textContent = formatIDR(snap.totalExpense);
+      document.getElementById('kpiTotalAssets').textContent = formatIDR(snap.totalAssets);
+      document.getElementById('kpiTotalLiabilities').textContent = formatIDR(snap.totalLiabilities);
+
+      document.getElementById('kpiIncomeCount').textContent = `${snap.incomeCount} transaksi`;
+      document.getElementById('kpiExpenseCount').textContent = `${snap.expenseCount} transaksi`;
+
+      const savingsRate = snap.totalIncome > 0 ? (((snap.totalIncome - snap.totalExpense) / snap.totalIncome) * 100).toFixed(1) : '0.0';
+      document.getElementById('badgeNetWorth').textContent = `${Number(savingsRate) >= 0 ? '+' : ''}${savingsRate}%`;
+      document.getElementById('kpiNetStatus').textContent = snap.netWorth === 0 && state.transactions.length === 0
+        ? 'Blank State'
+        : (snap.netWorth >= 0 ? 'Surplus Sehat' : 'Defisit');
+
+      const assetRatio = (snap.totalAssets + snap.totalLiabilities) > 0
+        ? Math.round((snap.totalAssets / (snap.totalAssets + snap.totalLiabilities)) * 100)
+        : 100;
+      document.getElementById('badgeRatio').textContent = `${assetRatio}% Aset`;
+      document.getElementById('badgeIncome').textContent = snap.totalIncome > 0 ? '+Aktif' : '+0%';
+      document.getElementById('badgeExpense').textContent = snap.totalExpense > 0 ? '-Aktif' : '-0%';
+
+      // Stock Current Readout
+      document.getElementById('stockHoverVal').textContent = formatIDR(snap.netWorth);
+
+      // Wallet Stack Fan-Out
+      renderWalletStack(snap);
+
+      // Recent Transactions & Compact Neraca
+      renderRecentTransactions(snap.filteredTx);
+      renderCompactNeraca(snap);
+
+      // Full Neraca & Full Transactions
+      renderFullNeraca(snap);
+      renderTransactionsTable();
+
+      // 4 Custom Interactive SVG Charts
+      renderStockSvgChart(snap);
+      renderGroupedBarSvgChart(snap);
+      renderDonutSvgChart(snap);
+      renderStackedBarSvgChart(snap);
+    }
+
+    function renderWalletStack(snap) {
+      const container = document.getElementById('walletFanContainer');
+      if (!container) return;
+      const top4 = ['Aset Investasi', 'E-Wallet', 'Kas Tunai', 'Rekening Bank Utama'];
+      const cardStyles = [
+        'bg-zinc-900 text-white border border-white/15',
+        'bg-gradient-to-r from-vaultx-midnight to-vaultx-violet text-white border border-white/20',
+        'bg-black text-white border border-vaultx-glow/50',
+        'bg-gradient-to-r from-vaultx-lime to-[#d6ff6b] text-black border border-black/20 shadow-lg'
+      ];
+
+      container.innerHTML = top4.map((name, idx) => {
+        const val = snap.accountBalances[name] || 0;
+        return `
+          <div data-idx="${idx}" class="wallet-stack-item ${cardStyles[idx]}">
+            <div class="flex items-center justify-between text-[10px] font-mono uppercase opacity-75">
+              <span>${name}</span>
+              <span>VAULTX</span>
+            </div>
+            <div class="font-editorial text-lg font-extrabold mt-1">${formatIDR(val)}</div>
+          </div>
+        `;
+      }).join('');
+
+      const liquid = (snap.accountBalances['Rekening Bank Utama'] || 0) + (snap.accountBalances['Kas Tunai'] || 0) + (snap.accountBalances['E-Wallet'] || 0);
+      document.getElementById('walletLiquidTotal').textContent = formatIDR(liquid);
+    }
+
+    function renderRecentTransactions(txList) {
+      const container = document.getElementById('recentTransactionsList');
+      if (!container) return;
+      if (!txList.length) {
+        container.innerHTML = `
+          <div class="py-8 text-center rounded-2xl border border-dashed border-black/10 dark:border-white/10">
+            <p class="text-xs font-semibold text-zinc-500">Belum ada transaksi tercatat (Blank State Rp 0).</p>
+            <button type="button" onclick="openTransactionModal('Pengeluaran')" class="mt-2.5 px-4 py-1.5 rounded-full bg-vaultx-violet text-white text-[11px] font-bold">
+              + Catat Transaksi Pertama
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const latest = [...txList].slice(-5).reverse();
+      container.innerHTML = latest.map(tx => {
+        const isInc = tx.tipe === 'Pemasukan';
+        const isTrf = tx.tipe === 'Transfer';
+        const badgeColor = isInc ? 'bg-vaultx-lime/20 text-emerald-500 dark:text-vaultx-lime' : (isTrf ? 'bg-vaultx-violet/20 text-vaultx-violet dark:text-vaultx-lavender' : 'bg-rose-500/15 text-rose-500');
+        const sign = isInc ? '+' : (isTrf ? '⇄ ' : '-');
+        return `
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] hover:bg-black/[0.05] dark:hover:bg-white/[0.06] transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="px-2.5 py-1 rounded-xl text-[10px] font-mono font-bold ${badgeColor}">${tx.tipe.slice(0, 3).toUpperCase()}</span>
+              <div class="truncate">
+                <div class="text-xs font-bold truncate">${tx.deskripsi || tx.kategori}</div>
+                <div class="text-[10px] text-zinc-500 truncate">${tx.tanggal} • ${tx.akun}</div>
+              </div>
+            </div>
+            <div class="font-mono text-xs font-extrabold shrink-0 ml-2 ${isInc ? 'text-emerald-500 dark:text-vaultx-lime' : ''}">
+              ${sign}${formatIDR(tx.nominal)}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCompactNeraca(snap) {
+      const container = document.getElementById('compactNeracaList');
+      if (!container) return;
+      container.innerHTML = ACCOUNTS_CONFIG.slice(0, 5).map(acc => {
+        const val = snap.accountBalances[acc.name] || 0;
+        return `
+          <div class="flex items-center justify-between text-xs py-1.5 border-b border-black/5 dark:border-white/5 last:border-0">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full" style="background:${acc.color}"></span>
+              <span class="font-medium">${acc.name}</span>
+            </div>
+            <span class="font-mono font-bold">${formatIDR(val)}</span>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('compactEquityVal').textContent = formatIDR(snap.netWorth);
+    }
+
+    function renderFullNeraca(snap) {
+      const assetsBox = document.getElementById('neracaAssetsTable');
+      const liabBox = document.getElementById('neracaLiabilitiesTable');
+      if (!assetsBox || !liabBox) return;
+
+      assetsBox.innerHTML = ACCOUNTS_CONFIG.filter(a => a.group === 'Aset').map(acc => `
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04]">
+          <div>
+            <div class="text-xs font-bold">${acc.name}</div>
+            <div class="text-[10px] font-mono text-zinc-500">Saldo Awal: ${formatIDR(state.openingBalances[acc.name] || 0)}</div>
+          </div>
+          <div class="font-mono text-sm font-extrabold">${formatIDR(snap.accountBalances[acc.name] || 0)}</div>
+        </div>
+      `).join('');
+
+      liabBox.innerHTML = ACCOUNTS_CONFIG.filter(a => a.group === 'Kewajiban').map(acc => `
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04]">
+          <div>
+            <div class="text-xs font-bold">${acc.name}</div>
+            <div class="text-[10px] font-mono text-zinc-500">Saldo Awal: ${formatIDR(state.openingBalances[acc.name] || 0)}</div>
+          </div>
+          <div class="font-mono text-sm font-extrabold text-rose-500">${formatIDR(snap.accountBalances[acc.name] || 0)}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('neracaFullAssets').textContent = formatIDR(snap.totalAssets);
+      document.getElementById('neracaFullLiabilities').textContent = formatIDR(snap.totalLiabilities);
+      document.getElementById('neracaFullEquity').textContent = formatIDR(snap.netWorth);
+    }
+
+    function renderTransactionsTable() {
+      const tbody = document.getElementById('fullTransactionsBody');
+      if (!tbody) return;
+      const filterTipe = document.getElementById('filterTipeTx') ? document.getElementById('filterTipeTx').value : 'ALL';
+      const rows = [...state.transactions].reverse().filter(tx => filterTipe === 'ALL' || tx.tipe === filterTipe);
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-zinc-500">Belum ada data transaksi (Blank State).</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(tx => {
+        const isInc = tx.tipe === 'Pemasukan';
+        return `
+          <tr class="hover:bg-black/[0.02] dark:hover:bg-white/[0.03]">
+            <td class="py-3 px-3 font-mono">${tx.tanggal}</td>
+            <td class="py-3 px-3 font-bold">${tx.tipe}</td>
+            <td class="py-3 px-3">${tx.kategori || '-'}</td>
+            <td class="py-3 px-3">${tx.akun}${tx.akunTujuan ? ' → ' + tx.akunTujuan : ''}</td>
+            <td class="py-3 px-3 text-zinc-500">${tx.deskripsi || '-'}</td>
+            <td class="py-3 px-3 text-right font-mono font-bold ${isInc ? 'text-emerald-500 dark:text-vaultx-lime' : ''}">${formatIDR(tx.nominal)}</td>
+            <td class="py-3 px-3 text-center">
+              <button type="button" onclick="deleteTransaction('${tx.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-500 hover:bg-rose-500 hover:text-white text-[10px] font-bold transition">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 7. PURE CUSTOM RESPONSIVE SVG CHARTS (ZERO EXTERNAL DEPS)
+    // ---------------------------------------------------------
+    function renderStockSvgChart(snap) {
+      const box = document.getElementById('svgStockChart');
+      if (!box) return;
+
+      // Build chronological cumulative curve starting from initial net worth
+      let initialAssets = 0;
+      let initialLiab = 0;
+      ACCOUNTS_CONFIG.forEach(a => {
+        const v = Number(state.openingBalances[a.name]) || 0;
+        if (a.group === 'Aset') initialAssets += v;
+        else initialLiab += v;
+      });
+      const baseNet = initialAssets - initialLiab;
+
+      const sorted = [...snap.filteredTx].sort((a, b) => String(a.tanggal).localeCompare(String(b.tanggal)));
+      const points = [{ label: 'Awal', value: baseNet }];
+      let running = baseNet;
+
+      sorted.forEach(tx => {
+        const nom = Number(tx.nominal) || 0;
+        if (tx.tipe === 'Pemasukan') running += nom;
+        else if (tx.tipe === 'Pengeluaran') running -= nom;
+        points.push({ label: tx.tanggal.slice(5) || tx.tanggal, value: running });
+      });
+
+      if (points.length === 1) {
+        points.push({ label: 'Hari Ini', value: baseNet });
+      }
+
+      const w = 640;
+      const h = 220;
+      const padL = 16;
+      const padR = 16;
+      const padT = 22;
+      const padB = 28;
+
+      const vals = points.map(p => p.value);
+      let minV = Math.min(...vals);
+      let maxV = Math.max(...vals);
+      if (minV === maxV) {
+        minV = minV - 100000;
+        maxV = maxV + 100000;
+      }
+
+      const coords = points.map((p, i) => {
+        const x = padL + (i / (points.length - 1)) * (w - padL - padR);
+        const y = padT + (1 - (p.value - minV) / (maxV - minV)) * (h - padT - padB);
+        return { x, y, ...p };
+      });
+
+      const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
+      const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${h - padB} L ${coords[0].x.toFixed(1)} ${h - padB} Z`;
+
+      const dotsSvg = coords.map((c, idx) => `
+        <g class="stock-pt cursor-pointer" onmouseenter="updateStockHover('${c.label}', ${c.value}, ${c.x}, ${c.y})" onclick="updateStockHover('${c.label}', ${c.value}, ${c.x}, ${c.y})">
+          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="12" fill="transparent" />
+          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${idx === coords.length - 1 ? 4.5 : 3}" fill="#C6FF33" stroke="#000000" stroke-width="1.5" />
+        </g>
+      `).join('');
+
+      const xLabelsSvg = coords.filter((_, idx) => idx === 0 || idx === coords.length - 1 || idx % Math.ceil(coords.length / 5) === 0)
+        .map(c => `<text x="${c.x.toFixed(1)}" y="${h - 6}" text-anchor="middle" fill="#71717A" font-size="10" font-family="JetBrains Mono, monospace">${c.label}</text>`)
+        .join('');
+
+      box.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-full overflow-visible">
+          <defs>
+            <linearGradient id="vaultxStockGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7C5CFF" stop-opacity="0.48" />
+              <stop offset="65%" stop-color="#C6FF33" stop-opacity="0.12" />
+              <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 4" />
+          <line x1="${padL}" y1="${(h - padB + padT) / 2}" x2="${w - padR}" y2="${(h - padB + padT) / 2}" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 4" />
+          <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="rgba(255,255,255,0.12)" />
+          <line id="stockCrosshairX" x1="${coords[coords.length - 1].x}" y1="${padT}" x2="${coords[coords.length - 1].x}" y2="${h - padB}" stroke="#C6FF33" stroke-width="1" stroke-dasharray="3 3" opacity="0.5" />
+          <path d="${areaPath}" fill="url(#vaultxStockGrad)" />
+          <path d="${linePath}" fill="none" stroke="#C6FF33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          ${dotsSvg}
+          ${xLabelsSvg}
+        </svg>
+      `;
+    }
+
+    function updateStockHover(label, val, x) {
+      const dEl = document.getElementById('stockHoverDate');
+      const vEl = document.getElementById('stockHoverVal');
+      const line = document.getElementById('stockCrosshairX');
+      if (dEl) dEl.textContent = label;
+      if (vEl) vEl.textContent = formatIDR(val);
+      if (line) line.setAttribute('x1', x), line.setAttribute('x2', x);
+    }
+
+    function renderGroupedBarSvgChart(snap) {
+      const box = document.getElementById('svgBarChart');
+      if (!box) return;
+
+      // Group by date/month or fallback single period
+      const groupsMap = {};
+      snap.filteredTx.forEach(tx => {
+        if (tx.tipe === 'Transfer') return;
+        const key = (tx.tanggal || 'Periode').slice(0, 7);
+        if (!groupsMap[key]) groupsMap[key] = { label: key, inc: 0, exp: 0 };
+        if (tx.tipe === 'Pemasukan') groupsMap[key].inc += Number(tx.nominal) || 0;
+        if (tx.tipe === 'Pengeluaran') groupsMap[key].exp += Number(tx.nominal) || 0;
+      });
+
+      let groups = Object.values(groupsMap).slice(-5);
+      if (!groups.length) {
+        groups = [{ label: 'Saat Ini', inc: 0, exp: 0 }];
+      }
+
+      const maxVal = Math.max(100000, ...groups.flatMap(g => [g.inc, g.exp]));
+      const w = 420;
+      const h = 200;
+      const padB = 26;
+      const padT = 16;
+      const chartH = h - padB - padT;
+      const slotW = w / groups.length;
+
+      const barsSvg = groups.map((g, i) => {
+        const cx = i * slotW + slotW / 2;
+        const incH = Math.max(4, (g.inc / maxVal) * chartH);
+        const expH = Math.max(4, (g.exp / maxVal) * chartH);
+        return `
+          <g>
+            <rect x="${cx - 18}" y="${h - padB - incH}" width="15" height="${incH}" rx="6" fill="#C6FF33" />
+            <rect x="${cx + 3}" y="${h - padB - expH}" width="15" height="${expH}" rx="6" fill="#7D39EB" />
+            <text x="${cx}" y="${h - 6}" text-anchor="middle" fill="#71717A" font-size="10" font-family="JetBrains Mono, monospace">${g.label}</text>
+          </g>
+        `;
+      }).join('');
+
+      box.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-full">
+          <line x1="10" y1="${h - padB}" x2="${w - 10}" y2="${h - padB}" stroke="rgba(128,128,128,0.2)" />
+          ${barsSvg}
+        </svg>
+      `;
+    }
+
+    function renderDonutSvgChart(snap) {
+      const box = document.getElementById('svgDonutChart');
+      const legend = document.getElementById('donutLegendList');
+      if (!box || !legend) return;
+
+      const entries = Object.entries(snap.expenseByCategory).sort((a, b) => b[1] - a[1]);
+      const palette = ['#7D39EB', '#C6FF33', '#38BDF8', '#FB7185', '#A855F7', '#34D399'];
+      const r = 56;
+      const circ = 2 * Math.PI * r;
+
+      if (!entries.length || snap.totalExpense <= 0) {
+        box.innerHTML = `
+          <svg viewBox="0 0 160 160" class="w-40 h-40">
+            <circle cx="80" cy="80" r="${r}" fill="none" stroke="rgba(124,92,255,0.2)" stroke-width="16" />
+            <text x="80" y="76" text-anchor="middle" fill="#71717A" font-size="9" font-family="Plus Jakarta Sans, sans-serif">TOTAL KELUAR</text>
+            <text x="80" y="93" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">Rp 0</text>
+          </svg>
+        `;
+        legend.innerHTML = `<div class="text-center text-zinc-500">Belum ada pengeluaran</div>`;
+        return;
+      }
+
+      let offset = 0;
+      const arcs = entries.map(([cat, val], idx) => {
+        const pct = val / snap.totalExpense;
+        const dash = pct * circ;
+        const seg = `<circle cx="80" cy="80" r="${r}" fill="none" stroke="${palette[idx % palette.length]}" stroke-width="16" stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-offset).toFixed(1)}" transform="rotate(-90 80 80)" />`;
+        offset += dash;
+        return seg;
+      }).join('');
+
+      box.innerHTML = `
+        <svg viewBox="0 0 160 160" class="w-40 h-40">
+          ${arcs}
+          <text x="80" y="75" text-anchor="middle" fill="#71717A" font-size="8.5" font-weight="600">PENGELUARAN</text>
+          <text x="80" y="92" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800" font-family="JetBrains Mono, monospace">${formatShortIDR(snap.totalExpense)}</text>
+        </svg>
+      `;
+
+      legend.innerHTML = entries.slice(0, 3).map(([cat, val], idx) => {
+        const pct = Math.round((val / snap.totalExpense) * 100);
+        return `
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-1.5 truncate">
+              <i class="w-2 h-2 rounded-full shrink-0" style="background:${palette[idx % palette.length]}"></i>
+              <span class="truncate">${cat}</span>
+            </span>
+            <span class="font-mono font-bold">${pct}%</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderStackedBarSvgChart(snap) {
+      const box = document.getElementById('svgStackedChart');
+      const tag = document.getElementById('stackedHealthTag');
+      if (!box) return;
+
+      const totalMix = snap.totalAssets + snap.totalLiabilities;
+      const assetPct = totalMix > 0 ? Math.round((snap.totalAssets / totalMix) * 100) : 100;
+      const liabPct = totalMix > 0 ? 100 - assetPct : 0;
+
+      if (tag) tag.textContent = `${liabPct}% Utang`;
+
+      // Wallet breakdown inside Assets
+      const walletItems = ACCOUNTS_CONFIG.filter(a => a.group === 'Aset').map(a => ({
+        name: a.name,
+        val: Math.max(0, snap.accountBalances[a.name] || 0),
+        color: a.color
+      }));
+      const sumPosAssets = walletItems.reduce((s, x) => s + x.val, 0);
+
+      const walletSegments = sumPosAssets > 0
+        ? walletItems.map(w => `<div style="width:${(w.val / sumPosAssets) * 100}%; background:${w.color}" class="h-full transition-all duration-500" title="${w.name}: ${formatIDR(w.val)}"></div>`).join('')
+        : `<div class="w-full h-full bg-vaultx-violet/25"></div>`;
+
+      box.innerHTML = `
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs font-bold">
+            <span>Aset (${assetPct}%) vs Kewajiban (${liabPct}%)</span>
+            <span class="font-mono">${formatShortIDR(snap.totalAssets)}</span>
+          </div>
+          <div class="w-full h-5 rounded-full overflow-hidden flex bg-black/10 dark:bg-white/10">
+            <div style="width:${assetPct}%" class="h-full bg-vaultx-lime transition-all duration-500"></div>
+            <div style="width:${liabPct}%" class="h-full bg-rose-500 transition-all duration-500"></div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs font-bold">
+            <span>Alokasi Dompet Aset</span>
+            <span class="font-mono text-zinc-500">5 Pos</span>
+          </div>
+          <div class="w-full h-5 rounded-full overflow-hidden flex bg-black/10 dark:bg-white/10">
+            ${walletSegments}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1 text-[11px]">
+          <div class="p-2.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.04]">
+            <div class="text-zinc-500">Total Aset</div>
+            <div class="font-mono font-bold mt-0.5">${formatIDR(snap.totalAssets)}</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.04]">
+            <div class="text-zinc-500">Total Utang</div>
+            <div class="font-mono font-bold text-rose-500 mt-0.5">${formatIDR(snap.totalLiabilities)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // 8. FORMS, QUICK-ENTRY & STATE ACTIONS
+    // ---------------------------------------------------------
+    function openTransactionModal(type = 'Pengeluaran') {
+      toggleFab(false);
+      setTxType(type);
+      setDefaultTxDate();
+      document.getElementById('txNominal').value = '';
+      document.getElementById('txDeskripsi').value = '';
+      openModal('transactionModal');
+      setTimeout(() => document.getElementById('txNominal').focus(), 100);
+    }
+
+    function setTxType(type) {
+      document.getElementById('txTipe').value = type;
+      const types = ['Pengeluaran', 'Pemasukan', 'Transfer'];
+      const activeStyles = {
+        Pengeluaran: 'bg-rose-500 text-white',
+        Pemasukan: 'bg-vaultx-lime text-black',
+        Transfer: 'bg-vaultx-violet text-white'
+      };
+
+      types.forEach(t => {
+        const btn = document.getElementById('btnType' + t);
+        if (btn) {
+          btn.className = `py-2 rounded-xl text-xs font-bold transition ${t === type ? activeStyles[t] : 'text-zinc-500'}`;
+        }
+      });
+
+      const destWrap = document.getElementById('txAkunTujuanWrapper');
+      const catWrap = document.getElementById('txKategoriWrapper');
+      if (type === 'Transfer') {
+        destWrap.classList.remove('hidden');
+        catWrap.classList.add('hidden');
+      } else {
+        destWrap.classList.add('hidden');
+        catWrap.classList.remove('hidden');
+        populateCategoryDropdown(type);
+      }
+    }
+
+    function populateCategoryDropdown(type) {
+      const sel = document.getElementById('txKategori');
+      if (!sel) return;
+      const list = CATEGORIES_BY_TYPE[type] || ['Lainnya'];
+      sel.innerHTML = list.map(c => `<option value="${c}" class="bg-zinc-900 text-white">${c}</option>`).join('');
+    }
+
+    function setDefaultTxDate() {
+      const inp = document.getElementById('txTanggal');
+      if (inp) inp.value = new Date().toISOString().slice(0, 10);
+    }
+
+    function formatCurrencyInput(el) {
+      const raw = el.value.replace(/\D/g, '');
+      el.value = raw ? Number(raw).toLocaleString('id-ID') : '';
+    }
+
+    function parseFormattedNumber(str) {
+      return Number(String(str || '').replace(/\D/g, '')) || 0;
+    }
+
+    function handleSaveTransaction(e) {
+      e.preventDefault();
+      const tipe = document.getElementById('txTipe').value;
+      const nominal = parseFormattedNumber(document.getElementById('txNominal').value);
+      if (nominal <= 0) return;
+
+      const akun = document.getElementById('txAkun').value;
+      const akunTujuan = tipe === 'Transfer' ? document.getElementById('txAkunTujuan').value : '';
+      const kategori = tipe === 'Transfer' ? 'Transfer Antar Dompet' : document.getElementById('txKategori').value;
+      const tanggal = document.getElementById('txTanggal').value || new Date().toISOString().slice(0, 10);
+      const deskripsi = document.getElementById('txDeskripsi').value.trim();
+
+      const newTx = {
+        id: 'TRX-' + Date.now(),
+        tanggal,
+        tipe,
+        kategori,
+        akun,
+        akunTujuan,
+        deskripsi,
+        nominal
+      };
+
+      state.transactions.push(newTx);
+      saveStateToStorage();
+
+      // Auto-reset input fields after save (Blank State rule)
+      document.getElementById('txNominal').value = '';
+      document.getElementById('txDeskripsi').value = '';
+
+      closeModal('transactionModal');
+      renderAll();
+      showIslandToast(`Tersimpan: ${tipe} ${formatIDR(nominal)}`);
+
+      if (state.scriptUrl) {
+        pushTransactionToGoogleSheets(newTx);
+      }
+    }
+
+    function deleteTransaction(id) {
+      state.transactions = state.transactions.filter(t => t.id !== id);
+      saveStateToStorage();
+      renderAll();
+      showIslandToast('Transaksi dihapus');
+    }
+
+    function renderOpeningBalanceInputs() {
+      const box = document.getElementById('openingBalanceFields');
+      if (!box) return;
+      box.innerHTML = ACCOUNTS_CONFIG.map(acc => {
+        const val = Number(state.openingBalances[acc.name]) || 0;
+        return `
+          <div class="flex items-center justify-between gap-3 p-2.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04]">
+            <div>
+              <div class="text-xs font-bold">${acc.name}</div>
+              <div class="text-[10px] font-mono ${acc.group === 'Aset' ? 'text-emerald-500' : 'text-rose-500'}">${acc.group}</div>
+            </div>
+            <div class="relative w-40">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[11px] font-mono text-zinc-500">Rp</span>
+              <input type="text" inputmode="numeric" data-acc-balance="${acc.name}" value="${val > 0 ? val.toLocaleString('id-ID') : ''}" placeholder="0" oninput="formatCurrencyInput(this)"
+                class="w-full pl-8 pr-3 py-2 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 text-right font-mono text-xs font-bold focus:outline-none focus:border-vaultx-lime" />
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleSaveOpeningBalances(e) {
+      e.preventDefault();
+      document.querySelectorAll('[data-acc-balance]').forEach(inp => {
+        const accName = inp.getAttribute('data-acc-balance');
+        state.openingBalances[accName] = parseFormattedNumber(inp.value);
+      });
+      saveStateToStorage();
+      closeModal('balanceModal');
+      renderAll();
+      showIslandToast('Saldo awal neraca diperbarui');
+    }
+
+    function resetToBlankState() {
+      ACCOUNTS_CONFIG.forEach(acc => {
+        state.openingBalances[acc.name] = 0;
+      });
+      state.transactions = [];
+      saveStateToStorage();
+      closeModal('resetModal');
+      renderAll();
+      showIslandToast('Reset Selesai • Blank State (Rp 0)');
+    }
+
+    function loadOptionalDemoData() {
+      state.openingBalances = {
+        'Rekening Bank Utama': 18500000,
+        'Kas Tunai': 1500000,
+        'E-Wallet': 2450000,
+        'Aset Investasi': 12000000,
+        'Piutang': 0,
+        'Kartu Kredit': 1200000,
+        'Cicilan / Pinjaman': 3500000
+      };
+      const today = new Date().toISOString().slice(0, 10);
+      state.transactions = [
+        { id: 'DEMO-1', tanggal: today, tipe: 'Pemasukan', kategori: 'Gaji & Tunjangan', akun: 'Rekening Bank Utama', deskripsi: 'Gaji Bulanan', nominal: 9500000 },
+        { id: 'DEMO-2', tanggal: today, tipe: 'Pengeluaran', kategori: 'Kebutuhan Pokok', akun: 'E-Wallet', deskripsi: 'Belanja Mingguan', nominal: 850000 },
+        { id: 'DEMO-3', tanggal: today, tipe: 'Pengeluaran', kategori: 'Tagihan & Utilitas', akun: 'Rekening Bank Utama', deskripsi: 'Listrik & Internet', nominal: 650000 }
+      ];
+      saveStateToStorage();
+      closeModal('resetModal');
+      renderAll();
+      showIslandToast('Mode Simulasi Aktif');
+    }
+
+    // ---------------------------------------------------------
+    // 9. GOOGLE APPS SCRIPT TWO-WAY SYNC
+    // ---------------------------------------------------------
+    function saveScriptUrlFromSettings() {
+      const url = document.getElementById('settingsScriptUrlInput').value.trim();
+      state.scriptUrl = url;
+      saveStateToStorage();
+      closeModal('settingsModal');
+      if (url) {
+        updateSyncIndicators('connected', 'Menghubungkan ke Drive...');
+        syncFromGoogleSheets();
+      } else {
+        updateSyncIndicators('local', 'Mode Lokal • URL Kosong');
+      }
+    }
+
+    function updateSyncIndicators(status, text) {
+      const dot = document.getElementById('islandDot');
+      const sideDot = document.getElementById('sidebarSyncDot');
+      const statusText = document.getElementById('settingsStatusText');
+      if (status === 'connected') {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-vaultx-lime animate-pulse';
+        if (sideDot) sideDot.className = 'w-2 h-2 rounded-full bg-vaultx-lime';
+        if (statusText) statusText.textContent = 'Terhubung ke: ' + state.scriptUrl;
+      } else {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-vaultx-glow';
+        if (sideDot) sideDot.className = 'w-2 h-2 rounded-full bg-zinc-500';
+        if (statusText) statusText.textContent = 'Belum ada URL terpasang (berjalan dalam Mode Lokal).';
+      }
+      showIslandToast(text);
+    }
+
+    async function pushTransactionToGoogleSheets(tx) {
+      if (!state.scriptUrl) return;
+      try {
+        await fetch(state.scriptUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'add_transaksi',
+            id: tx.id,
+            tanggal: tx.tanggal,
+            tipe: tx.tipe,
+            kategori: tx.kategori,
+            akun: tx.akun,
+            deskripsi: tx.deskripsi,
+            nominal: tx.nominal
+          })
+        });
+        showIslandToast('Terkirim ke Google Sheets');
+      } catch (err) {
+        showIslandToast('Tersimpan Lokal (Offline)');
+      }
+    }
+
+    async function syncFromGoogleSheets() {
+      if (!state.scriptUrl) {
+        openModal('settingsModal');
+        return;
+      }
+      showIslandToast('Menyinkronkan Google Drive...');
+      try {
+        const res = await fetch(state.scriptUrl + '?action=all');
+        const json = await res.json();
+        if (json && json.status === 'success' && json.data && Array.isArray(json.data.transaksi)) {
+          state.transactions = json.data.transaksi.map((row, idx) => ({
+            id: row['ID Transaksi'] || 'SHEET-' + idx,
+            tanggal: String(row['Tanggal'] || '').slice(0, 10) || new Date().toISOString().slice(0, 10),
+            tipe: row['Tipe'] || 'Pengeluaran',
+            kategori: row['Kategori'] || 'Lainnya',
+            akun: row['Akun/Dompet'] || 'Rekening Bank Utama',
+            deskripsi: row['Deskripsi'] || '',
+            nominal: Number(row['Nominal (IDR)']) || 0
+          }));
+          saveStateToStorage();
+          renderAll();
+          showIslandToast('Sinkronisasi Drive Berhasil');
+        }
+      } catch (err) {
+        showIslandToast('Gagal tarik data Drive (cek izin Web App)');
+      }
+    }
+
+    function showIslandToast(msg) {
+      const el = document.getElementById('islandText');
+      if (el) el.textContent = msg;
+    }
+
+    // Boot immediately when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
