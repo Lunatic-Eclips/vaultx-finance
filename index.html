@@ -144,6 +144,150 @@
       border: 1px solid var(--glass-border);
     }
 
+    /* Apple / iOS-Inspired Floating Liquid Glass Bottom Dock */
+    .liquid-glass-dock {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.86) 0%,
+        rgba(248, 249, 252, 0.72) 50%,
+        rgba(233, 226, 255, 0.78) 100%
+      );
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1px solid rgba(9, 9, 11, 0.09);
+      box-shadow:
+        0 18px 42px -12px rgba(9, 9, 11, 0.16),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 1px rgba(125, 57, 235, 0.08);
+    }
+
+    html.dark .liquid-glass-dock {
+      background: linear-gradient(
+        135deg,
+        rgba(28, 26, 38, 0.78) 0%,
+        rgba(14, 13, 22, 0.84) 50%,
+        rgba(46, 34, 82, 0.45) 100%
+      );
+      backdrop-filter: blur(30px) saturate(200%);
+      -webkit-backdrop-filter: blur(30px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 22px 48px -10px rgba(0, 0, 0, 0.85),
+        0 0 28px -8px rgba(124, 92, 255, 0.32),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.28),
+        inset 0 -1px 1px rgba(198, 255, 51, 0.12);
+    }
+
+    /* iOS 26 / 27 Sliding Refractive Glass Pill Lens (Bottom Nav) */
+    .ios-nav-lens {
+      position: absolute;
+      top: -5px;
+      bottom: -5px;
+      border-radius: 9999px;
+      pointer-events: none;
+      transition: transform 0.38s cubic-bezier(0.22, 1.18, 0.36, 1), width 0.32s ease;
+      background: radial-gradient(
+        120% 120% at 30% 20%,
+        rgba(255, 255, 255, 0.88) 0%,
+        rgba(255, 255, 255, 0.42) 55%,
+        rgba(233, 226, 255, 0.55) 100%
+      );
+      backdrop-filter: blur(14px) brightness(1.06);
+      -webkit-backdrop-filter: blur(14px) brightness(1.06);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 10px 24px -6px rgba(9, 9, 11, 0.18),
+        inset 0 2px 3px rgba(255, 255, 255, 1),
+        inset 0 -2px 4px rgba(125, 57, 235, 0.14);
+    }
+
+    html.dark .ios-nav-lens {
+      background: radial-gradient(
+        120% 120% at 30% 20%,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(124, 92, 255, 0.16) 55%,
+        rgba(15, 15, 22, 0.45) 100%
+      );
+      backdrop-filter: blur(16px) brightness(1.15);
+      -webkit-backdrop-filter: blur(16px) brightness(1.15);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow:
+        0 12px 28px -6px rgba(0, 0, 0, 0.72),
+        0 0 18px -4px rgba(124, 92, 255, 0.45),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.45),
+        inset 0 -2px 4px rgba(198, 255, 51, 0.16);
+    }
+
+    /* Tactile Refractive Glass Toggle Switch (Light / Nocturne) */
+    .glass-theme-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 112px;
+      height: 40px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      cursor: pointer;
+      user-select: none;
+      background: linear-gradient(180deg, rgba(226, 232, 240, 0.9) 0%, rgba(241, 245, 249, 0.95) 100%);
+      border: 1px solid rgba(9, 9, 11, 0.1);
+      box-shadow:
+        inset 0 2px 6px rgba(15, 23, 42, 0.12),
+        0 4px 14px rgba(15, 23, 42, 0.06);
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    html.dark .glass-theme-switch {
+      background: linear-gradient(180deg, #121217 0%, #1C1C24 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        inset 0 3px 8px rgba(0, 0, 0, 0.85),
+        0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .glass-theme-knob {
+      position: absolute;
+      top: -4px;
+      left: -3px;
+      width: 46px;
+      height: 46px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.4s cubic-bezier(0.22, 1.18, 0.36, 1), background 0.35s ease, box-shadow 0.35s ease;
+      background: radial-gradient(
+        130% 130% at 30% 22%,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(255, 255, 255, 0.55) 52%,
+        rgba(226, 232, 240, 0.65) 100%
+      );
+      backdrop-filter: blur(12px) saturate(160%);
+      -webkit-backdrop-filter: blur(12px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 8px 20px rgba(15, 23, 42, 0.18),
+        inset 0 2px 3px rgba(255, 255, 255, 1),
+        inset 0 -2px 4px rgba(125, 57, 235, 0.15);
+    }
+
+    html.dark .glass-theme-knob {
+      transform: translateX(70px);
+      background: radial-gradient(
+        130% 130% at 30% 22%,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(38, 36, 52, 0.48) 55%,
+        rgba(12, 12, 18, 0.72) 100%
+      );
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.75),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.45),
+        inset 0 -2px 5px rgba(124, 92, 255, 0.25);
+    }
+
     /* Border Glow & Prismatic Ripple */
     .border-glow-pill {
       position: relative;
@@ -158,6 +302,7 @@
       background: linear-gradient(90deg, #7D39EB, #C6FF33, #7C5CFF, #7D39EB);
       background-size: 250% 100%;
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
       animation: borderSweep 3.5s linear infinite;
@@ -223,16 +368,43 @@
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    #fabContainer.open .fab-menu-card {
+    #fabContainer.open .fab-menu-card,
+    #mobileFabSheet.open .fab-menu-card {
       opacity: 1;
       transform: translateY(0) scale(1);
       pointer-events: auto;
     }
-    #fabContainer.open .fab-icon-plus {
+    #fabContainer.open .fab-icon-plus,
+    #mobileDockPlusBtn.open .fab-icon-plus {
       transform: rotate(45deg);
     }
     .fab-icon-plus {
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Mobile Header & Safe-Area Adjustments */
+    @media (max-width: 768px) {
+      .mobile-hide-drive-btn {
+        display: none !important;
+      }
+      .mobile-safe-dock {
+        bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    /* Fix iOS Safari Date Input Overflow & Modal Box Sizing */
+    #transactionModal input,
+    #transactionModal select,
+    #balanceModal input,
+    #settingsModal input {
+      box-sizing: border-box;
+      max-width: 100%;
+      width: 100%;
+    }
+    input[type="date"] {
+      -webkit-appearance: none;
+      appearance: none;
+      min-height: 2.65rem;
     }
 
     /* Custom Thin Scrollbar */
@@ -261,30 +433,30 @@
   ========================================================== -->
   <section id="welcomeView" class="min-h-screen w-full aurora-bg relative flex flex-col justify-between overflow-hidden">
     <!-- Minimalist Top Navigation Bar -->
-    <header class="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-10 pt-6 sm:pt-8 pb-4 flex items-center justify-between">
+    <header class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-10 pt-5 sm:pt-8 pb-4 flex items-center justify-between gap-2">
       <!-- Left: VAULTX FINANCE Logo -->
-      <div class="flex items-center gap-3 select-none">
-        <div class="w-9 h-9 rounded-xl bg-black/85 border border-vaultx-glow/55 flex items-center justify-center shadow-[0_0_22px_rgba(124,92,255,0.5)]">
-          <svg class="w-5 h-5" viewBox="0 0 36 36" fill="none">
-            <circle cx="18" cy="18" r="13" stroke="#7C5CFF" stroke-width="2" />
-            <path d="M12.5 13.5L18 23.5L23.5 13.5" stroke="#E9E2FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="18" cy="12.5" r="1.8" fill="#C6FF33" />
-          </svg>
-        </div>
-        <div class="flex items-baseline gap-1.5">
-          <span class="font-editorial font-bold tracking-[0.14em] text-lg sm:text-xl dark:text-white text-zinc-950">VAULTX</span>
-          <span class="font-sans font-semibold text-[11px] tracking-[0.22em] text-vaultx-violet dark:text-vaultx-lavender uppercase">FINANCE</span>
-        </div>
-      </div>
+      <div class="flex items-center gap-2.5 sm:gap-3 select-none min-w-0">
+      <!-- Right: Glass Theme Toggle (Hubungkan Drive hidden on mobile <= 768px) -->
+      <div class="flex items-center gap-3 sm:gap-3.5 shrink-0">
+        <button type="button" onclick="toggleTheme()" id="welcomeThemeSwitch" aria-label="Ganti Tema Light / Nocturne" class="glass-theme-switch">
+          <span class="w-full flex items-center justify-between text-[11px] font-bold tracking-tight pointer-events-none">
+            <span id="welcomeLabelDark" class="text-zinc-400 transition-opacity duration-300">Dark</span>
+            <span id="welcomeLabelLight" class="text-zinc-600 transition-opacity duration-300">Light</span>
+          </span>
+          <span class="glass-theme-knob">
+            <!-- Sun Icon (Light Mode) -->
+            <svg id="welcomeIconSun" class="w-4 h-4 text-amber-500 drop-shadow-[0_0_6px_rgba(245,158,11,0.55)]" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="12" r="5" />
+              <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <!-- Glowing Crescent Moon Icon (Nocturne Dark Mode) -->
+            <svg id="welcomeIconMoon" class="hidden w-4 h-4 text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.85)]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </span>
+        </button>
 
-      <!-- Right: Subtle Theme Toggle & Hubungkan Drive Button -->
-      <div class="flex items-center gap-2.5 sm:gap-3">
-        <div class="flex items-center p-0.5 rounded-full glass-frosted">
-          <button type="button" onclick="setTheme('light')" id="welcomeLightBtn" class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition text-zinc-500">Light</button>
-          <button type="button" onclick="setTheme('dark')" id="welcomeDarkBtn" class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition bg-vaultx-violet text-white">Nocturne</button>
-        </div>
-
-        <button type="button" onclick="openModal('settingsModal')" class="prismatic-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-black/10 dark:border-white/15 dark:text-white text-zinc-900 font-semibold text-xs backdrop-blur-md transition">
+        <button type="button" onclick="openModal('settingsModal')" class="mobile-hide-drive-btn prismatic-btn hidden md:inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-black/10 dark:border-white/15 dark:text-white text-zinc-900 font-semibold text-xs backdrop-blur-md transition">
           <span>Hubungkan Drive</span>
         </button>
       </div>
@@ -458,34 +630,34 @@
               Siap mencatat keuangan
             </p>
           </div>
-        </div>
-
-        <!-- Right Controls: Period Filter, Dual Theme Toggle, Sync Button -->
-        <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Right Controls: Period Filter, Glass Theme Toggle, Sync Button -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
           <select id="periodFilter" onchange="renderAll()" class="px-3 py-2 rounded-full text-xs font-semibold bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/15 focus:outline-none">
             <option value="ALL" class="bg-zinc-900 text-white">Semua Periode</option>
             <option value="MONTH" class="bg-zinc-900 text-white">Bulan Ini</option>
             <option value="WEEK" class="bg-zinc-900 text-white">7 Hari Terakhir</option>
           </select>
 
-          <!-- Dual Theme Toggle -->
-          <div class="flex items-center p-1 rounded-full bg-black/5 dark:bg-white/10 border border-black/5 dark:border-white/10">
-            <button type="button" onclick="setTheme('light')" id="dashLightBtn" class="px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-bold transition flex items-center gap-1 text-zinc-500">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          <!-- Tactile Glass Theme Toggle -->
+          <button type="button" onclick="toggleTheme()" id="dashThemeSwitch" aria-label="Ganti Tema Light / Nocturne" class="glass-theme-switch">
+            <span class="w-full flex items-center justify-between text-[11px] font-bold tracking-tight pointer-events-none">
+              <span id="dashLabelDark" class="text-zinc-400 transition-opacity duration-300">Dark</span>
+              <span id="dashLabelLight" class="text-zinc-600 transition-opacity duration-300">Light</span>
+            </span>
+            <span class="glass-theme-knob">
+              <!-- Sun Icon (Light Mode) -->
+              <svg id="dashIconSun" class="w-4 h-4 text-amber-500 drop-shadow-[0_0_6px_rgba(245,158,11,0.55)]" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="12" r="5" />
+                <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
               </svg>
-              <span>Light</span>
-            </button>
-            <button type="button" onclick="setTheme('dark')" id="dashDarkBtn" class="px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-bold transition bg-vaultx-violet text-white flex items-center gap-1">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              <!-- Glowing Crescent Moon Icon (Nocturne Dark Mode) -->
+              <svg id="dashIconMoon" class="hidden w-4 h-4 text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.85)]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
               </svg>
-              <span>Nocturne</span>
-            </button>
-          </div>
+            </span>
+          </button>
 
-          <button type="button" onclick="syncFromGoogleSheets()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-black text-white dark:bg-vaultx-lime dark:text-black text-xs font-bold transition prismatic-btn">
+          <button type="button" onclick="syncFromGoogleSheets()" class="mobile-hide-drive-btn hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-black text-white dark:bg-vaultx-lime dark:text-black text-xs font-bold transition prismatic-btn">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8" />
               <path d="M3 21v-5h5M21 3v5h-5" />
@@ -782,9 +954,9 @@
   </div>
 
   <!-- =========================================================
-       MORPHING FLOATING ACTION BUTTON & QUICK-ACTION CARDS
+       MORPHING FLOATING ACTION BUTTON (DESKTOP >= 768px)
   ========================================================== -->
-  <div id="fabContainer" class="hidden fixed bottom-20 lg:bottom-7 right-4 sm:right-7 z-40 flex flex-col items-end gap-3">
+  <div id="fabContainer" class="hidden md:flex fixed bottom-7 right-7 z-40 flex-col items-end gap-3">
     <div class="grid grid-cols-2 gap-2.5 mb-1">
       <button type="button" onclick="openTransactionModal('Pengeluaran')" class="fab-menu-card glass-frosted p-3.5 rounded-2xl shadow-xl text-left hover:scale-105 transition border border-rose-500/30 w-36">
         <div class="w-7 h-7 rounded-xl bg-rose-500/20 text-rose-500 flex items-center justify-center mb-2">
@@ -827,46 +999,97 @@
   </div>
 
   <!-- =========================================================
-       MOBILE BOTTOM NAVIGATION BAR
+       MOBILE FLOATING LIQUID GLASS ACTION SHEET & DOCK (<= 768px)
   ========================================================== -->
-  <nav id="mobileBottomNav" class="hidden lg:hidden fixed bottom-0 inset-x-0 z-30 glass-frosted border-t border-black/10 dark:border-vaultx-glow/25 px-4 py-2.5 flex items-center justify-around rounded-t-3xl">
-    <button type="button" onclick="switchTab('overview')" data-mob-tab="overview" class="mob-nav-btn flex flex-col items-center gap-1 text-vaultx-violet dark:text-vaultx-lime font-bold text-[10px]">
-      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" />
-        <rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" />
-      </svg>
-      <span>Nocturne</span>
-    </button>
-    <button type="button" onclick="switchTab('neraca')" data-mob-tab="neraca" class="mob-nav-btn flex flex-col items-center gap-1 text-zinc-500 font-semibold text-[10px]">
-      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 3v18M5 8l7-3 7 3M3 14l2-6 2 6a2.5 2.5 0 0 1-4 0zm14 0l2-6 2 6a2.5 2.5 0 0 1-4 0z" />
-      </svg>
-      <span>Neraca</span>
-    </button>
-    <button type="button" onclick="openTransactionModal('Pengeluaran')" class="flex flex-col items-center gap-1 text-zinc-500 font-semibold text-[10px]">
-      <span class="w-9 h-9 rounded-full bg-vaultx-violet text-white flex items-center justify-center shadow">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
-      </span>
-    </button>
-    <button type="button" onclick="switchTab('transaksi')" data-mob-tab="transaksi" class="mob-nav-btn flex flex-col items-center gap-1 text-zinc-500 font-semibold text-[10px]">
-      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M7 10l5-5 5 5M17 14l-5 5-5-5" />
-      </svg>
-      <span>Mutasi</span>
-    </button>
-    <button type="button" onclick="togglePopupSidebar(true)" class="flex flex-col items-center gap-1 text-zinc-500 font-semibold text-[10px]">
-      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-        <path d="M4 7h16M4 12h12M4 17h16" />
-      </svg>
-      <span>Menu</span>
-    </button>
+  <div id="mobileFabSheet" class="hidden md:hidden fixed inset-x-4 z-40 pointer-events-none" style="bottom: calc(5.6rem + env(safe-area-inset-bottom, 0px));">
+    <div class="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
+      <button type="button" onclick="openTransactionModal('Pengeluaran')" class="fab-menu-card liquid-glass-dock p-3.5 rounded-2xl text-left active:scale-95 transition">
+        <div class="w-7 h-7 rounded-xl bg-rose-500/20 text-rose-500 flex items-center justify-center mb-1.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14" /></svg>
+        </div>
+        <div class="text-xs font-extrabold">Pengeluaran</div>
+        <div class="text-[10px] text-zinc-500 dark:text-zinc-300">Catat arus keluar</div>
+      </button>
+
+      <button type="button" onclick="openTransactionModal('Pemasukan')" class="fab-menu-card liquid-glass-dock p-3.5 rounded-2xl text-left active:scale-95 transition">
+        <div class="w-7 h-7 rounded-xl bg-vaultx-lime text-black flex items-center justify-center mb-1.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+        </div>
+        <div class="text-xs font-extrabold">Pemasukan</div>
+        <div class="text-[10px] text-zinc-500 dark:text-zinc-300">Catat arus masuk</div>
+      </button>
+
+      <button type="button" onclick="openTransactionModal('Transfer')" class="fab-menu-card liquid-glass-dock p-3.5 rounded-2xl text-left active:scale-95 transition">
+        <div class="w-7 h-7 rounded-xl bg-vaultx-violet text-white flex items-center justify-center mb-1.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5-5 5 5M17 14l-5 5-5-5" /></svg>
+        </div>
+        <div class="text-xs font-extrabold">Transfer</div>
+        <div class="text-[10px] text-zinc-500 dark:text-zinc-300">Antar dompet</div>
+      </button>
+
+      <button type="button" onclick="openModal('balanceModal'); toggleFab(false);" class="fab-menu-card liquid-glass-dock p-3.5 rounded-2xl text-left active:scale-95 transition">
+        <div class="w-7 h-7 rounded-xl bg-black text-white dark:bg-white dark:text-black flex items-center justify-center mb-1.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l7-3 7 3M3 14l2-6 2 6a2.5 2.5 0 0 1-4 0zm14 0l2-6 2 6a2.5 2.5 0 0 1-4 0z" /></svg>
+        </div>
+        <div class="text-xs font-extrabold">Saldo Awal</div>
+        <div class="text-[10px] text-zinc-500 dark:text-zinc-300">Atur neraca</div>
+      </button>
+    </div>
+  </div>
+
+  <!-- iOS 26/27 Liquid Glass Pill Bar + Separate Floating Lime (+) Action Button -->
+  <nav id="mobileBottomNav" class="hidden md:hidden fixed inset-x-3 mobile-safe-dock z-40">
+    <div class="max-w-md mx-auto flex items-center gap-2.5">
+      <!-- Left: Liquid Glass 4-Tab Pill Track -->
+      <div id="mobileDockTrack" class="liquid-glass-dock relative flex-1 rounded-full px-1.5 py-1.5 flex items-center justify-between">
+        <!-- Sliding Refractive Glass Pill Highlight -->
+        <div id="iosNavLens" class="ios-nav-lens" style="width: 25%; transform: translateX(0px);"></div>
+
+        <button type="button" onclick="switchTab('overview'); toggleFab(false);" data-mob-tab="overview" data-mob-idx="0" class="mob-nav-btn relative z-10 flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full text-sky-500 dark:text-vaultx-lime font-bold text-[10px] transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span>Nocturne</span>
+        </button>
+
+        <button type="button" onclick="switchTab('neraca'); toggleFab(false);" data-mob-tab="neraca" data-mob-idx="1" class="mob-nav-btn relative z-10 flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full text-zinc-700 dark:text-zinc-300 font-semibold text-[10px] transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18M5 8l7-3 7 3M3 14l2-6 2 6a2.5 2.5 0 0 1-4 0zm14 0l2-6 2 6a2.5 2.5 0 0 1-4 0z" />
+          </svg>
+          <span>Neraca</span>
+        </button>
+
+        <button type="button" onclick="switchTab('transaksi'); toggleFab(false);" data-mob-tab="transaksi" data-mob-idx="2" class="mob-nav-btn relative z-10 flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full text-zinc-700 dark:text-zinc-300 font-semibold text-[10px] transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 10l5-5 5 5M17 14l-5 5-5-5" />
+          </svg>
+          <span>Transaksi</span>
+        </button>
+
+        <button type="button" onclick="toggleFab(false); openModal('settingsModal');" data-mob-idx="3" class="mob-nav-btn relative z-10 flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full text-zinc-700 dark:text-zinc-300 font-semibold text-[10px] transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <span>Drive</span>
+        </button>
+      </div>
+
+      <!-- Right: Floating Lime (+) Action Button -->
+      <button type="button" id="mobileDockPlusBtn" onclick="toggleFab()" aria-label="Menu Cepat" class="prismatic-btn w-14 h-14 shrink-0 rounded-full bg-vaultx-lime text-black shadow-[0_10px_28px_rgba(198,255,51,0.5)] border-2 border-black flex items-center justify-center">
+        <svg class="fab-icon-plus w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+      </button>
+    </div>
   </nav>
 
   <!-- =========================================================
        MODAL 1: ZERO-FRICTION TRANSACTION QUICK ENTRY
   ========================================================== -->
   <div id="transactionModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="glass-frosted w-full sm:max-w-lg rounded-t-[2rem] sm:rounded-[2rem] p-6 shadow-2xl border border-vaultx-glow/40 space-y-4">
+    <div class="glass-frosted w-full sm:max-w-lg rounded-t-[2rem] sm:rounded-[2rem] p-5 sm:p-6 pb-7 sm:pb-6 shadow-2xl border border-vaultx-glow/40 space-y-3.5 max-h-[92vh] overflow-y-auto overflow-x-hidden">
       <div class="flex items-center justify-between">
         <div>
           <h3 class="font-editorial text-xl font-bold">Catat Transaksi Cepat</h3>
@@ -925,13 +1148,13 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
+          <div class="min-w-0">
             <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Tanggal</label>
-            <input id="txTanggal" type="date" required class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 text-xs font-mono focus:outline-none" />
+            <input id="txTanggal" type="date" required class="w-full max-w-full block px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 text-xs font-mono text-left focus:outline-none" />
           </div>
-          <div>
+          <div class="min-w-0">
             <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Deskripsi</label>
-            <input id="txDeskripsi" type="text" placeholder="Contoh: Makan siang / Gaji" class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 text-xs focus:outline-none" />
+            <input id="txDeskripsi" type="text" placeholder="Contoh: Makan siang / Gaji" class="w-full max-w-full block px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 text-xs focus:outline-none" />
           </div>
         </div>
 
@@ -1028,180 +1251,213 @@
   ========================================================== -->
   <script>
     // ---------------------------------------------------------
-    // 1. SAFE STORAGE WRAPPER (NO SANDBOX SECURITY ERRORS)
+    // 1. SAFE STORAGE & DEFAULT BLANK STATE (Rp 0)
     // ---------------------------------------------------------
-    const memoryFallback = {};
-    const safeStorage = {
-      get(key) {
-        try {
-          return window.localStorage.getItem(key);
-        } catch (e) {
-          return Object.prototype.hasOwnProperty.call(memoryFallback, key) ? memoryFallback[key] : null;
-        }
-      },
-      set(key, val) {
-        try {
-          window.localStorage.setItem(key, val);
-        } catch (e) {
-          memoryFallback[key] = val;
-        }
-      }
-    };
+    const STORAGE_KEY = 'vaultx_finance_nocturne_v1';
+    let memoryFallbackStorage = {};
 
-    // ---------------------------------------------------------
-    // 2. APPLICATION STATE (DEFAULT BLANK STATE = Rp 0)
-    // ---------------------------------------------------------
+    function safeGetStorage(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return memoryFallbackStorage[key] || null;
+      }
+    }
+
+    function safeSetStorage(key, val) {
+      try {
+        window.localStorage.setItem(key, val);
+      } catch (e) {
+        memoryFallbackStorage[key] = val;
+      }
+    }
+
     const ACCOUNTS_CONFIG = [
-      { name: 'Rekening Bank Utama', group: 'Aset', color: '#7D39EB', badge: 'BANK' },
-      { name: 'Kas Tunai', group: 'Aset', color: '#C6FF33', badge: 'CASH' },
-      { name: 'E-Wallet', group: 'Aset', color: '#38BDF8', badge: 'DIGITAL' },
-      { name: 'Aset Investasi', group: 'Aset', color: '#A855F7', badge: 'INVEST' },
-      { name: 'Piutang', group: 'Aset', color: '#34D399', badge: 'PIUTANG' },
-      { name: 'Kartu Kredit', group: 'Kewajiban', color: '#FB7185', badge: 'KREDIT' },
-      { name: 'Cicilan / Pinjaman', group: 'Kewajiban', color: '#F43F5E', badge: 'CICILAN' }
+      { name: 'Rekening Bank Utama', group: 'Aset', badge: 'Bank', color: '#7D39EB' },
+      { name: 'Kas Tunai', group: 'Aset', badge: 'Tunai', color: '#C6FF33' },
+      { name: 'E-Wallet', group: 'Aset', badge: 'Digital', color: '#38BDF8' },
+      { name: 'Aset Investasi', group: 'Aset', badge: 'Investasi', color: '#A855F7' },
+      { name: 'Piutang', group: 'Aset', badge: 'Piutang', color: '#34D399' },
+      { name: 'Kartu Kredit', group: 'Kewajiban', badge: 'Kredit', color: '#FB7185' },
+      { name: 'Cicilan / Pinjaman', group: 'Kewajiban', badge: 'Pinjaman', color: '#F43F5E' }
     ];
 
     const CATEGORIES_BY_TYPE = {
-      Pengeluaran: ['Kebutuhan Pokok', 'Tagihan & Utilitas', 'Transportasi', 'Operasional & Bisnis', 'Gaya Hidup & Hiburan', 'Kesehatan', 'Lainnya'],
-      Pemasukan: ['Gaji & Tunjangan', 'Proyek & Jasa', 'Hasil Investasi', 'Bonus & Komisi', 'Pemasukan Lainnya'],
-      Transfer: ['Transfer Antar Dompet']
+      Pengeluaran: [
+        'Kebutuhan Pokok',
+        'Makanan & Minuman',
+        'Transportasi',
+        'Tagihan & Utilitas',
+        'Gaya Hidup & Hiburan',
+        'Kesehatan',
+        'Pendidikan',
+        'Cicilan & Utang',
+        'Lainnya'
+      ],
+      Pemasukan: [
+        'Gaji & Tunjangan',
+        'Bonus & Komisi',
+        'Hasil Usaha / Freelance',
+        'Dividen & Imbal Hasil',
+        'Hadiah / Lainnya'
+      ]
     };
 
-    const state = {
-      theme: 'dark',
-      scriptUrl: '',
-      openingBalances: {
-        'Rekening Bank Utama': 0,
-        'Kas Tunai': 0,
-        'E-Wallet': 0,
-        'Aset Investasi': 0,
-        'Piutang': 0,
-        'Kartu Kredit': 0,
-        'Cicilan / Pinjaman': 0
-      },
-      transactions: [] // Strictly empty (Blank State) on initial load
-    };
-
-    // ---------------------------------------------------------
-    // 3. INITIALIZATION
-    // ---------------------------------------------------------
-    function initApp() {
-      loadStateFromStorage();
-      applyTheme(state.theme);
-      updateDateDisplay();
-      populateCategoryDropdown('Pengeluaran');
-      setDefaultTxDate();
-      renderAll();
+    function createBlankState() {
+      const openingBalances = {};
+      ACCOUNTS_CONFIG.forEach(acc => {
+        openingBalances[acc.name] = 0;
+      });
+      return {
+        theme: 'dark',
+        scriptUrl: '',
+        openingBalances,
+        transactions: []
+      };
     }
 
-    function loadStateFromStorage() {
-      const savedTheme = safeStorage.get('vaultx_theme');
-      const savedUrl = safeStorage.get('vaultx_script_url');
-      const savedBalances = safeStorage.get('vaultx_balances');
-      const savedTx = safeStorage.get('vaultx_transactions');
+    let state = createBlankState();
 
-      if (savedTheme) state.theme = savedTheme;
-      if (savedUrl) {
-        state.scriptUrl = savedUrl;
-        const inp = document.getElementById('settingsScriptUrlInput');
-        if (inp) inp.value = savedUrl;
-        updateSyncIndicators('connected', 'URL Drive Terpasang');
-      }
-      if (savedBalances) {
-        try {
-          const parsed = JSON.parse(savedBalances);
-          state.openingBalances = { ...state.openingBalances, ...parsed };
-        } catch (e) {}
-      }
-      if (savedTx) {
-        try {
-          const parsedTx = JSON.parse(savedTx);
-          if (Array.isArray(parsedTx)) state.transactions = parsedTx;
-        } catch (e) {}
+    function loadStateFromStorage() {
+      const raw = safeGetStorage(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          state.theme = parsed.theme === 'light' ? 'light' : 'dark';
+          state.scriptUrl = typeof parsed.scriptUrl === 'string' ? parsed.scriptUrl : '';
+          if (parsed.openingBalances && typeof parsed.openingBalances === 'object') {
+            ACCOUNTS_CONFIG.forEach(acc => {
+              state.openingBalances[acc.name] = Number(parsed.openingBalances[acc.name]) || 0;
+            });
+          }
+          if (Array.isArray(parsed.transactions)) {
+            state.transactions = parsed.transactions;
+          }
+        }
+      } catch (e) {
+        state = createBlankState();
       }
     }
 
     function saveStateToStorage() {
-      safeStorage.set('vaultx_theme', state.theme);
-      safeStorage.set('vaultx_script_url', state.scriptUrl);
-      safeStorage.set('vaultx_balances', JSON.stringify(state.openingBalances));
-      safeStorage.set('vaultx_transactions', JSON.stringify(state.transactions));
-    }
-
-    function updateDateDisplay() {
-      const el = document.getElementById('currentDateLabel');
-      if (!el) return;
-      const now = new Date();
-      el.textContent = now.toLocaleDateString('id-ID', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-      });
+      safeSetStorage(STORAGE_KEY, JSON.stringify(state));
     }
 
     // ---------------------------------------------------------
-    // 4. NAVIGATION, THEME & DRAWER CONTROLS
+    // 2. INITIALIZATION & THEME SWITCHING (GLASS TOGGLE)
     // ---------------------------------------------------------
-    function setTheme(mode) {
-      state.theme = mode;
-      applyTheme(mode);
-      saveStateToStorage();
-      renderAll();
-    }
+    function initApp() {
+      loadStateFromStorage();
+      applyTheme(state.theme);
 
-    function applyTheme(mode) {
-      const html = document.documentElement;
-      if (mode === 'dark') {
-        html.classList.add('dark');
-      } else {
-        html.classList.remove('dark');
+      const dateEl = document.getElementById('currentDateLabel');
+      if (dateEl) {
+        const opts = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+        dateEl.textContent = new Date().toLocaleDateString('id-ID', opts);
       }
 
-      const activeClass = 'bg-vaultx-violet text-white';
-      const inactiveClass = 'text-zinc-500';
+      const urlInput = document.getElementById('settingsScriptUrlInput');
+      if (urlInput && state.scriptUrl) {
+        urlInput.value = state.scriptUrl;
+        updateSyncIndicators('connected', 'Drive Terhubung');
+      }
 
-      ['welcome', 'dash'].forEach(prefix => {
-        const lBtn = document.getElementById(prefix + 'LightBtn');
-        const dBtn = document.getElementById(prefix + 'DarkBtn');
-        if (lBtn && dBtn) {
-          if (mode === 'light') {
-            lBtn.className = `px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-bold transition flex items-center gap-1 ${activeClass}`;
-            dBtn.className = `px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-bold transition flex items-center gap-1 ${inactiveClass}`;
-          } else {
-            dBtn.className = `px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-bold transition flex items-center gap-1 ${activeClass}`;
-            lBtn.className = `px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-bold transition flex items-center gap-1 ${inactiveClass}`;
-          }
+      populateCategoryDropdown('Pengeluaran');
+      setDefaultTxDate();
+      renderAll();
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          togglePopupSidebar(false);
+          toggleFab(false);
+          ['transactionModal', 'balanceModal', 'settingsModal', 'resetModal'].forEach(closeModal);
         }
+      });
+
+      window.addEventListener('resize', () => {
+        const activeBtn = document.querySelector('.mob-nav-btn[data-mob-tab].text-sky-500, .mob-nav-btn[data-mob-tab].dark\\:text-vaultx-lime');
+        const idx = activeBtn ? Number(activeBtn.getAttribute('data-mob-idx')) : 0;
+        moveIosNavLens(idx);
       });
     }
 
-    function enterDashboard(tabName = 'overview') {
-      document.getElementById('welcomeView').classList.add('hidden');
-      document.getElementById('dashboardView').classList.remove('hidden');
-      document.getElementById('mobileBottomNav').classList.remove('hidden');
-      document.getElementById('dynamicIslandWrapper').classList.remove('hidden');
-      document.getElementById('fabContainer').classList.remove('hidden');
-      switchTab(tabName);
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+
+      const pairs = [
+        { sun: 'welcomeIconSun', moon: 'welcomeIconMoon', darkLbl: 'welcomeLabelDark', lightLbl: 'welcomeLabelLight' },
+        { sun: 'dashIconSun', moon: 'dashIconMoon', darkLbl: 'dashLabelDark', lightLbl: 'dashLabelLight' }
+      ];
+
+      pairs.forEach(p => {
+        const sun = document.getElementById(p.sun);
+        const moon = document.getElementById(p.moon);
+        const dLbl = document.getElementById(p.darkLbl);
+        const lLbl = document.getElementById(p.lightLbl);
+        if (sun) sun.classList.toggle('hidden', isDark);
+        if (moon) moon.classList.toggle('hidden', !isDark);
+        if (dLbl) dLbl.style.opacity = isDark ? '1' : '0.45';
+        if (lLbl) lLbl.style.opacity = isDark ? '0.45' : '1';
+      });
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(state.theme);
+      saveStateToStorage();
+    }
+
+    // ---------------------------------------------------------
+    // 3. VIEW TRANSITIONS, POP-UP SIDEBAR & iOS GLASS DOCK
+    // ---------------------------------------------------------
+    function enterDashboard(tab = 'overview') {
+      const welcome = document.getElementById('welcomeView');
+      const dash = document.getElementById('dashboardView');
+      const island = document.getElementById('dynamicIslandWrapper');
+      const fab = document.getElementById('fabContainer');
+      const mobSheet = document.getElementById('mobileFabSheet');
+      const mobNav = document.getElementById('mobileBottomNav');
+
+      if (welcome) welcome.classList.add('hidden');
+      if (dash) dash.classList.remove('hidden');
+      if (island) island.classList.remove('hidden');
+      if (fab) fab.classList.remove('hidden');
+      if (mobSheet) mobSheet.classList.remove('hidden');
+      if (mobNav) mobNav.classList.remove('hidden');
+
+      switchTab(tab);
       renderAll();
-      showIslandToast('Nocturne Dashboard Aktif');
+      setTimeout(() => moveIosNavLens(0), 40);
     }
 
     function showWelcome() {
-      togglePopupSidebar(false);
-      document.getElementById('dashboardView').classList.add('hidden');
-      document.getElementById('mobileBottomNav').classList.add('hidden');
-      document.getElementById('dynamicIslandWrapper').classList.add('hidden');
-      document.getElementById('fabContainer').classList.add('hidden');
-      document.getElementById('welcomeView').classList.remove('hidden');
+      const welcome = document.getElementById('welcomeView');
+      const dash = document.getElementById('dashboardView');
+      const island = document.getElementById('dynamicIslandWrapper');
+      const fab = document.getElementById('fabContainer');
+      const mobSheet = document.getElementById('mobileFabSheet');
+      const mobNav = document.getElementById('mobileBottomNav');
+
+      if (welcome) welcome.classList.remove('hidden');
+      if (dash) dash.classList.add('hidden');
+      if (island) island.classList.add('hidden');
+      if (fab) fab.classList.add('hidden');
+      if (mobSheet) mobSheet.classList.add('hidden');
+      if (mobNav) mobNav.classList.add('hidden');
+      toggleFab(false);
     }
 
-    function togglePopupSidebar(forceOpen) {
+    function togglePopupSidebar(forceState) {
       const sidebar = document.getElementById('popupSidebar');
       const backdrop = document.getElementById('sidebarBackdrop');
       if (!sidebar || !backdrop) return;
-      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : sidebar.classList.contains('-translate-x-[125%]');
-      if (shouldOpen) {
+
+      const isOpen = !sidebar.classList.contains('-translate-x-[125%]');
+      const nextOpen = typeof forceState === 'boolean' ? forceState : !isOpen;
+
+      if (nextOpen) {
         backdrop.classList.remove('hidden');
         sidebar.classList.remove('-translate-x-[125%]');
       } else {
@@ -1210,658 +1466,154 @@
       }
     }
 
+    function moveIosNavLens(idx) {
+      const track = document.getElementById('mobileDockTrack');
+      const lens = document.getElementById('iosNavLens');
+      const btns = document.querySelectorAll('.mob-nav-btn');
+      if (!track || !lens || !btns[idx]) return;
+
+      const btn = btns[idx];
+      lens.style.width = `${btn.offsetWidth}px`;
+      lens.style.transform = `translateX(${btn.offsetLeft - 6}px)`;
+    }
+
     function switchTab(tabName) {
       document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
-      const target = document.getElementById('tab-' + tabName);
-      if (target) target.classList.remove('hidden');
+      const activeSec = document.getElementById('tab-' + tabName);
+      if (activeSec) activeSec.classList.remove('hidden');
 
       document.querySelectorAll('.nav-pill').forEach(btn => {
-        if (btn.dataset.tab === tabName) {
-          btn.className = 'nav-pill w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-bold transition bg-black text-white dark:bg-vaultx-violet dark:text-white shadow-md';
-        } else {
-          btn.className = 'nav-pill w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:bg-black/5 dark:hover:bg-white/5 transition';
-        }
+        const isTarget = btn.getAttribute('data-tab') === tabName;
+        btn.className = isTarget
+          ? 'nav-pill w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-bold transition bg-black text-white dark:bg-vaultx-violet dark:text-white shadow-md'
+          : 'nav-pill w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:bg-black/5 dark:hover:bg-white/5 transition';
       });
 
-      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
-        if (btn.dataset.mobTab === tabName) {
-          btn.classList.add('text-vaultx-violet', 'dark:text-vaultx-lime', 'font-bold');
-          btn.classList.remove('text-zinc-500');
-        } else {
-          btn.classList.remove('text-vaultx-violet', 'dark:text-vaultx-lime', 'font-bold');
-          btn.classList.add('text-zinc-500');
-        }
+      const tabToIdx = { overview: 0, neraca: 1, transaksi: 2 };
+      document.querySelectorAll('.mob-nav-btn[data-mob-tab]').forEach(btn => {
+        const isTarget = btn.getAttribute('data-mob-tab') === tabName;
+        btn.className = isTarget
+          ? 'mob-nav-btn relative z-10 flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full text-sky-500 dark:text-vaultx-lime font-bold text-[10px] transition'
+          : 'mob-nav-btn relative z-10 flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full text-zinc-700 dark:text-zinc-300 font-semibold text-[10px] transition';
       });
 
+      if (Object.prototype.hasOwnProperty.call(tabToIdx, tabName)) {
+        moveIosNavLens(tabToIdx[tabName]);
+      }
       renderAll();
     }
 
     function toggleFab(forceState) {
       const fab = document.getElementById('fabContainer');
-      if (!fab) return;
-      if (typeof forceState === 'boolean') {
-        fab.classList.toggle('open', forceState);
-      } else {
-        fab.classList.toggle('open');
+      const mobSheet = document.getElementById('mobileFabSheet');
+      const mobPlus = document.getElementById('mobileDockPlusBtn');
+      const isOpen = (fab && fab.classList.contains('open')) || (mobSheet && mobSheet.classList.contains('open'));
+      const next = typeof forceState === 'boolean' ? forceState : !isOpen;
+
+      if (fab) fab.classList.toggle('open', next);
+      if (mobSheet) {
+        mobSheet.classList.toggle('open', next);
+        mobSheet.style.pointerEvents = next ? 'auto' : 'none';
       }
+      if (mobPlus) mobPlus.classList.toggle('open', next);
     }
 
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const activeSec = document.getElementById('tab-' + tabName);
+      if (activeSec) activeSec.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const isTarget = btn.getAttribute('data-tab') === tabName;
+        btn.className = isTarget
+          ? 'nav-pill w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-bold transition bg-black text-white dark:bg-vaultx-violet dark:text-white shadow-md'
+          : 'nav-pill w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:bg-black/5 dark:hover:bg-white/5 transition';
+      });
+
+      const tabToIdx = { overview: 0, neraca: 1, transaksi: 3 };
+      document.querySelectorAll('.mob-nav-btn[data-mob-tab]').forEach(btn => {
+        const isTarget = btn.getAttribute('data-mob-tab') === tabName;
+        btn.className = isTarget
+          ? 'mob-nav-btn relative z-10 flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full text-sky-500 dark:text-vaultx-lime font-bold text-[10px] transition'
+          : 'mob-nav-btn relative z-10 flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full text-zinc-700 dark:text-zinc-300 font-semibold text-[10px] transition';
+      });
+
+      if (Object.prototype.hasOwnProperty.call(tabToIdx, tabName)) {
+        moveIosNavLens(tabToIdx[tabName]);
+      }
+      renderAll();
+    }
+
+    function toggleFab(forceState) {
+      const fab = document.getElementById('fabContainer');
+      const mobSheet = document.getElementById('mobileFabSheet');
+      const mobPlus = document.getElementById('mobileDockPlusBtn');
+      const isOpen = (fab && fab.classList.contains('open')) || (mobSheet && mobSheet.classList.contains('open'));
+      const next = typeof forceState === 'boolean' ? forceState : !isOpen;
+
+      if (fab) fab.classList.toggle('open', next);
+      if (mobSheet) {
+        mobSheet.classList.toggle('open', next);
+        mobSheet.style.pointerEvents = next ? 'auto' : 'none';
+      }
+      if (mobPlus) mobPlus.classList.toggle('open', next);
+      if (next) moveIosNavLens(2);
+    }
+
+    // ---------------------------------------------------------
+    // 5. MODAL & TRANSACTION TYPE CONTROLS
+    // ---------------------------------------------------------
     function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
       if (id === 'balanceModal') renderOpeningBalanceInputs();
-      const modal = document.getElementById(id);
-      if (modal) modal.classList.remove('hidden');
+      el.classList.remove('hidden');
     }
 
     function closeModal(id) {
-      const modal = document.getElementById(id);
-      if (modal) modal.classList.add('hidden');
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
     }
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        togglePopupSidebar(false);
-        toggleFab(false);
-        ['transactionModal', 'balanceModal', 'settingsModal', 'resetModal'].forEach(closeModal);
-      }
-    });
-
-    // ---------------------------------------------------------
-    // 5. FINANCIAL ENGINE (BALANCE SHEET & CASHFLOW)
-    // ---------------------------------------------------------
-    function formatIDR(num) {
-      const n = Math.round(Number(num) || 0);
-      const sign = n < 0 ? '-' : '';
-      return sign + 'Rp ' + Math.abs(n).toLocaleString('id-ID');
-    }
-
-    function formatShortIDR(num) {
-      const n = Number(num) || 0;
-      const abs = Math.abs(n);
-      const sign = n < 0 ? '-' : '';
-      if (abs >= 1e9) return sign + 'Rp ' + (abs / 1e9).toFixed(1) + 'M';
-      if (abs >= 1e6) return sign + 'Rp ' + (abs / 1e6).toFixed(1) + 'Jt';
-      if (abs >= 1e3) return sign + 'Rp ' + (abs / 1e3).toFixed(0) + 'Rb';
-      return sign + 'Rp ' + abs.toLocaleString('id-ID');
-    }
-
-    function computeFinancialSnapshot() {
-      const period = document.getElementById('periodFilter') ? document.getElementById('periodFilter').value : 'ALL';
-      const now = new Date();
-
-      const filteredTx = state.transactions.filter(tx => {
-        if (period === 'ALL') return true;
-        const d = new Date(tx.tanggal);
-        if (isNaN(d.getTime())) return true;
-        if (period === 'MONTH') {
-          return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
-        }
-        if (period === 'WEEK') {
-          const diffDays = (now - d) / (1000 * 60 * 60 * 24);
-          return diffDays >= 0 && diffDays <= 7;
-        }
-        return true;
-      });
-
-      // Account balances from Opening Balances + All Transactions
-      const accountBalances = {};
-      ACCOUNTS_CONFIG.forEach(acc => {
-        accountBalances[acc.name] = Number(state.openingBalances[acc.name]) || 0;
-      });
-
-      state.transactions.forEach(tx => {
-        const nom = Number(tx.nominal) || 0;
-        const acc = tx.akun;
-        const isLiability = acc === 'Kartu Kredit' || acc === 'Cicilan / Pinjaman';
-
-        if (tx.tipe === 'Pemasukan') {
-          if (Object.prototype.hasOwnProperty.call(accountBalances, acc)) {
-            accountBalances[acc] += isLiability ? -nom : nom;
-          }
-        } else if (tx.tipe === 'Pengeluaran') {
-          if (Object.prototype.hasOwnProperty.call(accountBalances, acc)) {
-            accountBalances[acc] += isLiability ? nom : -nom;
-          }
-        } else if (tx.tipe === 'Transfer') {
-          if (Object.prototype.hasOwnProperty.call(accountBalances, acc)) {
-            accountBalances[acc] -= nom;
-          }
-          if (tx.akunTujuan && Object.prototype.hasOwnProperty.call(accountBalances, tx.akunTujuan)) {
-            const destLiability = tx.akunTujuan === 'Kartu Kredit' || tx.akunTujuan === 'Cicilan / Pinjaman';
-            accountBalances[tx.akunTujuan] += destLiability ? -nom : nom;
-          }
-        }
-      });
-
-      let totalAssets = 0;
-      let totalLiabilities = 0;
-      ACCOUNTS_CONFIG.forEach(acc => {
-        const val = accountBalances[acc.name] || 0;
-        if (acc.group === 'Aset') totalAssets += val;
-        else totalLiabilities += val;
-      });
-
-      const netWorth = totalAssets - totalLiabilities;
-
-      let totalIncome = 0;
-      let incomeCount = 0;
-      let totalExpense = 0;
-      let expenseCount = 0;
-      const expenseByCategory = {};
-
-      filteredTx.forEach(tx => {
-        const nom = Number(tx.nominal) || 0;
-        if (tx.tipe === 'Pemasukan') {
-          totalIncome += nom;
-          incomeCount++;
-        } else if (tx.tipe === 'Pengeluaran') {
-          totalExpense += nom;
-          expenseCount++;
-          const cat = tx.kategori || 'Lainnya';
-          expenseByCategory[cat] = (expenseByCategory[cat] || 0) + nom;
-        }
-      });
-
-      return {
-        filteredTx,
-        accountBalances,
-        totalAssets,
-        totalLiabilities,
-        netWorth,
-        totalIncome,
-        incomeCount,
-        totalExpense,
-        expenseCount,
-        expenseByCategory
-      };
-    }
-
-    // ---------------------------------------------------------
-    // 6. MASTER RENDER PIPELINE
-    // ---------------------------------------------------------
-    function renderAll() {
-      const snap = computeFinancialSnapshot();
-
-      // KPIs
-      document.getElementById('kpiNetWorth').textContent = formatIDR(snap.netWorth);
-      document.getElementById('kpiIncome').textContent = formatIDR(snap.totalIncome);
-      document.getElementById('kpiExpense').textContent = formatIDR(snap.totalExpense);
-      document.getElementById('kpiTotalAssets').textContent = formatIDR(snap.totalAssets);
-      document.getElementById('kpiTotalLiabilities').textContent = formatIDR(snap.totalLiabilities);
-
-      document.getElementById('kpiIncomeCount').textContent = `${snap.incomeCount} transaksi`;
-      document.getElementById('kpiExpenseCount').textContent = `${snap.expenseCount} transaksi`;
-
-      const savingsRate = snap.totalIncome > 0 ? (((snap.totalIncome - snap.totalExpense) / snap.totalIncome) * 100).toFixed(1) : '0.0';
-      document.getElementById('badgeNetWorth').textContent = `${Number(savingsRate) >= 0 ? '+' : ''}${savingsRate}%`;
-      document.getElementById('kpiNetStatus').textContent = snap.netWorth === 0 && state.transactions.length === 0
-        ? 'Blank State'
-        : (snap.netWorth >= 0 ? 'Surplus Sehat' : 'Defisit');
-
-      const assetRatio = (snap.totalAssets + snap.totalLiabilities) > 0
-        ? Math.round((snap.totalAssets / (snap.totalAssets + snap.totalLiabilities)) * 100)
-        : 100;
-      document.getElementById('badgeRatio').textContent = `${assetRatio}% Aset`;
-      document.getElementById('badgeIncome').textContent = snap.totalIncome > 0 ? '+Aktif' : '+0%';
-      document.getElementById('badgeExpense').textContent = snap.totalExpense > 0 ? '-Aktif' : '-0%';
-
-      // Stock Current Readout
-      document.getElementById('stockHoverVal').textContent = formatIDR(snap.netWorth);
-
-      // Wallet Stack Fan-Out
-      renderWalletStack(snap);
-
-      // Recent Transactions & Compact Neraca
-      renderRecentTransactions(snap.filteredTx);
-      renderCompactNeraca(snap);
-
-      // Full Neraca & Full Transactions
-      renderFullNeraca(snap);
-      renderTransactionsTable();
-
-      // 4 Custom Interactive SVG Charts
-      renderStockSvgChart(snap);
-      renderGroupedBarSvgChart(snap);
-      renderDonutSvgChart(snap);
-      renderStackedBarSvgChart(snap);
-    }
-
-    function renderWalletStack(snap) {
-      const container = document.getElementById('walletFanContainer');
-      if (!container) return;
-      const top4 = ['Aset Investasi', 'E-Wallet', 'Kas Tunai', 'Rekening Bank Utama'];
-      const cardStyles = [
-        'bg-zinc-900 text-white border border-white/15',
-        'bg-gradient-to-r from-vaultx-midnight to-vaultx-violet text-white border border-white/20',
-        'bg-black text-white border border-vaultx-glow/50',
-        'bg-gradient-to-r from-vaultx-lime to-[#d6ff6b] text-black border border-black/20 shadow-lg'
-      ];
-
-      container.innerHTML = top4.map((name, idx) => {
-        const val = snap.accountBalances[name] || 0;
-        return `
-          <div data-idx="${idx}" class="wallet-stack-item ${cardStyles[idx]}">
-            <div class="flex items-center justify-between text-[10px] font-mono uppercase opacity-75">
-              <span>${name}</span>
-              <span>VAULTX</span>
-            </div>
-            <div class="font-editorial text-lg font-extrabold mt-1">${formatIDR(val)}</div>
-          </div>
-        `;
-      }).join('');
-
-      const liquid = (snap.accountBalances['Rekening Bank Utama'] || 0) + (snap.accountBalances['Kas Tunai'] || 0) + (snap.accountBalances['E-Wallet'] || 0);
-      document.getElementById('walletLiquidTotal').textContent = formatIDR(liquid);
-    }
-
-    function renderRecentTransactions(txList) {
-      const container = document.getElementById('recentTransactionsList');
-      if (!container) return;
-      if (!txList.length) {
-        container.innerHTML = `
-          <div class="py-8 text-center rounded-2xl border border-dashed border-black/10 dark:border-white/10">
-            <p class="text-xs font-semibold text-zinc-500">Belum ada transaksi tercatat (Blank State Rp 0).</p>
-            <button type="button" onclick="openTransactionModal('Pengeluaran')" class="mt-2.5 px-4 py-1.5 rounded-full bg-vaultx-violet text-white text-[11px] font-bold">
-              + Catat Transaksi Pertama
-            </button>
-          </div>
-        `;
-        return;
-      }
-
-      const latest = [...txList].slice(-5).reverse();
-      container.innerHTML = latest.map(tx => {
-        const isInc = tx.tipe === 'Pemasukan';
-        const isTrf = tx.tipe === 'Transfer';
-        const badgeColor = isInc ? 'bg-vaultx-lime/20 text-emerald-500 dark:text-vaultx-lime' : (isTrf ? 'bg-vaultx-violet/20 text-vaultx-violet dark:text-vaultx-lavender' : 'bg-rose-500/15 text-rose-500');
-        const sign = isInc ? '+' : (isTrf ? '⇄ ' : '-');
-        return `
-          <div class="flex items-center justify-between p-3 rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] hover:bg-black/[0.05] dark:hover:bg-white/[0.06] transition">
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="px-2.5 py-1 rounded-xl text-[10px] font-mono font-bold ${badgeColor}">${tx.tipe.slice(0, 3).toUpperCase()}</span>
-              <div class="truncate">
-                <div class="text-xs font-bold truncate">${tx.deskripsi || tx.kategori}</div>
-                <div class="text-[10px] text-zinc-500 truncate">${tx.tanggal} • ${tx.akun}</div>
-              </div>
-            </div>
-            <div class="font-mono text-xs font-extrabold shrink-0 ml-2 ${isInc ? 'text-emerald-500 dark:text-vaultx-lime' : ''}">
-              ${sign}${formatIDR(tx.nominal)}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderCompactNeraca(snap) {
-      const container = document.getElementById('compactNeracaList');
-      if (!container) return;
-      container.innerHTML = ACCOUNTS_CONFIG.slice(0, 5).map(acc => {
-        const val = snap.accountBalances[acc.name] || 0;
-        return `
-          <div class="flex items-center justify-between text-xs py-1.5 border-b border-black/5 dark:border-white/5 last:border-0">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full" style="background:${acc.color}"></span>
-              <span class="font-medium">${acc.name}</span>
-            </div>
-            <span class="font-mono font-bold">${formatIDR(val)}</span>
-          </div>
-        `;
-      }).join('');
-      document.getElementById('compactEquityVal').textContent = formatIDR(snap.netWorth);
-    }
-
-    function renderFullNeraca(snap) {
-      const assetsBox = document.getElementById('neracaAssetsTable');
-      const liabBox = document.getElementById('neracaLiabilitiesTable');
-      if (!assetsBox || !liabBox) return;
-
-      assetsBox.innerHTML = ACCOUNTS_CONFIG.filter(a => a.group === 'Aset').map(acc => `
-        <div class="flex items-center justify-between p-3 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04]">
-          <div>
-            <div class="text-xs font-bold">${acc.name}</div>
-            <div class="text-[10px] font-mono text-zinc-500">Saldo Awal: ${formatIDR(state.openingBalances[acc.name] || 0)}</div>
-          </div>
-          <div class="font-mono text-sm font-extrabold">${formatIDR(snap.accountBalances[acc.name] || 0)}</div>
-        </div>
-      `).join('');
-
-      liabBox.innerHTML = ACCOUNTS_CONFIG.filter(a => a.group === 'Kewajiban').map(acc => `
-        <div class="flex items-center justify-between p-3 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04]">
-          <div>
-            <div class="text-xs font-bold">${acc.name}</div>
-            <div class="text-[10px] font-mono text-zinc-500">Saldo Awal: ${formatIDR(state.openingBalances[acc.name] || 0)}</div>
-          </div>
-          <div class="font-mono text-sm font-extrabold text-rose-500">${formatIDR(snap.accountBalances[acc.name] || 0)}</div>
-        </div>
-      `).join('');
-
-      document.getElementById('neracaFullAssets').textContent = formatIDR(snap.totalAssets);
-      document.getElementById('neracaFullLiabilities').textContent = formatIDR(snap.totalLiabilities);
-      document.getElementById('neracaFullEquity').textContent = formatIDR(snap.netWorth);
-    }
-
-    function renderTransactionsTable() {
-      const tbody = document.getElementById('fullTransactionsBody');
-      if (!tbody) return;
-      const filterTipe = document.getElementById('filterTipeTx') ? document.getElementById('filterTipeTx').value : 'ALL';
-      const rows = [...state.transactions].reverse().filter(tx => filterTipe === 'ALL' || tx.tipe === filterTipe);
-
-      if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-zinc-500">Belum ada data transaksi (Blank State).</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = rows.map(tx => {
-        const isInc = tx.tipe === 'Pemasukan';
-        return `
-          <tr class="hover:bg-black/[0.02] dark:hover:bg-white/[0.03]">
-            <td class="py-3 px-3 font-mono">${tx.tanggal}</td>
-            <td class="py-3 px-3 font-bold">${tx.tipe}</td>
-            <td class="py-3 px-3">${tx.kategori || '-'}</td>
-            <td class="py-3 px-3">${tx.akun}${tx.akunTujuan ? ' → ' + tx.akunTujuan : ''}</td>
-            <td class="py-3 px-3 text-zinc-500">${tx.deskripsi || '-'}</td>
-            <td class="py-3 px-3 text-right font-mono font-bold ${isInc ? 'text-emerald-500 dark:text-vaultx-lime' : ''}">${formatIDR(tx.nominal)}</td>
-            <td class="py-3 px-3 text-center">
-              <button type="button" onclick="deleteTransaction('${tx.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-500 hover:bg-rose-500 hover:text-white text-[10px] font-bold transition">Hapus</button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    // ---------------------------------------------------------
-    // 7. PURE CUSTOM RESPONSIVE SVG CHARTS (ZERO EXTERNAL DEPS)
-    // ---------------------------------------------------------
-    function renderStockSvgChart(snap) {
-      const box = document.getElementById('svgStockChart');
-      if (!box) return;
-
-      // Build chronological cumulative curve starting from initial net worth
-      let initialAssets = 0;
-      let initialLiab = 0;
-      ACCOUNTS_CONFIG.forEach(a => {
-        const v = Number(state.openingBalances[a.name]) || 0;
-        if (a.group === 'Aset') initialAssets += v;
-        else initialLiab += v;
-      });
-      const baseNet = initialAssets - initialLiab;
-
-      const sorted = [...snap.filteredTx].sort((a, b) => String(a.tanggal).localeCompare(String(b.tanggal)));
-      const points = [{ label: 'Awal', value: baseNet }];
-      let running = baseNet;
-
-      sorted.forEach(tx => {
-        const nom = Number(tx.nominal) || 0;
-        if (tx.tipe === 'Pemasukan') running += nom;
-        else if (tx.tipe === 'Pengeluaran') running -= nom;
-        points.push({ label: tx.tanggal.slice(5) || tx.tanggal, value: running });
-      });
-
-      if (points.length === 1) {
-        points.push({ label: 'Hari Ini', value: baseNet });
-      }
-
-      const w = 640;
-      const h = 220;
-      const padL = 16;
-      const padR = 16;
-      const padT = 22;
-      const padB = 28;
-
-      const vals = points.map(p => p.value);
-      let minV = Math.min(...vals);
-      let maxV = Math.max(...vals);
-      if (minV === maxV) {
-        minV = minV - 100000;
-        maxV = maxV + 100000;
-      }
-
-      const coords = points.map((p, i) => {
-        const x = padL + (i / (points.length - 1)) * (w - padL - padR);
-        const y = padT + (1 - (p.value - minV) / (maxV - minV)) * (h - padT - padB);
-        return { x, y, ...p };
-      });
-
-      const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
-      const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${h - padB} L ${coords[0].x.toFixed(1)} ${h - padB} Z`;
-
-      const dotsSvg = coords.map((c, idx) => `
-        <g class="stock-pt cursor-pointer" onmouseenter="updateStockHover('${c.label}', ${c.value}, ${c.x}, ${c.y})" onclick="updateStockHover('${c.label}', ${c.value}, ${c.x}, ${c.y})">
-          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="12" fill="transparent" />
-          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${idx === coords.length - 1 ? 4.5 : 3}" fill="#C6FF33" stroke="#000000" stroke-width="1.5" />
-        </g>
-      `).join('');
-
-      const xLabelsSvg = coords.filter((_, idx) => idx === 0 || idx === coords.length - 1 || idx % Math.ceil(coords.length / 5) === 0)
-        .map(c => `<text x="${c.x.toFixed(1)}" y="${h - 6}" text-anchor="middle" fill="#71717A" font-size="10" font-family="JetBrains Mono, monospace">${c.label}</text>`)
-        .join('');
-
-      box.innerHTML = `
-        <svg viewBox="0 0 ${w} ${h}" class="w-full h-full overflow-visible">
-          <defs>
-            <linearGradient id="vaultxStockGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#7C5CFF" stop-opacity="0.48" />
-              <stop offset="65%" stop-color="#C6FF33" stop-opacity="0.12" />
-              <stop offset="100%" stop-color="#000000" stop-opacity="0" />
-            </linearGradient>
-          </defs>
-          <line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 4" />
-          <line x1="${padL}" y1="${(h - padB + padT) / 2}" x2="${w - padR}" y2="${(h - padB + padT) / 2}" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 4" />
-          <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="rgba(255,255,255,0.12)" />
-          <line id="stockCrosshairX" x1="${coords[coords.length - 1].x}" y1="${padT}" x2="${coords[coords.length - 1].x}" y2="${h - padB}" stroke="#C6FF33" stroke-width="1" stroke-dasharray="3 3" opacity="0.5" />
-          <path d="${areaPath}" fill="url(#vaultxStockGrad)" />
-          <path d="${linePath}" fill="none" stroke="#C6FF33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-          ${dotsSvg}
-          ${xLabelsSvg}
-        </svg>
-      `;
-    }
-
-    function updateStockHover(label, val, x) {
-      const dEl = document.getElementById('stockHoverDate');
-      const vEl = document.getElementById('stockHoverVal');
-      const line = document.getElementById('stockCrosshairX');
-      if (dEl) dEl.textContent = label;
-      if (vEl) vEl.textContent = formatIDR(val);
-      if (line) line.setAttribute('x1', x), line.setAttribute('x2', x);
-    }
-
-    function renderGroupedBarSvgChart(snap) {
-      const box = document.getElementById('svgBarChart');
-      if (!box) return;
-
-      // Group by date/month or fallback single period
-      const groupsMap = {};
-      snap.filteredTx.forEach(tx => {
-        if (tx.tipe === 'Transfer') return;
-        const key = (tx.tanggal || 'Periode').slice(0, 7);
-        if (!groupsMap[key]) groupsMap[key] = { label: key, inc: 0, exp: 0 };
-        if (tx.tipe === 'Pemasukan') groupsMap[key].inc += Number(tx.nominal) || 0;
-        if (tx.tipe === 'Pengeluaran') groupsMap[key].exp += Number(tx.nominal) || 0;
-      });
-
-      let groups = Object.values(groupsMap).slice(-5);
-      if (!groups.length) {
-        groups = [{ label: 'Saat Ini', inc: 0, exp: 0 }];
-      }
-
-      const maxVal = Math.max(100000, ...groups.flatMap(g => [g.inc, g.exp]));
-      const w = 420;
-      const h = 200;
-      const padB = 26;
-      const padT = 16;
-      const chartH = h - padB - padT;
-      const slotW = w / groups.length;
-
-      const barsSvg = groups.map((g, i) => {
-        const cx = i * slotW + slotW / 2;
-        const incH = Math.max(4, (g.inc / maxVal) * chartH);
-        const expH = Math.max(4, (g.exp / maxVal) * chartH);
-        return `
-          <g>
-            <rect x="${cx - 18}" y="${h - padB - incH}" width="15" height="${incH}" rx="6" fill="#C6FF33" />
-            <rect x="${cx + 3}" y="${h - padB - expH}" width="15" height="${expH}" rx="6" fill="#7D39EB" />
-            <text x="${cx}" y="${h - 6}" text-anchor="middle" fill="#71717A" font-size="10" font-family="JetBrains Mono, monospace">${g.label}</text>
-          </g>
-        `;
-      }).join('');
-
-      box.innerHTML = `
-        <svg viewBox="0 0 ${w} ${h}" class="w-full h-full">
-          <line x1="10" y1="${h - padB}" x2="${w - 10}" y2="${h - padB}" stroke="rgba(128,128,128,0.2)" />
-          ${barsSvg}
-        </svg>
-      `;
-    }
-
-    function renderDonutSvgChart(snap) {
-      const box = document.getElementById('svgDonutChart');
-      const legend = document.getElementById('donutLegendList');
-      if (!box || !legend) return;
-
-      const entries = Object.entries(snap.expenseByCategory).sort((a, b) => b[1] - a[1]);
-      const palette = ['#7D39EB', '#C6FF33', '#38BDF8', '#FB7185', '#A855F7', '#34D399'];
-      const r = 56;
-      const circ = 2 * Math.PI * r;
-
-      if (!entries.length || snap.totalExpense <= 0) {
-        box.innerHTML = `
-          <svg viewBox="0 0 160 160" class="w-40 h-40">
-            <circle cx="80" cy="80" r="${r}" fill="none" stroke="rgba(124,92,255,0.2)" stroke-width="16" />
-            <text x="80" y="76" text-anchor="middle" fill="#71717A" font-size="9" font-family="Plus Jakarta Sans, sans-serif">TOTAL KELUAR</text>
-            <text x="80" y="93" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">Rp 0</text>
-          </svg>
-        `;
-        legend.innerHTML = `<div class="text-center text-zinc-500">Belum ada pengeluaran</div>`;
-        return;
-      }
-
-      let offset = 0;
-      const arcs = entries.map(([cat, val], idx) => {
-        const pct = val / snap.totalExpense;
-        const dash = pct * circ;
-        const seg = `<circle cx="80" cy="80" r="${r}" fill="none" stroke="${palette[idx % palette.length]}" stroke-width="16" stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-offset).toFixed(1)}" transform="rotate(-90 80 80)" />`;
-        offset += dash;
-        return seg;
-      }).join('');
-
-      box.innerHTML = `
-        <svg viewBox="0 0 160 160" class="w-40 h-40">
-          ${arcs}
-          <text x="80" y="75" text-anchor="middle" fill="#71717A" font-size="8.5" font-weight="600">PENGELUARAN</text>
-          <text x="80" y="92" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800" font-family="JetBrains Mono, monospace">${formatShortIDR(snap.totalExpense)}</text>
-        </svg>
-      `;
-
-      legend.innerHTML = entries.slice(0, 3).map(([cat, val], idx) => {
-        const pct = Math.round((val / snap.totalExpense) * 100);
-        return `
-          <div class="flex items-center justify-between">
-            <span class="flex items-center gap-1.5 truncate">
-              <i class="w-2 h-2 rounded-full shrink-0" style="background:${palette[idx % palette.length]}"></i>
-              <span class="truncate">${cat}</span>
-            </span>
-            <span class="font-mono font-bold">${pct}%</span>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderStackedBarSvgChart(snap) {
-      const box = document.getElementById('svgStackedChart');
-      const tag = document.getElementById('stackedHealthTag');
-      if (!box) return;
-
-      const totalMix = snap.totalAssets + snap.totalLiabilities;
-      const assetPct = totalMix > 0 ? Math.round((snap.totalAssets / totalMix) * 100) : 100;
-      const liabPct = totalMix > 0 ? 100 - assetPct : 0;
-
-      if (tag) tag.textContent = `${liabPct}% Utang`;
-
-      // Wallet breakdown inside Assets
-      const walletItems = ACCOUNTS_CONFIG.filter(a => a.group === 'Aset').map(a => ({
-        name: a.name,
-        val: Math.max(0, snap.accountBalances[a.name] || 0),
-        color: a.color
-      }));
-      const sumPosAssets = walletItems.reduce((s, x) => s + x.val, 0);
-
-      const walletSegments = sumPosAssets > 0
-        ? walletItems.map(w => `<div style="width:${(w.val / sumPosAssets) * 100}%; background:${w.color}" class="h-full transition-all duration-500" title="${w.name}: ${formatIDR(w.val)}"></div>`).join('')
-        : `<div class="w-full h-full bg-vaultx-violet/25"></div>`;
-
-      box.innerHTML = `
-        <div class="space-y-1.5">
-          <div class="flex justify-between text-xs font-bold">
-            <span>Aset (${assetPct}%) vs Kewajiban (${liabPct}%)</span>
-            <span class="font-mono">${formatShortIDR(snap.totalAssets)}</span>
-          </div>
-          <div class="w-full h-5 rounded-full overflow-hidden flex bg-black/10 dark:bg-white/10">
-            <div style="width:${assetPct}%" class="h-full bg-vaultx-lime transition-all duration-500"></div>
-            <div style="width:${liabPct}%" class="h-full bg-rose-500 transition-all duration-500"></div>
-          </div>
-        </div>
-
-        <div class="space-y-1.5">
-          <div class="flex justify-between text-xs font-bold">
-            <span>Alokasi Dompet Aset</span>
-            <span class="font-mono text-zinc-500">5 Pos</span>
-          </div>
-          <div class="w-full h-5 rounded-full overflow-hidden flex bg-black/10 dark:bg-white/10">
-            ${walletSegments}
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2 pt-1 text-[11px]">
-          <div class="p-2.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.04]">
-            <div class="text-zinc-500">Total Aset</div>
-            <div class="font-mono font-bold mt-0.5">${formatIDR(snap.totalAssets)}</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.04]">
-            <div class="text-zinc-500">Total Utang</div>
-            <div class="font-mono font-bold text-rose-500 mt-0.5">${formatIDR(snap.totalLiabilities)}</div>
-          </div>
-        </div>
-      `;
-    }
-
-    // ---------------------------------------------------------
-    // 8. FORMS, QUICK-ENTRY & STATE ACTIONS
-    // ---------------------------------------------------------
     function openTransactionModal(type = 'Pengeluaran') {
       toggleFab(false);
       setTxType(type);
       setDefaultTxDate();
-      document.getElementById('txNominal').value = '';
-      document.getElementById('txDeskripsi').value = '';
       openModal('transactionModal');
-      setTimeout(() => document.getElementById('txNominal').focus(), 100);
+      setTimeout(() => {
+        const inp = document.getElementById('txNominal');
+        if (inp) inp.focus();
+      }, 60);
     }
 
     function setTxType(type) {
-      document.getElementById('txTipe').value = type;
-      const types = ['Pengeluaran', 'Pemasukan', 'Transfer'];
-      const activeStyles = {
-        Pengeluaran: 'bg-rose-500 text-white',
-        Pemasukan: 'bg-vaultx-lime text-black',
-        Transfer: 'bg-vaultx-violet text-white'
+      const hidden = document.getElementById('txTipe');
+      if (hidden) hidden.value = type;
+
+      const btns = {
+        Pengeluaran: { el: document.getElementById('btnTypePengeluaran'), active: 'py-2 rounded-xl text-xs font-bold transition bg-rose-500 text-white' },
+        Pemasukan: { el: document.getElementById('btnTypePemasukan'), active: 'py-2 rounded-xl text-xs font-bold transition bg-vaultx-lime text-black' },
+        Transfer: { el: document.getElementById('btnTypeTransfer'), active: 'py-2 rounded-xl text-xs font-bold transition bg-vaultx-violet text-white' }
       };
 
-      types.forEach(t => {
-        const btn = document.getElementById('btnType' + t);
-        if (btn) {
-          btn.className = `py-2 rounded-xl text-xs font-bold transition ${t === type ? activeStyles[t] : 'text-zinc-500'}`;
-        }
+      Object.keys(btns).forEach(k => {
+        if (!btns[k].el) return;
+        btns[k].el.className = k === type
+          ? btns[k].active
+          : 'py-2 rounded-xl text-xs font-bold transition text-zinc-500';
       });
 
-      const destWrap = document.getElementById('txAkunTujuanWrapper');
-      const catWrap = document.getElementById('txKategoriWrapper');
-      if (type === 'Transfer') {
-        destWrap.classList.remove('hidden');
-        catWrap.classList.add('hidden');
-      } else {
-        destWrap.classList.add('hidden');
-        catWrap.classList.remove('hidden');
-        populateCategoryDropdown(type);
+      const tujuanWrap = document.getElementById('txAkunTujuanWrapper');
+      const katWrap = document.getElementById('txKategoriWrapper');
+      if (tujuanWrap && katWrap) {
+        if (type === 'Transfer') {
+          tujuanWrap.classList.remove('hidden');
+          katWrap.classList.add('hidden');
+        } else {
+          tujuanWrap.classList.add('hidden');
+          katWrap.classList.remove('hidden');
+          populateCategoryDropdown(type);
+        }
       }
     }
 
@@ -2085,6 +1837,533 @@
     function showIslandToast(msg) {
       const el = document.getElementById('islandText');
       if (el) el.textContent = msg;
+    }
+
+    // ---------------------------------------------------------
+    // 10. ACCOUNTING ENGINE & INTERACTIVE SVG CHARTS
+    // ---------------------------------------------------------
+    function formatIDR(num) {
+      const n = Number(num) || 0;
+      const sign = n < 0 ? '-' : '';
+      return sign + 'Rp ' + Math.abs(Math.round(n)).toLocaleString('id-ID');
+    }
+
+    function formatCompactIDR(num) {
+      const abs = Math.abs(Number(num) || 0);
+      if (abs >= 1e9) return 'Rp ' + (num / 1e9).toFixed(1) + 'M';
+      if (abs >= 1e6) return 'Rp ' + (num / 1e6).toFixed(1) + 'jt';
+      if (abs >= 1e3) return 'Rp ' + (num / 1e3).toFixed(0) + 'rb';
+      return formatIDR(num);
+    }
+
+    function getFilteredTransactions() {
+      const filterEl = document.getElementById('periodFilter');
+      const period = filterEl ? filterEl.value : 'ALL';
+      if (period === 'ALL') return [...state.transactions];
+
+      const now = new Date();
+      return state.transactions.filter(tx => {
+        const d = new Date(tx.tanggal);
+        if (isNaN(d.getTime())) return true;
+        if (period === 'WEEK') {
+          const diffDays = (now - d) / (1000 * 60 * 60 * 24);
+          return diffDays <= 7;
+        }
+        if (period === 'MONTH') {
+          return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+        }
+        return true;
+      });
+    }
+
+    function computeFinancialMetrics() {
+      const balances = {};
+      ACCOUNTS_CONFIG.forEach(acc => {
+        balances[acc.name] = Number(state.openingBalances[acc.name]) || 0;
+      });
+
+      state.transactions.forEach(tx => {
+        const amt = Number(tx.nominal) || 0;
+        const isLiability = (accName) => {
+          const cfg = ACCOUNTS_CONFIG.find(a => a.name === accName);
+          return cfg && cfg.group === 'Kewajiban';
+        };
+
+        if (tx.tipe === 'Pemasukan') {
+          if (Object.prototype.hasOwnProperty.call(balances, tx.akun)) {
+            balances[tx.akun] += isLiability(tx.akun) ? -amt : amt;
+          }
+        } else if (tx.tipe === 'Pengeluaran') {
+          if (Object.prototype.hasOwnProperty.call(balances, tx.akun)) {
+            balances[tx.akun] += isLiability(tx.akun) ? amt : -amt;
+          }
+        } else if (tx.tipe === 'Transfer') {
+          if (Object.prototype.hasOwnProperty.call(balances, tx.akun)) {
+            balances[tx.akun] -= amt;
+          }
+          if (tx.akunTujuan && Object.prototype.hasOwnProperty.call(balances, tx.akunTujuan)) {
+            balances[tx.akunTujuan] += isLiability(tx.akunTujuan) ? -amt : amt;
+          }
+        }
+      });
+
+      let totalAssets = 0;
+      let totalLiabilities = 0;
+      ACCOUNTS_CONFIG.forEach(acc => {
+        const b = balances[acc.name] || 0;
+        if (acc.group === 'Aset') totalAssets += b;
+        else totalLiabilities += b;
+      });
+
+      const netWorth = totalAssets - totalLiabilities;
+      const filteredTx = getFilteredTransactions();
+      let periodIncome = 0;
+      let periodExpense = 0;
+      let incomeCount = 0;
+      let expenseCount = 0;
+
+      filteredTx.forEach(tx => {
+        const amt = Number(tx.nominal) || 0;
+        if (tx.tipe === 'Pemasukan') {
+          periodIncome += amt;
+          incomeCount++;
+        } else if (tx.tipe === 'Pengeluaran') {
+          periodExpense += amt;
+          expenseCount++;
+        }
+      });
+
+      return {
+        balances,
+        totalAssets,
+        totalLiabilities,
+        netWorth,
+        periodIncome,
+        periodExpense,
+        incomeCount,
+        expenseCount,
+        filteredTx
+      };
+    }
+
+    function renderAll() {
+      const metrics = computeFinancialMetrics();
+      renderKPIs(metrics);
+      renderWalletStack(metrics);
+      renderStockChart(metrics);
+      renderBarChart(metrics);
+      renderDonutChart(metrics);
+      renderStackedChart(metrics);
+      renderRecentTransactions(metrics);
+      renderNeracaViews(metrics);
+      renderTransactionsTable();
+    }
+
+    function renderKPIs(m) {
+      const setEl = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setEl('kpiNetWorth', formatIDR(m.netWorth));
+      setEl('kpiIncome', formatIDR(m.periodIncome));
+      setEl('kpiExpense', formatIDR(m.periodExpense));
+      setEl('kpiTotalAssets', formatIDR(m.totalAssets));
+      setEl('kpiTotalLiabilities', formatIDR(m.totalLiabilities));
+      setEl('kpiIncomeCount', `${m.incomeCount} transaksi`);
+      setEl('kpiExpenseCount', `${m.expenseCount} transaksi`);
+
+      const isBlank = m.totalAssets === 0 && m.totalLiabilities === 0 && state.transactions.length === 0;
+      setEl('kpiNetStatus', isBlank ? 'Blank State' : (m.netWorth >= 0 ? 'Surplus Sehat' : 'Defisit'));
+
+      const netPct = m.totalAssets > 0 ? ((m.netWorth / m.totalAssets) * 100).toFixed(1) : '0.0';
+      setEl('badgeNetWorth', `${netPct}%`);
+
+      const flowTotal = m.periodIncome + m.periodExpense;
+      const incPct = flowTotal > 0 ? Math.round((m.periodIncome / flowTotal) * 100) : 0;
+      const expPct = flowTotal > 0 ? Math.round((m.periodExpense / flowTotal) * 100) : 0;
+      setEl('badgeIncome', `+${incPct}%`);
+      setEl('badgeExpense', `-${expPct}%`);
+
+      const assetRatio = (m.totalAssets + m.totalLiabilities) > 0
+        ? Math.round((m.totalAssets / (m.totalAssets + m.totalLiabilities)) * 100)
+        : 100;
+      setEl('badgeRatio', `${assetRatio}% Aset`);
+    }
+
+    function renderWalletStack(m) {
+      const container = document.getElementById('walletFanContainer');
+      if (!container) return;
+      const assetAccounts = ACCOUNTS_CONFIG.filter(a => a.group === 'Aset').slice(0, 4);
+      const gradients = [
+        'bg-zinc-900 text-white border border-white/15',
+        'bg-gradient-to-r from-[#1e1b2e] to-[#2e1065] text-white border border-vaultx-glow/40',
+        'bg-gradient-to-r from-vaultx-violet to-vaultx-midnight text-white border border-white/20',
+        'bg-gradient-to-r from-vaultx-lime to-[#b5f51d] text-black border border-black/20'
+      ];
+
+      container.innerHTML = assetAccounts.map((acc, idx) => {
+        const bal = m.balances[acc.name] || 0;
+        return `
+          <div data-idx="${idx}" class="wallet-stack-item ${gradients[idx]} shadow-lg flex items-center justify-between">
+            <div>
+              <div class="text-[10px] font-mono uppercase tracking-wider opacity-75">${acc.badge}</div>
+              <div class="text-xs font-extrabold mt-0.5">${acc.name}</div>
+            </div>
+            <div class="font-mono text-xs sm:text-sm font-extrabold">${formatIDR(bal)}</div>
+          </div>
+        `;
+      }).join('');
+
+      const liquid = (m.balances['Rekening Bank Utama'] || 0) + (m.balances['Kas Tunai'] || 0) + (m.balances['E-Wallet'] || 0);
+      const liqEl = document.getElementById('walletLiquidTotal');
+      if (liqEl) liqEl.textContent = formatIDR(liquid);
+    }
+
+    function renderStockChart(m) {
+      const container = document.getElementById('svgStockChart');
+      if (!container) return;
+
+      const sorted = [...m.filteredTx].sort((a, b) => a.tanggal.localeCompare(b.tanggal));
+      let running = m.netWorth;
+      const points = [];
+
+      if (sorted.length === 0) {
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date();
+          d.setDate(d.getDate() - i);
+          points.push({
+            label: d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }),
+            val: m.netWorth
+          });
+        }
+      } else {
+        const grouped = {};
+        sorted.forEach(tx => {
+          const delta = tx.tipe === 'Pemasukan' ? tx.nominal : (tx.tipe === 'Pengeluaran' ? -tx.nominal : 0);
+          grouped[tx.tanggal] = (grouped[tx.tanggal] || 0) + delta;
+        });
+        const dates = Object.keys(grouped).sort();
+        const totalDelta = dates.reduce((s, k) => s + grouped[k], 0);
+        let cursor = m.netWorth - totalDelta;
+        points.push({ label: 'Awal', val: cursor });
+        dates.forEach(dt => {
+          cursor += grouped[dt];
+          points.push({ label: dt.slice(5), val: cursor });
+        });
+      }
+
+      const hoverValEl = document.getElementById('stockHoverVal');
+      const hoverDateEl = document.getElementById('stockHoverDate');
+      if (hoverValEl) hoverValEl.textContent = formatIDR(points[points.length - 1].val);
+      if (hoverDateEl) hoverDateEl.textContent = points[points.length - 1].label;
+
+      const w = 640;
+      const h = 220;
+      const padX = 24;
+      const padY = 26;
+      const vals = points.map(p => p.val);
+      const minV = Math.min(...vals);
+      const maxV = Math.max(...vals);
+      const span = maxV - minV || 1;
+
+      const coords = points.map((p, i) => {
+        const x = padX + (i / Math.max(points.length - 1, 1)) * (w - padX * 2);
+        const y = maxV === minV
+          ? h * 0.55
+          : h - padY - ((p.val - minV) / span) * (h - padY * 2);
+        return { x, y, ...p };
+      });
+
+      const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
+      const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${h - 10} L ${coords[0].x.toFixed(1)} ${h - 10} Z`;
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-full overflow-visible">
+          <defs>
+            <linearGradient id="stockGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#C6FF33" stop-opacity="0.38" />
+              <stop offset="100%" stop-color="#7D39EB" stop-opacity="0.0" />
+            </linearGradient>
+          </defs>
+          <line x1="${padX}" y1="${h * 0.25}" x2="${w - padX}" y2="${h * 0.25}" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 4" />
+          <line x1="${padX}" y1="${h * 0.55}" x2="${w - padX}" y2="${h * 0.55}" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 4" />
+          <line x1="${padX}" y1="${h * 0.85}" x2="${w - padX}" y2="${h * 0.85}" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 4" />
+          <path d="${areaPath}" fill="url(#stockGrad)" />
+          <path d="${linePath}" fill="none" stroke="#C6FF33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          ${coords.map((c, idx) => `
+            <g class="cursor-pointer" onmouseenter="document.getElementById('stockHoverDate').textContent='${c.label}';document.getElementById('stockHoverVal').textContent='${formatIDR(c.val)}'">
+              <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="12" fill="transparent" />
+              <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${idx === coords.length - 1 ? 5 : 3.5}" fill="#000000" stroke="#C6FF33" stroke-width="2.2" />
+              <text x="${c.x.toFixed(1)}" y="${h - 2}" text-anchor="middle" fill="#71717A" font-size="10" font-family="monospace">${c.label}</text>
+            </g>
+          `).join('')}
+        </svg>
+      `;
+    }
+
+    function renderBarChart(m) {
+      const container = document.getElementById('svgBarChart');
+      if (!container) return;
+
+      const byDate = {};
+      m.filteredTx.forEach(tx => {
+        if (!byDate[tx.tanggal]) byDate[tx.tanggal] = { in: 0, out: 0 };
+        if (tx.tipe === 'Pemasukan') byDate[tx.tanggal].in += tx.nominal;
+        if (tx.tipe === 'Pengeluaran') byDate[tx.tanggal].out += tx.nominal;
+      });
+
+      let keys = Object.keys(byDate).sort().slice(-5);
+      if (keys.length === 0) {
+        keys = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum'];
+        keys.forEach(k => { byDate[k] = { in: 0, out: 0 }; });
+      }
+
+      const maxVal = Math.max(1, ...keys.map(k => Math.max(byDate[k].in, byDate[k].out)));
+      const w = 420;
+      const h = 190;
+      const baseLine = 158;
+      const maxBarH = 128;
+
+      const bars = keys.map((k, idx) => {
+        const groupX = 36 + idx * 76;
+        const hIn = byDate[k].in > 0 ? Math.max(8, (byDate[k].in / maxVal) * maxBarH) : 4;
+        const hOut = byDate[k].out > 0 ? Math.max(8, (byDate[k].out / maxVal) * maxBarH) : 4;
+        const label = k.length > 5 ? k.slice(5) : k;
+        return `
+          <g>
+            <rect x="${groupX}" y="${baseLine - hIn}" width="18" height="${hIn}" rx="6" fill="#C6FF33" />
+            <rect x="${groupX + 22}" y="${baseLine - hOut}" width="18" height="${hOut}" rx="6" fill="#7D39EB" />
+            <text x="${groupX + 20}" y="${h - 10}" text-anchor="middle" fill="#71717A" font-size="10" font-family="monospace">${label}</text>
+          </g>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-full">
+          <line x1="20" y1="${baseLine}" x2="${w - 20}" y2="${baseLine}" stroke="rgba(124,92,255,0.22)" />
+          ${bars}
+        </svg>
+      `;
+    }
+
+    function renderDonutChart(m) {
+      const container = document.getElementById('svgDonutChart');
+      const legend = document.getElementById('donutLegendList');
+      if (!container || !legend) return;
+
+      const catTotals = {};
+      m.filteredTx.filter(t => t.tipe === 'Pengeluaran').forEach(t => {
+        catTotals[t.kategori] = (catTotals[t.kategori] || 0) + t.nominal;
+      });
+
+      const entries = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+      const totalExp = entries.reduce((s, e) => s + e[1], 0);
+      const palette = ['#7D39EB', '#C6FF33', '#38BDF8', '#FB7185', '#A855F7', '#F59E0B'];
+
+      const r = 58;
+      const circ = 2 * Math.PI * r;
+
+      if (totalExp === 0) {
+        container.innerHTML = `
+          <svg viewBox="0 0 160 160" class="w-40 h-40">
+            <circle cx="80" cy="80" r="${r}" fill="none" stroke="rgba(124,92,255,0.2)" stroke-width="16" />
+            <text x="80" y="76" text-anchor="middle" fill="currentColor" font-size="10" opacity="0.6">Total Keluar</text>
+            <text x="80" y="94" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold" font-family="monospace">Rp 0</text>
+          </svg>
+        `;
+        legend.innerHTML = `<div class="text-center text-zinc-500">Belum ada pengeluaran tercatat</div>`;
+        return;
+      }
+
+      let offset = 0;
+      const arcs = entries.map(([cat, val], i) => {
+        const pct = val / totalExp;
+        const dash = pct * circ;
+        const arc = `<circle cx="80" cy="80" r="${r}" fill="none" stroke="${palette[i % palette.length]}" stroke-width="16" stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-offset).toFixed(1)}" transform="rotate(-90 80 80)" />`;
+        offset += dash;
+        return arc;
+      }).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 160 160" class="w-40 h-40">
+          ${arcs}
+          <text x="80" y="76" text-anchor="middle" fill="currentColor" font-size="9" opacity="0.65">Total Keluar</text>
+          <text x="80" y="94" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold" font-family="monospace">${formatCompactIDR(totalExp)}</text>
+        </svg>
+      `;
+
+      legend.innerHTML = entries.slice(0, 3).map(([cat, val], i) => {
+        const pct = Math.round((val / totalExp) * 100);
+        return `
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-1.5 truncate"><i class="w-2 h-2 rounded-full inline-block" style="background:${palette[i % palette.length]}"></i>${cat}</span>
+            <span class="font-mono font-bold">${pct}%</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderStackedChart(m) {
+      const container = document.getElementById('svgStackedChart');
+      const tag = document.getElementById('stackedHealthTag');
+      if (!container) return;
+
+      const gross = m.totalAssets + m.totalLiabilities;
+      const assetPct = gross > 0 ? Math.round((m.totalAssets / gross) * 100) : 100;
+      const debtPct = gross > 0 ? 100 - assetPct : 0;
+      if (tag) tag.textContent = `${debtPct}% Utang`;
+
+      const assetItems = ACCOUNTS_CONFIG.filter(a => a.group === 'Aset');
+      const assetSegments = assetItems.map(acc => {
+        const v = Math.max(0, m.balances[acc.name] || 0);
+        const w = m.totalAssets > 0 ? (v / m.totalAssets) * 100 : (100 / assetItems.length);
+        return `<div style="width:${w.toFixed(1)}%;background:${acc.color}" class="h-full transition-all duration-500" title="${acc.name}: ${formatIDR(v)}"></div>`;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs font-bold">
+            <span>Proporsi Total Aset vs Kewajiban</span>
+            <span class="font-mono">${assetPct}% : ${debtPct}%</span>
+          </div>
+          <div class="w-full h-4 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden flex">
+            <div style="width:${assetPct}%" class="h-full bg-vaultx-lime transition-all duration-500"></div>
+            <div style="width:${debtPct}%" class="h-full bg-rose-500 transition-all duration-500"></div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs font-bold">
+            <span>Distribusi Internal Aset</span>
+            <span class="font-mono text-vaultx-violet dark:text-vaultx-lavender">${formatIDR(m.totalAssets)}</span>
+          </div>
+          <div class="w-full h-4 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden flex">
+            ${assetSegments}
+          </div>
+          <div class="flex flex-wrap gap-x-3 gap-y-1 pt-1 text-[10px] text-zinc-500 dark:text-zinc-400">
+            ${assetItems.map(a => `<span class="flex items-center gap-1"><i class="w-2 h-2 rounded-full inline-block" style="background:${a.color}"></i>${a.badge}</span>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRecentTransactions(m) {
+      const list = document.getElementById('recentTransactionsList');
+      if (!list) return;
+
+      const latest = [...m.filteredTx].reverse().slice(0, 5);
+      if (latest.length === 0) {
+        list.innerHTML = `
+          <div class="p-6 rounded-2xl border border-dashed border-black/15 dark:border-white/15 text-center space-y-2">
+            <p class="text-xs font-semibold text-zinc-500 dark:text-zinc-400">Belum ada transaksi tercatat (Blank State).</p>
+            <button type="button" onclick="openTransactionModal('Pengeluaran')" class="px-4 py-1.5 rounded-full bg-vaultx-violet text-white text-[11px] font-bold">
+              + Catat Transaksi Pertama
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = latest.map(tx => {
+        const isIn = tx.tipe === 'Pemasukan';
+        const isOut = tx.tipe === 'Pengeluaran';
+        const badgeCls = isIn ? 'text-emerald-500' : (isOut ? 'text-rose-500' : 'text-vaultx-violet dark:text-vaultx-lavender');
+        const prefix = isIn ? '+' : (isOut ? '-' : '⇄ ');
+        return `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-black/[0.025] dark:bg-white/[0.03] hover:bg-black/[0.05] dark:hover:bg-white/[0.06] transition">
+            <div class="min-w-0">
+              <div class="text-xs font-bold truncate">${tx.deskripsi || tx.kategori}</div>
+              <div class="text-[10px] font-mono text-zinc-500">${tx.tanggal} • ${tx.akun}</div>
+            </div>
+            <div class="font-mono text-xs font-extrabold ${badgeCls} shrink-0">${prefix}${formatIDR(tx.nominal)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderNeracaViews(m) {
+      const compact = document.getElementById('compactNeracaList');
+      if (compact) {
+        compact.innerHTML = ACCOUNTS_CONFIG.slice(0, 5).map(acc => {
+          const val = m.balances[acc.name] || 0;
+          return `
+            <div class="flex items-center justify-between text-xs py-1.5 border-b border-black/5 dark:border-white/5 last:border-0">
+              <span class="flex items-center gap-2 font-medium">
+                <i class="w-2 h-2 rounded-full inline-block" style="background:${acc.color}"></i>
+                ${acc.name}
+              </span>
+              <span class="font-mono font-bold">${formatIDR(val)}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('compactEquityVal', formatIDR(m.netWorth));
+      setTxt('neracaFullAssets', formatIDR(m.totalAssets));
+      setTxt('neracaFullLiabilities', formatIDR(m.totalLiabilities));
+      setTxt('neracaFullEquity', formatIDR(m.netWorth));
+
+      const assetsTable = document.getElementById('neracaAssetsTable');
+      if (assetsTable) {
+        assetsTable.innerHTML = ACCOUNTS_CONFIG.filter(a => a.group === 'Aset').map(acc => `
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-black/[0.025] dark:bg-white/[0.03]">
+            <div>
+              <div class="text-xs font-bold">${acc.name}</div>
+              <div class="text-[10px] font-mono text-zinc-500">${acc.badge}</div>
+            </div>
+            <div class="font-mono text-xs sm:text-sm font-extrabold">${formatIDR(m.balances[acc.name] || 0)}</div>
+          </div>
+        `).join('');
+      }
+
+      const liabTable = document.getElementById('neracaLiabilitiesTable');
+      if (liabTable) {
+        liabTable.innerHTML = ACCOUNTS_CONFIG.filter(a => a.group === 'Kewajiban').map(acc => `
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-black/[0.025] dark:bg-white/[0.03]">
+            <div>
+              <div class="text-xs font-bold">${acc.name}</div>
+              <div class="text-[10px] font-mono text-rose-500">${acc.badge}</div>
+            </div>
+            <div class="font-mono text-xs sm:text-sm font-extrabold text-rose-500">${formatIDR(m.balances[acc.name] || 0)}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderTransactionsTable() {
+      const tbody = document.getElementById('fullTransactionsBody');
+      if (!tbody) return;
+
+      const filterType = document.getElementById('filterTipeTx')?.value || 'ALL';
+      const rows = [...state.transactions].reverse().filter(tx => filterType === 'ALL' || tx.tipe === filterType);
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-zinc-500">Tidak ada data transaksi pada filter ini.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(tx => {
+        const isIn = tx.tipe === 'Pemasukan';
+        const isOut = tx.tipe === 'Pengeluaran';
+        const colorCls = isIn ? 'text-emerald-500' : (isOut ? 'text-rose-500' : 'text-vaultx-violet dark:text-vaultx-lavender');
+        return `
+          <tr class="hover:bg-black/[0.02] dark:hover:bg-white/[0.02]">
+            <td class="py-3 px-3 font-mono">${tx.tanggal}</td>
+            <td class="py-3 px-3 font-bold ${colorCls}">${tx.tipe}</td>
+            <td class="py-3 px-3">${tx.kategori}</td>
+            <td class="py-3 px-3">${tx.akun}${tx.akunTujuan ? ' → ' + tx.akunTujuan : ''}</td>
+            <td class="py-3 px-3 text-zinc-500">${tx.deskripsi || '-'}</td>
+            <td class="py-3 px-3 text-right font-mono font-bold ${colorCls}">${formatIDR(tx.nominal)}</td>
+            <td class="py-3 px-3 text-center">
+              <button type="button" onclick="deleteTransaction('${tx.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-500 hover:bg-rose-500 hover:text-white text-[11px] font-bold transition">
+                Hapus
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
     }
 
     // Boot immediately when DOM is ready
