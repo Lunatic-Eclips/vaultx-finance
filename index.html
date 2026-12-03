@@ -382,6 +382,87 @@
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* Fullscreen Liquid Glass Quick Action Overlay & Tactile 4-Card Grid */
+    .quick-action-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      background: rgba(246, 247, 251, 0.68);
+      transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html.dark .quick-action-backdrop {
+      background: rgba(6, 6, 10, 0.72);
+    }
+    .quick-action-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .qa-tactile-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      min-height: 148px;
+      padding: 1.15rem;
+      border-radius: 1.35rem;
+      background: rgba(228, 228, 234, 0.62);
+      border: 1px solid rgba(9, 9, 11, 0.08);
+      color: #18181B;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      transform: translateY(18px) scale(0.95);
+      opacity: 0;
+      transition:
+        transform 0.32s cubic-bezier(0.22, 1.15, 0.36, 1),
+        opacity 0.26s ease,
+        background-color 0.22s ease,
+        box-shadow 0.25s ease,
+        border-color 0.22s ease;
+    }
+    html.dark .qa-tactile-card {
+      background: rgba(28, 27, 38, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #E4E4E7;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .quick-action-backdrop.open .qa-tactile-card {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .quick-action-backdrop.open .qa-tactile-card:nth-child(1) { transition-delay: 0.02s; }
+    .quick-action-backdrop.open .qa-tactile-card:nth-child(2) { transition-delay: 0.05s; }
+    .quick-action-backdrop.open .qa-tactile-card:nth-child(3) { transition-delay: 0.08s; }
+    .quick-action-backdrop.open .qa-tactile-card:nth-child(4) { transition-delay: 0.11s; }
+
+    /* Highlighted Hover / Active State matching Reference Video */
+    .qa-tactile-card:hover,
+    .qa-tactile-card:focus-visible,
+    .qa-tactile-card:active {
+      background: #FFFFFF !important;
+      color: #09090B !important;
+      border-color: rgba(255, 255, 255, 0.95) !important;
+      transform: translateY(-6px) scale(1.03) !important;
+      box-shadow:
+        0 22px 44px -12px rgba(9, 9, 11, 0.22),
+        0 0 0 1px rgba(255, 255, 255, 0.9) !important;
+      z-index: 2;
+    }
+    html.dark .qa-tactile-card:hover,
+    html.dark .qa-tactile-card:focus-visible,
+    html.dark .qa-tactile-card:active {
+      background: linear-gradient(160deg, #1E1B2E 0%, #121218 100%) !important;
+      color: #FFFFFF !important;
+      border-color: rgba(198, 255, 51, 0.65) !important;
+      transform: translateY(-6px) scale(1.03) !important;
+      box-shadow:
+        0 24px 48px -12px rgba(0, 0, 0, 0.85),
+        0 0 28px -6px rgba(198, 255, 51, 0.35) !important;
+      z-index: 2;
+    }
+
     /* Mobile Header & Safe-Area Adjustments */
     @media (max-width: 768px) {
       .mobile-hide-drive-btn,
@@ -1024,26 +1105,7 @@
   <!-- =========================================================
        DESKTOP MORPHING FLOATING ACTION BUTTON (FAB)
   ========================================================== -->
-  <div id="fabContainer" class="hidden fixed bottom-7 right-7 z-40 flex-col items-end gap-3">
-    <div class="fab-menu-card glass-frosted rounded-3xl p-3 shadow-2xl border border-vaultx-glow/40 w-60 space-y-1.5">
-      <button type="button" onclick="openTransactionModal('Pengeluaran')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-rose-500/15 text-xs font-bold transition text-left">
-        <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-        <span>Catat Pengeluaran</span>
-      </button>
-      <button type="button" onclick="openTransactionModal('Pemasukan')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-vaultx-lime/20 text-xs font-bold transition text-left">
-        <span class="w-2.5 h-2.5 rounded-full bg-vaultx-lime"></span>
-        <span>Catat Pemasukan</span>
-      </button>
-      <button type="button" onclick="openTransactionModal('Transfer')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-vaultx-violet/20 text-xs font-bold transition text-left">
-        <span class="w-2.5 h-2.5 rounded-full bg-vaultx-violet"></span>
-        <span>Transfer Antar Dompet</span>
-      </button>
-      <button type="button" onclick="toggleFab(false); openModal('balanceModal');" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-white/10 text-xs font-semibold text-zinc-500 dark:text-zinc-300 transition text-left">
-        <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
-        <span>Atur Saldo Awal</span>
-      </button>
-    </div>
-
+  <div id="fabContainer" class="hidden fixed bottom-7 right-7 z-50 flex-col items-end gap-3">
     <button type="button" onclick="toggleFab()" aria-label="Tambah Transaksi Cepat" class="prismatic-btn w-14 h-14 rounded-full bg-vaultx-lime text-black shadow-[0_0_32px_rgba(198,255,51,0.55)] border-2 border-black flex items-center justify-center">
       <svg class="fab-icon-plus w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
         <path d="M12 5v14M5 12h14" />
@@ -1052,33 +1114,71 @@
   </div>
 
   <!-- =========================================================
-       MOBILE QUICK ACTION POPUP SHEET (FROM DOCK + BUTTON)
+       FULLSCREEN LIQUID GLASS QUICK ACTION OVERLAY (4 TACTILE CARDS)
   ========================================================== -->
-  <div id="mobileFabSheet" class="hidden md:hidden fixed bottom-24 right-4 z-40 pointer-events-none">
-    <div class="fab-menu-card glass-frosted rounded-3xl p-3 shadow-2xl border border-vaultx-glow/40 w-60 space-y-1.5">
-      <button type="button" onclick="openTransactionModal('Pengeluaran')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-rose-500/15 text-xs font-bold transition text-left">
-        <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-        <span>Catat Pengeluaran</span>
+  <div id="quickActionOverlay" onclick="if(event.target===this) toggleFab(false);" class="quick-action-backdrop fixed inset-0 z-40 flex flex-col items-center justify-center p-5 sm:p-8">
+    <div class="w-full max-w-2xl flex flex-col items-center space-y-6">
+      <!-- Top Centered Circular Close Button (Matching Reference) -->
+      <button type="button" onclick="toggleFab(false)" aria-label="Tutup Menu Cepat" class="w-11 h-11 rounded-full bg-zinc-900 text-white dark:bg-white dark:text-black shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
       </button>
-      <button type="button" onclick="openTransactionModal('Pemasukan')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-vaultx-lime/20 text-xs font-bold transition text-left">
-        <span class="w-2.5 h-2.5 rounded-full bg-vaultx-lime"></span>
-        <span>Catat Pemasukan</span>
-      </button>
-      <button type="button" onclick="openTransactionModal('Transfer')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-vaultx-violet/20 text-xs font-bold transition text-left">
-        <span class="w-2.5 h-2.5 rounded-full bg-vaultx-violet"></span>
-        <span>Transfer Antar Dompet</span>
-      </button>
-      <button type="button" onclick="toggleFab(false); openModal('balanceModal');" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-white/10 text-xs font-semibold text-zinc-500 dark:text-zinc-300 transition text-left">
-        <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
-        <span>Atur Saldo Awal</span>
-      </button>
+
+      <!-- 4 Separated Vertical Frosted Cards -->
+      <div class="w-full grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <button type="button" onclick="openTransactionModal('Pengeluaran')" class="qa-tactile-card group">
+          <span class="w-8 h-8 rounded-xl bg-rose-500/15 text-rose-500 flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
+          <div class="font-sans font-bold text-sm sm:text-[15px] leading-snug tracking-tight">
+            Catat<br/>pengeluaran
+          </div>
+        </button>
+
+        <button type="button" onclick="openTransactionModal('Pemasukan')" class="qa-tactile-card group">
+          <span class="w-8 h-8 rounded-xl bg-vaultx-lime/25 text-emerald-600 dark:text-vaultx-lime flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </span>
+          <div class="font-sans font-bold text-sm sm:text-[15px] leading-snug tracking-tight">
+            Catat<br/>pemasukan
+          </div>
+        </button>
+
+        <button type="button" onclick="openTransactionModal('Transfer')" class="qa-tactile-card group">
+          <span class="w-8 h-8 rounded-xl bg-vaultx-violet/20 text-vaultx-violet dark:text-vaultx-lavender flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 10l5-5 5 5M17 14l-5 5-5-5" />
+            </svg>
+          </span>
+          <div class="font-sans font-bold text-sm sm:text-[15px] leading-snug tracking-tight">
+            Transfer<br/>dompet
+          </div>
+        </button>
+
+        <button type="button" onclick="toggleFab(false); openModal('balanceModal');" class="qa-tactile-card group">
+          <span class="w-8 h-8 rounded-xl bg-sky-500/20 text-sky-500 flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="3" />
+              <path d="M3 10h18" />
+            </svg>
+          </span>
+          <div class="font-sans font-bold text-sm sm:text-[15px] leading-snug tracking-tight">
+            Atur<br/>saldo awal
+          </div>
+        </button>
+      </div>
     </div>
   </div>
 
   <!-- =========================================================
        APPLE / iOS LIQUID GLASS FLOATING BOTTOM DOCK + LIME (+)
   ========================================================== -->
-  <nav id="mobileBottomNav" class="hidden md:hidden fixed left-3 right-3 z-40 mobile-safe-dock">
+  <nav id="mobileBottomNav" class="hidden fixed left-3 right-3 z-30 mobile-safe-dock md:!hidden">
     <div class="max-w-md mx-auto flex items-center gap-2">
       <!-- Left: Liquid Glass Pill Dock with Sliding Refractive Lens (4 Tabs) -->
       <div id="mobileDockTrack" class="relative flex-1 min-w-0 liquid-glass-dock rounded-full p-1 flex items-center justify-between">
@@ -1632,7 +1732,6 @@ function doPost(e) {
       const dash = document.getElementById('dashboardView');
       const island = document.getElementById('dynamicIslandWrapper');
       const fab = document.getElementById('fabContainer');
-      const mobSheet = document.getElementById('mobileFabSheet');
       const mobNav = document.getElementById('mobileBottomNav');
 
       if (welcome) welcome.classList.add('hidden');
@@ -1642,12 +1741,11 @@ function doPost(e) {
         fab.classList.remove('hidden');
         fab.classList.add('md:flex');
       }
-      if (mobSheet) mobSheet.classList.remove('hidden');
       if (mobNav) mobNav.classList.remove('hidden');
 
       switchTab(tab);
       renderAll();
-      setTimeout(() => moveIosNavLens(0), 50);
+      setTimeout(() => moveIosNavLens(0), 60);
     }
 
     function showWelcome() {
@@ -1655,7 +1753,6 @@ function doPost(e) {
       const dash = document.getElementById('dashboardView');
       const island = document.getElementById('dynamicIslandWrapper');
       const fab = document.getElementById('fabContainer');
-      const mobSheet = document.getElementById('mobileFabSheet');
       const mobNav = document.getElementById('mobileBottomNav');
 
       if (welcome) welcome.classList.remove('hidden');
@@ -1665,7 +1762,6 @@ function doPost(e) {
         fab.classList.add('hidden');
         fab.classList.remove('md:flex');
       }
-      if (mobSheet) mobSheet.classList.add('hidden');
       if (mobNav) mobNav.classList.add('hidden');
       toggleFab(false);
     }
@@ -1733,16 +1829,13 @@ function doPost(e) {
 
     function toggleFab(forceState) {
       const fab = document.getElementById('fabContainer');
-      const mobSheet = document.getElementById('mobileFabSheet');
+      const overlay = document.getElementById('quickActionOverlay');
       const mobPlus = document.getElementById('mobileDockPlusBtn');
-      const isOpen = (fab && fab.classList.contains('open')) || (mobSheet && mobSheet.classList.contains('open'));
+      const isOpen = (overlay && overlay.classList.contains('open')) || (fab && fab.classList.contains('open'));
       const next = typeof forceState === 'boolean' ? forceState : !isOpen;
 
       if (fab) fab.classList.toggle('open', next);
-      if (mobSheet) {
-        mobSheet.classList.toggle('open', next);
-        mobSheet.style.pointerEvents = next ? 'auto' : 'none';
-      }
+      if (overlay) overlay.classList.toggle('open', next);
       if (mobPlus) mobPlus.classList.toggle('open', next);
     }
 
