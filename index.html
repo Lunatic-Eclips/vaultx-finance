@@ -957,94 +957,146 @@
       </div>
 
       <!-- =====================================================
-           MODAL 3: KONEKSI GOOGLE SHEETS APPS SCRIPT
+           TAB 3: TARGET TABUNGAN (SAVINGS GOALS)
       ====================================================== -->
-      <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="glass-frosted w-full sm:max-w-lg rounded-t-[2rem] sm:rounded-[2rem] p-6 shadow-2xl border border-vaultx-glow/40 space-y-4 max-h-[90vh] overflow-y-auto">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="font-editorial text-xl font-bold">Koneksi Google Sheets</h3>
-              <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Sinkronisasi penuh (Transaksi, Dompet, Saldo Awal &amp; Target Tabungan)</p>
-            </div>
-            <button type="button" onclick="closeModal('settingsModal')" class="w-8 h-8 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center text-sm font-bold">×</button>
+      <div id="tab-tabungan" class="tab-section hidden space-y-5">
+        <div class="bento-card p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="font-editorial text-xl font-bold">Target Tabungan (Savings Goals)</h2>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400">Alokasikan dan pantau progres target dana masa depan Anda</p>
           </div>
+          <button type="button" onclick="openSavingsGoalModal()" class="px-5 py-2.5 rounded-full bg-vaultx-lime text-black text-xs font-extrabold shadow hover:brightness-105 transition prismatic-btn">
+            + Target Tabungan Baru
+          </button>
+        </div>
 
-          <div class="space-y-3">
-            <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">URL Apps Script Web App</label>
-              <input id="settingsScriptUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-vaultx-glow/40 text-xs font-mono focus:outline-none focus:border-vaultx-lime" />
-            </div>
+        <div id="savingsGoalsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
 
-            <p id="settingsStatusText" class="text-[11px] text-zinc-500 dark:text-zinc-400">
-              Belum ada URL terpasang (berjalan dalam Mode Lokal).
-            </p>
-
-            <div class="flex flex-wrap gap-2 pt-1">
-              <button type="button" onclick="saveScriptUrlFromSettings()" class="flex-1 py-3 px-4 rounded-2xl bg-vaultx-lime text-black font-extrabold text-xs prismatic-btn">
-                Simpan &amp; Tarik Data
-              </button>
-              <button type="button" onclick="pushFullStateToGoogleSheets(true)" class="py-3 px-4 rounded-2xl bg-vaultx-violet text-white font-bold text-xs prismatic-btn">
-                Kirim Semua ke Sheet
-              </button>
-            </div>
-
-            <!-- Panduan & Skrip Apps Script Siap Salin -->
-            <div class="pt-2 border-t border-black/10 dark:border-white/10 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-vaultx-violet dark:text-vaultx-lavender">Skrip Google Apps Script (v2 Full Sync)</span>
-                <button type="button" id="btnCopyAppsScript" onclick="copyAppsScriptCode()" class="px-2.5 py-1 rounded-lg bg-black/10 dark:bg-white/10 hover:bg-vaultx-lime hover:text-black text-[10px] font-bold transition">
-                  Salin Kode
-                </button>
-              </div>
-              <textarea id="appsScriptCodeBox" readonly rows="5" class="w-full p-2.5 rounded-xl bg-black/80 text-vaultx-lavender font-mono text-[10px] border border-vaultx-glow/30 focus:outline-none">function doGet(e) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const readSheet = (name, headers) => {
-    let sh = ss.getSheetByName(name);
-    if (!sh) { sh = ss.insertSheet(name); sh.appendRow(headers); return []; }
-    const rows = sh.getDataRange().getValues();
-    if (rows.length <= 1) return [];
-    const keys = rows[0];
-    return rows.slice(1).map(r => Object.fromEntries(keys.map((k, i) => [k, r[i]])));
-  };
-  const data = {
-    transaksi: readSheet('Transaksi', ['ID Transaksi','Tanggal','Tipe','Kategori','Akun/Dompet','Akun Tujuan','Deskripsi','Nominal (IDR)']),
-    dompet: readSheet('Dompet_Neraca', ['Nama Dompet','Kelompok','Jenis','Warna','Saldo Awal (IDR)']),
-    tabungan: readSheet('Target_Tabungan', ['ID Target','Nama Target','Target (IDR)','Terkumpul (IDR)'])
-  };
-  return ContentService.createTextOutput(JSON.stringify({ status: 'success', data })).setMimeType(ContentService.MimeType.JSON);
-}
-
-function doPost(e) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const payload = JSON.parse(e.postData.contents || '{}');
-  const writeSheet = (name, headers, rows) => {
-    let sh = ss.getSheetByName(name) || ss.insertSheet(name);
-    sh.clearContents();
-    sh.appendRow(headers);
-    if (rows && rows.length) sh.getRange(2, 1, rows.length, headers.length).setValues(rows);
-  };
-  if (payload.action === 'sync_all') {
-    writeSheet('Transaksi', ['ID Transaksi','Tanggal','Tipe','Kategori','Akun/Dompet','Akun Tujuan','Deskripsi','Nominal (IDR)'],
-      (payload.transactions || []).map(t => [t.id, t.tanggal, t.tipe, t.kategori, t.akun, t.akunTujuan || '', t.deskripsi || '', Number(t.nominal)||0]));
-    writeSheet('Dompet_Neraca', ['Nama Dompet','Kelompok','Jenis','Warna','Saldo Awal (IDR)'],
-      (payload.accounts || []).map(a => [a.name, a.group, a.badge, a.color, Number((payload.openingBalances||{})[a.name])||0]));
-    writeSheet('Target_Tabungan', ['ID Target','Nama Target','Target (IDR)','Terkumpul (IDR)'],
-      (payload.savingsGoals || []).map(g => [g.id, g.name, Number(g.target)||0, Number(g.current)||0]));
-  }
-  return ContentService.createTextOutput(JSON.stringify({ status: 'success' })).setMimeType(ContentService.MimeType.JSON);
-}</textarea>
-              <p class="text-[10px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                Buka Google Sheets → <strong>Ekstensi &gt; Apps Script</strong> → tempel kode di atas → klik <strong>Terapkan &gt; Deployment baru &gt; Aplikasi web</strong> (Akses: <em>Siapa saja</em>), lalu tempel URL-nya di kolom atas.
-              </p>
-            </div>
+      <!-- =====================================================
+           TAB 4: BUKU BESAR TRANSAKSI LENGKAP
+      ====================================================== -->
+      <div id="tab-transaksi" class="tab-section hidden space-y-5">
+        <div class="bento-card p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="font-editorial text-xl font-bold">Buku Besar Mutasi Transaksi</h2>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400">Seluruh riwayat Pemasukan, Pengeluaran, dan Transfer</p>
           </div>
+          <div class="flex items-center gap-2">
+            <select id="filterTipeTx" onchange="renderTransactionsTable()" class="px-3.5 py-2 rounded-full text-xs font-semibold bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/15 focus:outline-none">
+              <option value="ALL" class="bg-zinc-900 text-white">Semua Tipe</option>
+              <option value="Pemasukan" class="bg-zinc-900 text-white">Pemasukan</option>
+              <option value="Pengeluaran" class="bg-zinc-900 text-white">Pengeluaran</option>
+              <option value="Transfer" class="bg-zinc-900 text-white">Transfer</option>
+            </select>
+            <button type="button" onclick="openTransactionModal('Pengeluaran')" class="px-4 py-2 rounded-full bg-vaultx-lime text-black text-xs font-extrabold prismatic-btn">
+              + Catat Baru
+            </button>
+          </div>
+        </div>
+
+        <div class="bento-card p-4 sm:p-6 overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="border-b border-black/10 dark:border-white/10 text-[11px] font-mono uppercase text-zinc-500">
+                <th class="py-3 px-3">Tanggal</th>
+                <th class="py-3 px-3">Tipe</th>
+                <th class="py-3 px-3">Kategori</th>
+                <th class="py-3 px-3">Akun / Dompet</th>
+                <th class="py-3 px-3">Deskripsi</th>
+                <th class="py-3 px-3 text-right">Nominal</th>
+                <th class="py-3 px-3 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="fullTransactionsBody" class="divide-y divide-black/5 dark:divide-white/5 text-xs"></tbody>
+          </table>
         </div>
       </div>
 
-      <!-- =========================================================
-           MODAL 4: RESET KE BLANK STATE (Rp 0) & SIMULASI DEMO OPSIONAL
-      ========================================================== -->
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DESKTOP MORPHING FLOATING ACTION BUTTON (FAB)
+  ========================================================== -->
+  <div id="fabContainer" class="hidden fixed bottom-7 right-7 z-40 flex-col items-end gap-3">
+    <div class="fab-menu-card glass-frosted rounded-3xl p-3 shadow-2xl border border-vaultx-glow/40 w-60 space-y-1.5">
+      <button type="button" onclick="openTransactionModal('Pengeluaran')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-rose-500/15 text-xs font-bold transition text-left">
+        <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+        <span>Catat Pengeluaran</span>
+      </button>
+      <button type="button" onclick="openTransactionModal('Pemasukan')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-vaultx-lime/20 text-xs font-bold transition text-left">
+        <span class="w-2.5 h-2.5 rounded-full bg-vaultx-lime"></span>
+        <span>Catat Pemasukan</span>
+      </button>
+      <button type="button" onclick="openTransactionModal('Transfer')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-vaultx-violet/20 text-xs font-bold transition text-left">
+        <span class="w-2.5 h-2.5 rounded-full bg-vaultx-violet"></span>
+        <span>Transfer Antar Dompet</span>
+      </button>
+      <button type="button" onclick="toggleFab(false); openModal('balanceModal');" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-white/10 text-xs font-semibold text-zinc-500 dark:text-zinc-300 transition text-left">
+        <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+        <span>Atur Saldo Awal</span>
+      </button>
+    </div>
+
+    <button type="button" onclick="toggleFab()" aria-label="Tambah Transaksi Cepat" class="prismatic-btn w-14 h-14 rounded-full bg-vaultx-lime text-black shadow-[0_0_32px_rgba(198,255,51,0.55)] border-2 border-black flex items-center justify-center">
+      <svg class="fab-icon-plus w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MOBILE QUICK ACTION POPUP SHEET (FROM DOCK + BUTTON)
+  ========================================================== -->
+  <div id="mobileFabSheet" class="hidden md:hidden fixed bottom-24 right-4 z-40 pointer-events-none">
+    <div class="fab-menu-card glass-frosted rounded-3xl p-3 shadow-2xl border border-vaultx-glow/40 w-60 space-y-1.5">
+      <button type="button" onclick="openTransactionModal('Pengeluaran')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-rose-500/15 text-xs font-bold transition text-left">
+        <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+        <span>Catat Pengeluaran</span>
+      </button>
+      <button type="button" onclick="openTransactionModal('Pemasukan')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-vaultx-lime/20 text-xs font-bold transition text-left">
+        <span class="w-2.5 h-2.5 rounded-full bg-vaultx-lime"></span>
+        <span>Catat Pemasukan</span>
+      </button>
+      <button type="button" onclick="openTransactionModal('Transfer')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-vaultx-violet/20 text-xs font-bold transition text-left">
+        <span class="w-2.5 h-2.5 rounded-full bg-vaultx-violet"></span>
+        <span>Transfer Antar Dompet</span>
+      </button>
+      <button type="button" onclick="toggleFab(false); openModal('balanceModal');" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-white/10 text-xs font-semibold text-zinc-500 dark:text-zinc-300 transition text-left">
+        <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+        <span>Atur Saldo Awal</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLE / iOS LIQUID GLASS FLOATING BOTTOM DOCK + LIME (+)
+  ========================================================== -->
+  <nav id="mobileBottomNav" class="hidden md:hidden fixed left-3 right-3 z-40 mobile-safe-dock">
+    <div class="max-w-md mx-auto flex items-center gap-2">
+      <!-- Left: Liquid Glass Pill Dock with Sliding Refractive Lens (4 Tabs) -->
+      <div id="mobileDockTrack" class="relative flex-1 min-w-0 liquid-glass-dock rounded-full p-1 flex items-center justify-between">
+        <!-- Sliding Refractive Glass Pill Lens -->
+        <div id="iosNavLens" class="ios-nav-lens" style="width: 24%; transform: translateX(0px);"></div>
+
+        <button type="button" onclick="switchTab('overview'); toggleFab(false);" data-mob-tab="overview" data-mob-idx="0" class="mob-nav-btn relative z-10 flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-sky-500 dark:text-vaultx-lime font-bold text-[9.5px] leading-tight transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span class="truncate max-w-full">Dashboard</span>
+        </button>
+
+        <button type="button" onclick="switchTab('neraca'); toggleFab(false);" data-mob-tab="neraca" data-mob-idx="1" class="mob-nav-btn relative z-10 flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-zinc-700 dark:text-zinc-300 font-semibold text-[9.5px] leading-tight transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18M5 8l7-3 7 3M3 14l2-6 2 6a2.5 2.5 0 0 1-4 0zm14 0l2-6 2 6a2.5 2.5 0 0 1-4 0z" />
+          </svg>
+          <span class="truncate max-w-full">Neraca</span>
+        </button>
+
         <button type="button" onclick="switchTab('tabungan'); toggleFab(false);" data-mob-tab="tabungan" data-mob-idx="2" class="mob-nav-btn relative z-10 flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-zinc-700 dark:text-zinc-300 font-semibold text-[9.5px] leading-tight transition">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="9" />
@@ -1063,7 +1115,7 @@ function doPost(e) {
       </div>
 
       <!-- Right: Floating Lime (+) Action Button -->
-      <button type="button" id="mobileDockPlusBtn" onclick="toggleFab()" aria-label="Menu Cepat" class="prismatic-btn w-13 h-13 w-[52px] h-[52px] shrink-0 rounded-full bg-vaultx-lime text-black shadow-[0_10px_28px_rgba(198,255,51,0.5)] border-2 border-black flex items-center justify-center">
+      <button type="button" id="mobileDockPlusBtn" onclick="toggleFab()" aria-label="Menu Cepat" class="prismatic-btn w-[52px] h-[52px] shrink-0 rounded-full bg-vaultx-lime text-black shadow-[0_10px_28px_rgba(198,255,51,0.5)] border-2 border-black flex items-center justify-center">
         <svg class="fab-icon-plus w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
           <path d="M12 5v14M5 12h14" />
         </svg>
@@ -1139,161 +1191,14 @@ function doPost(e) {
   </div>
 
   <!-- =========================================================
-       MODAL 2: ATUR SALDO AWAL NERACA
+       MODAL 3: KONEKSI GOOGLE SHEETS APPS SCRIPT (V2 FULL SYNC)
   ========================================================== -->
-  <div id="balanceModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="glass-frosted w-full sm:max-w-lg rounded-t-[2rem] sm:rounded-[2rem] p-6 shadow-2xl border border-vaultx-glow/40 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <div>
-          <h3 class="font-editorial text-xl font-bold">Saldo Awal Neraca</h3>
-          <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Default kosong (Rp 0). Isi saldo awal tiap dompet/pos.</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="closeModal('balanceModal'); openModal('walletModal');" class="px-3 py-1.5 rounded-full bg-vaultx-violet/20 text-vaultx-violet dark:text-vaultx-lavender text-[11px] font-bold">
-            + Dompet
-          </button>
-          <button type="button" onclick="closeModal('balanceModal')" class="w-8 h-8 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center text-sm font-bold">×</button>
-        </div>
-      </div>
-
-      <form id="openingBalanceForm" onsubmit="handleSaveOpeningBalances(event)" class="space-y-3">
-        <div id="openingBalanceFields" class="space-y-2.5"></div>
-        <button type="submit" class="w-full py-3 rounded-2xl bg-vaultx-violet text-white font-bold text-xs sm:text-sm shadow-lg hover:brightness-110 transition prismatic-btn">
-          Simpan Posisi Saldo Awal
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       MODAL 5: KELOLA & TAMBAH DOMPET KUSTOM
-  ========================================================== -->
-  <div id="walletModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="glass-frosted w-full sm:max-w-lg rounded-t-[2rem] sm:rounded-[2rem] p-6 shadow-2xl border border-vaultx-glow/40 space-y-4 max-h-[90vh] overflow-y-auto overflow-x-hidden">
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 class="font-editorial text-xl font-bold">Kelola &amp; Tambah Dompet</h3>
-          <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Tambah Bank A/B, E-Wallet A/B, Cash, atau pos kustom lainnya</p>
-        </div>
-        <button type="button" onclick="closeModal('walletModal')" class="w-8 h-8 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center text-sm font-bold">×</button>
-      </div>
-
-      <form id="customWalletForm" onsubmit="handleSaveCustomWallet(event)" class="p-3.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 space-y-3">
-        <input type="hidden" id="editWalletOriginalName" value="" />
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Nama Dompet Kustom</label>
-            <input id="customWalletName" type="text" required placeholder="Contoh: Bank BCA / GoPay" class="w-full px-3 py-2 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 text-xs font-semibold focus:outline-none focus:border-vaultx-lime" />
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Jenis &amp; Kelompok</label>
-            <select id="customWalletType" class="w-full px-3 py-2 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 text-xs font-semibold focus:outline-none">
-              <option value="Aset|Bank|#7D39EB" class="bg-zinc-900 text-white">Bank (Aset)</option>
-              <option value="Aset|Digital|#38BDF8" class="bg-zinc-900 text-white">E-Wallet / Digital (Aset)</option>
-              <option value="Aset|Tunai|#C6FF33" class="bg-zinc-900 text-white">Cash / Tunai (Aset)</option>
-              <option value="Aset|Investasi|#A855F7" class="bg-zinc-900 text-white">Investasi (Aset)</option>
-              <option value="Aset|Piutang|#34D399" class="bg-zinc-900 text-white">Piutang / Lainnya (Aset)</option>
-              <option value="Kewajiban|Kredit|#FB7185" class="bg-zinc-900 text-white">Kartu Kredit (Kewajiban)</option>
-              <option value="Kewajiban|Pinjaman|#F43F5E" class="bg-zinc-900 text-white">Pinjaman / Cicilan (Kewajiban)</option>
-            </select>
-          </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="submit" id="btnSubmitWallet" class="flex-1 py-2.5 rounded-xl bg-vaultx-lime text-black font-extrabold text-xs prismatic-btn">
-            + Tambah Dompet
-          </button>
-          <button type="button" id="btnCancelEditWallet" onclick="resetCustomWalletForm()" class="hidden px-3.5 py-2.5 rounded-xl bg-black/10 dark:bg-white/10 text-xs font-bold">
-            Batal
-          </button>
-        </div>
-      </form>
-
-      <div class="space-y-2">
-        <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Daftar Dompet Aktif</div>
-        <div id="customWalletsList" class="space-y-2"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       MODAL 6: TAMBAH / EDIT TARGET TABUNGAN
-  ========================================================== -->
-  <div id="savingsGoalModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="glass-frosted w-full sm:max-w-md rounded-t-[2rem] sm:rounded-[2rem] p-6 shadow-2xl border border-vaultx-glow/40 space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 id="savingsGoalModalTitle" class="font-editorial text-xl font-bold">Target Tabungan Baru</h3>
-          <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Alokasikan tujuan finansial Anda secara terukur</p>
-        </div>
-        <button type="button" onclick="closeModal('savingsGoalModal')" class="w-8 h-8 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center text-sm font-bold">×</button>
-      </div>
-
-      <form onsubmit="handleSaveSavingsGoal(event)" class="space-y-3">
-        <input type="hidden" id="goalEditId" value="" />
-        <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Nama Target Tabungan</label>
-          <input id="goalNameInput" type="text" required placeholder="Contoh: Haji, Dana Darurat, Laptop Baru" class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 text-xs font-semibold focus:outline-none focus:border-vaultx-lime" />
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Nominal Target (IDR)</label>
-          <div class="relative">
-            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-xs font-bold text-vaultx-violet dark:text-vaultx-lime">Rp</span>
-            <input id="goalTargetInput" type="text" inputmode="numeric" required placeholder="0" oninput="formatCurrencyInput(this)" class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 font-mono text-sm font-bold focus:outline-none focus:border-vaultx-lime" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Dana Awal Terkumpul (Opsional)</label>
-          <div class="relative">
-            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-xs font-bold text-zinc-500">Rp</span>
-            <input id="goalCurrentInput" type="text" inputmode="numeric" placeholder="0" oninput="formatCurrencyInput(this)" class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 font-mono text-sm font-bold focus:outline-none focus:border-vaultx-lime" />
-          </div>
-        </div>
-        <button type="submit" class="w-full py-3 rounded-2xl bg-vaultx-violet text-white font-bold text-xs sm:text-sm shadow-lg hover:brightness-110 transition prismatic-btn">
-          Simpan Target Tabungan
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       MODAL 7: TAMBAH / KURANGI DANA TARGET TABUNGAN
-  ========================================================== -->
-  <div id="savingsFundModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="glass-frosted w-full sm:max-w-md rounded-t-[2rem] sm:rounded-[2rem] p-6 shadow-2xl border border-vaultx-glow/40 space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 id="savingsFundTitle" class="font-editorial text-xl font-bold">Tambah Dana Tabungan</h3>
-          <p id="savingsFundSubtitle" class="text-[11px] text-zinc-500 dark:text-zinc-400">Target: -</p>
-        </div>
-        <button type="button" onclick="closeModal('savingsFundModal')" class="w-8 h-8 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center text-sm font-bold">×</button>
-      </div>
-
-      <form onsubmit="handleAdjustSavingsFund(event)" class="space-y-3">
-        <input type="hidden" id="fundGoalId" value="" />
-        <input type="hidden" id="fundMode" value="add" />
-        <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Nominal Alokasi (IDR)</label>
-          <div class="relative">
-            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-xs font-bold text-vaultx-violet dark:text-vaultx-lime">Rp</span>
-            <input id="fundAmountInput" type="text" inputmode="numeric" required placeholder="0" oninput="formatCurrencyInput(this)" class="w-full pl-10 pr-3.5 py-3 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 font-mono text-lg font-extrabold focus:outline-none focus:border-vaultx-lime" />
-          </div>
-        </div>
-        <button type="submit" id="btnSubmitFund" class="w-full py-3 rounded-2xl bg-vaultx-lime text-black font-extrabold text-xs sm:text-sm shadow-lg transition prismatic-btn">
-          Konfirmasi Alokasi
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       MODAL 3: KONEKSI GOOGLE SHEETS APPS SCRIPT
-  ========================================================== -->
-  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="glass-frosted w-full sm:max-w-lg rounded-t-[2rem] sm:rounded-[2rem] p-6 shadow-2xl border border-vaultx-glow/40 space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 class="font-editorial text-xl font-bold">Koneksi Google Drive</h3>
-          <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Hubungkan ke URL Web App Google Apps Script</p>
+          <h3 class="font-editorial text-xl font-bold">Koneksi Google Sheets</h3>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Sinkronisasi penuh (Transaksi, Dompet, Saldo Awal &amp; Target Tabungan)</p>
         </div>
         <button type="button" onclick="closeModal('settingsModal')" class="w-8 h-8 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center text-sm font-bold">×</button>
       </div>
@@ -1309,13 +1214,63 @@ function doPost(e) {
           Belum ada URL terpasang (berjalan dalam Mode Lokal).
         </p>
 
-        <div class="flex gap-2.5 pt-1">
-          <button type="button" onclick="saveScriptUrlFromSettings()" class="flex-1 py-3 rounded-2xl bg-vaultx-lime text-black font-extrabold text-xs prismatic-btn">
-            Simpan &amp; Sync Drive
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button type="button" onclick="saveScriptUrlFromSettings()" class="flex-1 py-3 px-4 rounded-2xl bg-vaultx-lime text-black font-extrabold text-xs prismatic-btn">
+            Simpan &amp; Tarik Data
           </button>
-          <button type="button" onclick="closeModal('settingsModal')" class="px-4 py-3 rounded-2xl bg-black/10 dark:bg-white/10 text-xs font-bold">
-            Tutup
+          <button type="button" onclick="pushFullStateToGoogleSheets(true)" class="py-3 px-4 rounded-2xl bg-vaultx-violet text-white font-bold text-xs prismatic-btn">
+            Kirim Semua ke Sheet
           </button>
+        </div>
+
+        <!-- Panduan & Skrip Apps Script Siap Salin -->
+        <div class="pt-2 border-t border-black/10 dark:border-white/10 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-vaultx-violet dark:text-vaultx-lavender">Skrip Google Apps Script (v2 Full Sync)</span>
+            <button type="button" id="btnCopyAppsScript" onclick="copyAppsScriptCode()" class="px-2.5 py-1 rounded-lg bg-black/10 dark:bg-white/10 hover:bg-vaultx-lime hover:text-black text-[10px] font-bold transition">
+              Salin Kode
+            </button>
+          </div>
+          <textarea id="appsScriptCodeBox" readonly rows="5" class="w-full p-2.5 rounded-xl bg-black/80 text-vaultx-lavender font-mono text-[10px] border border-vaultx-glow/30 focus:outline-none">function doGet(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const readSheet = (name, headers) => {
+    let sh = ss.getSheetByName(name);
+    if (!sh) { sh = ss.insertSheet(name); sh.appendRow(headers); return []; }
+    const rows = sh.getDataRange().getValues();
+    if (rows.length <= 1) return [];
+    const keys = rows[0];
+    return rows.slice(1).map(r => Object.fromEntries(keys.map((k, i) => [k, r[i]])));
+  };
+  const data = {
+    transaksi: readSheet('Transaksi', ['ID Transaksi','Tanggal','Tipe','Kategori','Akun/Dompet','Akun Tujuan','Deskripsi','Nominal (IDR)']),
+    dompet: readSheet('Dompet_Neraca', ['Nama Dompet','Kelompok','Jenis','Warna','Saldo Awal (IDR)']),
+    tabungan: readSheet('Target_Tabungan', ['ID Target','Nama Target','Target (IDR)','Terkumpul (IDR)'])
+  };
+  return ContentService.createTextOutput(JSON.stringify({ status: 'success', data })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const payload = JSON.parse(e.postData.contents || '{}');
+  const writeSheet = (name, headers, rows) => {
+    let sh = ss.getSheetByName(name) || ss.insertSheet(name);
+    sh.clearContents();
+    sh.appendRow(headers);
+    if (rows && rows.length) sh.getRange(2, 1, rows.length, headers.length).setValues(rows);
+  };
+  if (payload.action === 'sync_all') {
+    writeSheet('Transaksi', ['ID Transaksi','Tanggal','Tipe','Kategori','Akun/Dompet','Akun Tujuan','Deskripsi','Nominal (IDR)'],
+      (payload.transactions || []).map(t => [t.id, t.tanggal, t.tipe, t.kategori, t.akun, t.akunTujuan || '', t.deskripsi || '', Number(t.nominal)||0]));
+    writeSheet('Dompet_Neraca', ['Nama Dompet','Kelompok','Jenis','Warna','Saldo Awal (IDR)'],
+      (payload.accounts || []).map(a => [a.name, a.group, a.badge, a.color, Number((payload.openingBalances||{})[a.name])||0]));
+    writeSheet('Target_Tabungan', ['ID Target','Nama Target','Target (IDR)','Terkumpul (IDR)'],
+      (payload.savingsGoals || []).map(g => [g.id, g.name, Number(g.target)||0, Number(g.current)||0]));
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: 'success' })).setMimeType(ContentService.MimeType.JSON);
+}</textarea>
+          <p class="text-[10px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
+            Buka Google Sheets → <strong>Ekstensi &gt; Apps Script</strong> → tempel kode di atas → klik <strong>Terapkan &gt; Deployment baru &gt; Aplikasi web</strong> (Akses: <em>Siapa saja</em>), lalu tempel URL-nya di kolom atas.
+          </p>
         </div>
       </div>
     </div>
