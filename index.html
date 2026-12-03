@@ -436,6 +436,19 @@
     <header class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-10 pt-5 sm:pt-8 pb-4 flex items-center justify-between gap-2">
       <!-- Left: VAULTX FINANCE Logo -->
       <div class="flex items-center gap-2.5 sm:gap-3 select-none min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-2xl bg-black border border-vaultx-glow/50 flex items-center justify-center shadow-[0_0_24px_rgba(124,92,255,0.45)]">
+          <svg class="w-5 h-5" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="13" stroke="#7C5CFF" stroke-width="2" />
+            <path d="M12.5 13.5L18 23.5L23.5 13.5" stroke="#E9E2FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="18" cy="12.5" r="1.8" fill="#C6FF33" />
+          </svg>
+        </div>
+        <div class="flex items-baseline gap-1.5 sm:gap-2 truncate">
+          <span class="font-editorial font-bold text-lg sm:text-xl tracking-wider dark:text-white text-zinc-950">VAULTX</span>
+          <span class="font-sans text-[10px] sm:text-xs font-medium tracking-[0.2em] sm:tracking-[0.24em] text-vaultx-violet dark:text-vaultx-lavender/80">FINANCE</span>
+        </div>
+      </div>
+
       <!-- Right: Glass Theme Toggle (Hubungkan Drive hidden on mobile <= 768px) -->
       <div class="flex items-center gap-3 sm:gap-3.5 shrink-0">
         <button type="button" onclick="toggleTheme()" id="welcomeThemeSwitch" aria-label="Ganti Tema Light / Nocturne" class="glass-theme-switch">
@@ -541,6 +554,15 @@
             <path d="M12 3v18M5 8l7-3 7 3M3 14l2-6 2 6a2.5 2.5 0 0 1-4 0zm14 0l2-6 2 6a2.5 2.5 0 0 1-4 0z" />
           </svg>
           <span>Neraca (Aset &amp; Kewajiban)</span>
+        </button>
+
+        <button type="button" onclick="switchTab('tabungan'); togglePopupSidebar(false);" data-tab="tabungan" class="nav-pill w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:bg-black/5 dark:hover:bg-white/5 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="5" />
+            <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+          </svg>
+          <span>Target Tabungan</span>
         </button>
 
         <button type="button" onclick="switchTab('transaksi'); togglePopupSidebar(false);" data-tab="transaksi" class="nav-pill w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:bg-black/5 dark:hover:bg-white/5 transition">
@@ -788,14 +810,19 @@
 
           <!-- Interactive Wallet Card Stack Fan-Out -->
           <div class="lg:col-span-4 bento-card p-5 sm:p-6 flex flex-col justify-between">
-            <div class="flex items-center justify-between mb-3">
-              <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="min-w-0">
                 <h2 class="font-editorial text-base font-bold">Dompet &amp; Aset Utama</h2>
-                <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Sentuh / arahkan kursor untuk membuka tumpukan</p>
+                <p class="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">Sentuh / arahkan kursor untuk membuka</p>
               </div>
-              <button type="button" onclick="openModal('balanceModal')" class="px-3 py-1 rounded-full text-[11px] font-bold bg-vaultx-violet/15 text-vaultx-violet dark:text-vaultx-lavender hover:bg-vaultx-violet hover:text-white transition">
-                + Saldo
-              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="openModal('walletModal')" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-black/5 dark:bg-white/10 hover:bg-vaultx-lime hover:text-black transition">
+                  + Dompet
+                </button>
+                <button type="button" onclick="openModal('balanceModal')" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-vaultx-violet/15 text-vaultx-violet dark:text-vaultx-lavender hover:bg-vaultx-violet hover:text-white transition">
+                  + Saldo
+                </button>
+              </div>
             </div>
 
             <div id="walletFanContainer" onclick="this.classList.toggle('fanned')" class="wallet-stack-container my-2">
@@ -803,87 +830,83 @@
             </div>
 
             <div class="pt-3 border-t border-black/5 dark:border-white/10 flex items-center justify-between text-xs">
-              <span class="text-zinc-500 dark:text-zinc-400">Likuiditas Segera</span>
-              <span id="walletLiquidTotal" class="font-mono font-bold">Rp 0</span>
+              <button type="button" onclick="openModal('walletModal')" class="text-zinc-500 dark:text-zinc-400 hover:text-vaultx-violet dark:hover:text-vaultx-lime font-semibold transition">
+                Kelola Semua Dompet →
+              </button>
+              <span id="walletLiquidTotal" class="font-mono font-bold text-vaultx-violet dark:text-vaultx-lime">Rp 0</span>
             </div>
           </div>
         </div>
 
-        <!-- ROW 3: 3 CHARTS (GROUPED BAR + DONUT + STACKED BAR) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-5">
-          <!-- Chart 2: Grouped Bar Chart (Pemasukan vs Pengeluaran) -->
-          <div class="xl:col-span-5 bento-card p-5 sm:p-6 flex flex-col justify-between">
+        <!-- ROW 3: BAR CHART, DONUT CHART, STACKED BAR CHART -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          <!-- Chart 2: Grouped Bar Chart -->
+          <div class="bento-card p-5 sm:p-6 flex flex-col justify-between">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <h2 class="font-editorial text-base font-bold">Arus Kas (Diagram Batang)</h2>
-                <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Perbandingan Pemasukan vs. Pengeluaran</p>
+                <h3 class="font-editorial text-base font-bold">Arus Kas Periode</h3>
+                <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Pemasukan vs Pengeluaran</p>
               </div>
-              <div class="flex items-center gap-3 text-[11px] font-semibold">
-                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-vaultx-lime inline-block"></i> Masuk</span>
-                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-vaultx-violet inline-block"></i> Keluar</span>
+              <div class="flex items-center gap-2 text-[10px] font-mono">
+                <span class="flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-vaultx-lime inline-block"></i>Masuk</span>
+                <span class="flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-vaultx-violet inline-block"></i>Keluar</span>
               </div>
             </div>
-            <div id="svgBarChart" class="w-full h-56 relative select-none"></div>
+            <div id="svgBarChart" class="w-full h-48"></div>
           </div>
 
-          <!-- Chart 3: Donut Chart (Komposisi Pengeluaran + Centered Total) -->
-          <div class="xl:col-span-3 bento-card p-5 sm:p-6 flex flex-col justify-between">
-            <div class="mb-2">
-              <h2 class="font-editorial text-base font-bold">Porsi Pengeluaran</h2>
-              <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Distribusi per kategori</p>
+          <!-- Chart 3: Donut Chart -->
+          <div class="bento-card p-5 sm:p-6 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <div>
+                <h3 class="font-editorial text-base font-bold">Porsi Pengeluaran</h3>
+                <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Distribusi kategori keluar</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-vaultx-violet/15 text-vaultx-violet dark:text-vaultx-lavender">Donat</span>
             </div>
-            <div id="svgDonutChart" class="w-full h-44 flex items-center justify-center relative select-none"></div>
+            <div id="svgDonutChart" class="w-full h-44 flex items-center justify-center"></div>
             <div id="donutLegendList" class="mt-2 space-y-1 text-[11px]"></div>
           </div>
 
-          <!-- Chart 4: Horizontal Stacked Bar Chart (Struktur Neraca: Aset vs Kewajiban) -->
-          <div class="md:col-span-2 xl:col-span-4 bento-card p-5 sm:p-6 flex flex-col justify-between">
+          <!-- Chart 4: Stacked Bar Chart (Neraca Structure) -->
+          <div class="bento-card p-5 sm:p-6 flex flex-col justify-between md:col-span-2 xl:col-span-1">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <h2 class="font-editorial text-base font-bold">Struktur Neraca (Bertumpuk)</h2>
-                <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Komposisi Aset vs. Kewajiban</p>
+                <h3 class="font-editorial text-base font-bold">Struktur Neraca</h3>
+                <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Komposisi Aset vs Kewajiban</p>
               </div>
-              <span id="stackedHealthTag" class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-vaultx-lime/20 text-vaultx-violet dark:text-vaultx-lime">0% Utang</span>
+              <span id="stackedHealthTag" class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-500">0% Utang</span>
             </div>
-            <div id="svgStackedChart" class="w-full flex-1 flex flex-col justify-center space-y-4 py-2"></div>
+            <div id="svgStackedChart" class="w-full space-y-4 my-auto"></div>
           </div>
         </div>
 
-        <!-- ROW 4: RECENT TRANSACTIONS (7 COLS) + COMPACT NERACA SNAPSHOT (5 COLS) -->
+        <!-- ROW 4: COMPACT NERACA SUMMARY + RECENT TRANSACTIONS -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- Recent Transactions Bento -->
-          <div class="lg:col-span-7 bento-card p-5 sm:p-6">
+          <div class="lg:col-span-5 bento-card p-5 sm:p-6 flex flex-col justify-between">
             <div class="flex items-center justify-between mb-4">
               <div>
-                <h2 class="font-editorial text-base font-bold">Mutasi Transaksi Terbaru</h2>
-                <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Catatan arus kas terkini</p>
+                <h3 class="font-editorial text-base font-bold">Ringkasan Neraca</h3>
+                <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Posisi Aset &amp; Kewajiban real-time</p>
               </div>
-              <button type="button" onclick="switchTab('transaksi')" class="text-xs font-bold text-vaultx-violet dark:text-vaultx-lavender hover:underline">
-                Lihat Semua ›
-              </button>
+              <button type="button" onclick="switchTab('neraca')" class="text-xs font-bold text-vaultx-violet dark:text-vaultx-lime hover:underline">Detail →</button>
             </div>
-            <div id="recentTransactionsList" class="space-y-2.5"></div>
+            <div id="compactNeracaList" class="space-y-2"></div>
+            <div class="mt-4 pt-3 border-t border-black/5 dark:border-white/10 flex items-center justify-between text-xs font-bold">
+              <span>Ekuitas / Kekayaan Bersih</span>
+              <span id="compactEquityVal" class="font-mono text-vaultx-violet dark:text-vaultx-lime">Rp 0</span>
+            </div>
           </div>
 
-          <!-- Compact Neraca Snapshot Bento -->
-          <div class="lg:col-span-5 bento-card p-5 sm:p-6 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <div>
-                  <h2 class="font-editorial text-base font-bold">Ringkasan Neraca</h2>
-                  <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Posisi Aset &amp; Kewajiban real-time</p>
-                </div>
-                <button type="button" onclick="switchTab('neraca')" class="text-xs font-bold text-vaultx-violet dark:text-vaultx-lavender hover:underline">
-                  Detail Neraca ›
-                </button>
+          <div class="lg:col-span-7 bento-card p-5 sm:p-6 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="font-editorial text-base font-bold">Mutasi Transaksi Terakhir</h3>
+                <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Catatan terbaru di buku besar</p>
               </div>
-              <div id="compactNeracaList" class="space-y-2.5"></div>
+              <button type="button" onclick="switchTab('transaksi')" class="text-xs font-bold text-vaultx-violet dark:text-vaultx-lime hover:underline">Semua →</button>
             </div>
-
-            <div class="mt-4 pt-3 border-t border-black/5 dark:border-white/10 flex items-center justify-between">
-              <span class="text-xs font-bold">Ekuitas / Kekayaan Bersih</span>
-              <span id="compactEquityVal" class="font-mono text-sm font-extrabold text-vaultx-violet dark:text-vaultx-lime">Rp 0</span>
-            </div>
+            <div id="recentTransactionsList" class="space-y-2"></div>
           </div>
         </div>
       </div>
@@ -934,168 +957,108 @@
       </div>
 
       <!-- =====================================================
-           TAB 3: BUKU BESAR TRANSAKSI
+           MODAL 3: KONEKSI GOOGLE SHEETS APPS SCRIPT
       ====================================================== -->
-      <div id="tab-transaksi" class="tab-section hidden space-y-5">
-        <div class="bento-card p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="font-editorial text-xl font-bold">Buku Besar Mutasi Transaksi</h2>
-            <p class="text-xs text-zinc-500 dark:text-zinc-400">Riwayat lengkap pemasukan, pengeluaran, dan transfer antar dompet</p>
+      <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="glass-frosted w-full sm:max-w-lg rounded-t-[2rem] sm:rounded-[2rem] p-6 shadow-2xl border border-vaultx-glow/40 space-y-4 max-h-[90vh] overflow-y-auto">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-editorial text-xl font-bold">Koneksi Google Sheets</h3>
+              <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Sinkronisasi penuh (Transaksi, Dompet, Saldo Awal &amp; Target Tabungan)</p>
+            </div>
+            <button type="button" onclick="closeModal('settingsModal')" class="w-8 h-8 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center text-sm font-bold">×</button>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="filterTipeTx" onchange="renderTransactionsTable()" class="px-3 py-2 rounded-full text-xs font-semibold bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/15">
-              <option value="ALL" class="bg-zinc-900 text-white">Semua Tipe</option>
-              <option value="Pemasukan" class="bg-zinc-900 text-white">Pemasukan</option>
-              <option value="Pengeluaran" class="bg-zinc-900 text-white">Pengeluaran</option>
-              <option value="Transfer" class="bg-zinc-900 text-white">Transfer</option>
-            </select>
-            <button type="button" onclick="openTransactionModal('Pengeluaran')" class="px-4 py-2 rounded-full bg-vaultx-lime text-black text-xs font-bold prismatic-btn">
-              + Catat Baru
-            </button>
-          </div>
-        </div>
 
-        <div class="bento-card p-4 sm:p-6 overflow-x-auto">
-          <table class="w-full text-left border-collapse min-w-[640px]">
-            <thead>
-              <tr class="border-b border-black/10 dark:border-white/10 text-[11px] font-mono uppercase text-zinc-500">
-                <th class="py-3 px-3">Tanggal</th>
-                <th class="py-3 px-3">Tipe</th>
-                <th class="py-3 px-3">Kategori</th>
-                <th class="py-3 px-3">Akun / Dompet</th>
-                <th class="py-3 px-3">Deskripsi</th>
-                <th class="py-3 px-3 text-right">Nominal</th>
-                <th class="py-3 px-3 text-center">Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="fullTransactionsBody" class="divide-y divide-black/5 dark:divide-white/5 text-xs"></tbody>
-          </table>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">URL Apps Script Web App</label>
+              <input id="settingsScriptUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-vaultx-glow/40 text-xs font-mono focus:outline-none focus:border-vaultx-lime" />
+            </div>
+
+            <p id="settingsStatusText" class="text-[11px] text-zinc-500 dark:text-zinc-400">
+              Belum ada URL terpasang (berjalan dalam Mode Lokal).
+            </p>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" onclick="saveScriptUrlFromSettings()" class="flex-1 py-3 px-4 rounded-2xl bg-vaultx-lime text-black font-extrabold text-xs prismatic-btn">
+                Simpan &amp; Tarik Data
+              </button>
+              <button type="button" onclick="pushFullStateToGoogleSheets(true)" class="py-3 px-4 rounded-2xl bg-vaultx-violet text-white font-bold text-xs prismatic-btn">
+                Kirim Semua ke Sheet
+              </button>
+            </div>
+
+            <!-- Panduan & Skrip Apps Script Siap Salin -->
+            <div class="pt-2 border-t border-black/10 dark:border-white/10 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-vaultx-violet dark:text-vaultx-lavender">Skrip Google Apps Script (v2 Full Sync)</span>
+                <button type="button" id="btnCopyAppsScript" onclick="copyAppsScriptCode()" class="px-2.5 py-1 rounded-lg bg-black/10 dark:bg-white/10 hover:bg-vaultx-lime hover:text-black text-[10px] font-bold transition">
+                  Salin Kode
+                </button>
+              </div>
+              <textarea id="appsScriptCodeBox" readonly rows="5" class="w-full p-2.5 rounded-xl bg-black/80 text-vaultx-lavender font-mono text-[10px] border border-vaultx-glow/30 focus:outline-none">function doGet(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const readSheet = (name, headers) => {
+    let sh = ss.getSheetByName(name);
+    if (!sh) { sh = ss.insertSheet(name); sh.appendRow(headers); return []; }
+    const rows = sh.getDataRange().getValues();
+    if (rows.length <= 1) return [];
+    const keys = rows[0];
+    return rows.slice(1).map(r => Object.fromEntries(keys.map((k, i) => [k, r[i]])));
+  };
+  const data = {
+    transaksi: readSheet('Transaksi', ['ID Transaksi','Tanggal','Tipe','Kategori','Akun/Dompet','Akun Tujuan','Deskripsi','Nominal (IDR)']),
+    dompet: readSheet('Dompet_Neraca', ['Nama Dompet','Kelompok','Jenis','Warna','Saldo Awal (IDR)']),
+    tabungan: readSheet('Target_Tabungan', ['ID Target','Nama Target','Target (IDR)','Terkumpul (IDR)'])
+  };
+  return ContentService.createTextOutput(JSON.stringify({ status: 'success', data })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const payload = JSON.parse(e.postData.contents || '{}');
+  const writeSheet = (name, headers, rows) => {
+    let sh = ss.getSheetByName(name) || ss.insertSheet(name);
+    sh.clearContents();
+    sh.appendRow(headers);
+    if (rows && rows.length) sh.getRange(2, 1, rows.length, headers.length).setValues(rows);
+  };
+  if (payload.action === 'sync_all') {
+    writeSheet('Transaksi', ['ID Transaksi','Tanggal','Tipe','Kategori','Akun/Dompet','Akun Tujuan','Deskripsi','Nominal (IDR)'],
+      (payload.transactions || []).map(t => [t.id, t.tanggal, t.tipe, t.kategori, t.akun, t.akunTujuan || '', t.deskripsi || '', Number(t.nominal)||0]));
+    writeSheet('Dompet_Neraca', ['Nama Dompet','Kelompok','Jenis','Warna','Saldo Awal (IDR)'],
+      (payload.accounts || []).map(a => [a.name, a.group, a.badge, a.color, Number((payload.openingBalances||{})[a.name])||0]));
+    writeSheet('Target_Tabungan', ['ID Target','Nama Target','Target (IDR)','Terkumpul (IDR)'],
+      (payload.savingsGoals || []).map(g => [g.id, g.name, Number(g.target)||0, Number(g.current)||0]));
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: 'success' })).setMimeType(ContentService.MimeType.JSON);
+}</textarea>
+              <p class="text-[10px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                Buka Google Sheets → <strong>Ekstensi &gt; Apps Script</strong> → tempel kode di atas → klik <strong>Terapkan &gt; Deployment baru &gt; Aplikasi web</strong> (Akses: <em>Siapa saja</em>), lalu tempel URL-nya di kolom atas.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
-    </div>
-  </div>
-
-  <!-- =========================================================
-       MORPHING FLOATING ACTION BUTTON (DESKTOP ONLY >= 768px)
-  ========================================================== -->
-  <div id="fabContainer" class="hidden max-md:!hidden fixed bottom-7 right-7 z-40 flex-col items-end gap-3">
-    <div class="grid grid-cols-2 gap-2.5 mb-1">
-      <button type="button" onclick="openTransactionModal('Pengeluaran')" class="fab-menu-card glass-frosted p-3.5 rounded-2xl shadow-xl text-left hover:scale-105 transition border border-rose-500/30 w-36">
-        <div class="w-7 h-7 rounded-xl bg-rose-500/20 text-rose-500 flex items-center justify-center mb-2">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14" /></svg>
-        </div>
-        <div class="text-xs font-extrabold">Pengeluaran</div>
-        <div class="text-[10px] text-zinc-500 dark:text-zinc-400">Belanja &amp; tagihan</div>
-      </button>
-
-      <button type="button" onclick="openTransactionModal('Pemasukan')" class="fab-menu-card glass-frosted p-3.5 rounded-2xl shadow-xl text-left hover:scale-105 transition border border-vaultx-lime/40 w-36">
-        <div class="w-7 h-7 rounded-xl bg-vaultx-lime text-black flex items-center justify-center mb-2">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
-        </div>
-        <div class="text-xs font-extrabold">Pemasukan</div>
-        <div class="text-[10px] text-zinc-500 dark:text-zinc-400">Gaji, proyek, hasil</div>
-      </button>
-
-      <button type="button" onclick="openTransactionModal('Transfer')" class="fab-menu-card glass-frosted p-3.5 rounded-2xl shadow-xl text-left hover:scale-105 transition border border-vaultx-glow/40 w-36">
-        <div class="w-7 h-7 rounded-xl bg-vaultx-violet text-white flex items-center justify-center mb-2">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5-5 5 5M17 14l-5 5-5-5" /></svg>
-        </div>
-        <div class="text-xs font-extrabold">Transfer</div>
-        <div class="text-[10px] text-zinc-500 dark:text-zinc-400">Pindah antar dompet</div>
-      </button>
-
-      <button type="button" onclick="openModal('balanceModal'); toggleFab(false);" class="fab-menu-card glass-frosted p-3.5 rounded-2xl shadow-xl text-left hover:scale-105 transition border border-white/20 w-36">
-        <div class="w-7 h-7 rounded-xl bg-black text-white dark:bg-white dark:text-black flex items-center justify-center mb-2">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l7-3 7 3M3 14l2-6 2 6a2.5 2.5 0 0 1-4 0zm14 0l2-6 2 6a2.5 2.5 0 0 1-4 0z" /></svg>
-        </div>
-        <div class="text-xs font-extrabold">Saldo Awal</div>
-        <div class="text-[10px] text-zinc-500 dark:text-zinc-400">Atur posisi neraca</div>
-      </button>
-    </div>
-
-    <button type="button" onclick="toggleFab()" aria-label="Catat Transaksi Cepat" class="prismatic-btn w-14 h-14 rounded-full bg-vaultx-lime text-black shadow-[0_8px_30px_rgba(198,255,51,0.45)] flex items-center justify-center border-2 border-black">
-      <svg class="fab-icon-plus w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-        <path d="M12 5v14M5 12h14" />
-      </svg>
-    </button>
-  </div>
-
-  <!-- =========================================================
-       MOBILE FLOATING LIQUID GLASS ACTION SHEET & DOCK (<= 768px)
-  ========================================================== -->
-  <div id="mobileFabSheet" class="hidden md:hidden fixed inset-x-4 z-40 pointer-events-none" style="bottom: calc(5.6rem + env(safe-area-inset-bottom, 0px));">
-    <div class="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
-      <button type="button" onclick="openTransactionModal('Pengeluaran')" class="fab-menu-card liquid-glass-dock p-3.5 rounded-2xl text-left active:scale-95 transition">
-        <div class="w-7 h-7 rounded-xl bg-rose-500/20 text-rose-500 flex items-center justify-center mb-1.5">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14" /></svg>
-        </div>
-        <div class="text-xs font-extrabold">Pengeluaran</div>
-        <div class="text-[10px] text-zinc-500 dark:text-zinc-300">Catat arus keluar</div>
-      </button>
-
-      <button type="button" onclick="openTransactionModal('Pemasukan')" class="fab-menu-card liquid-glass-dock p-3.5 rounded-2xl text-left active:scale-95 transition">
-        <div class="w-7 h-7 rounded-xl bg-vaultx-lime text-black flex items-center justify-center mb-1.5">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
-        </div>
-        <div class="text-xs font-extrabold">Pemasukan</div>
-        <div class="text-[10px] text-zinc-500 dark:text-zinc-300">Catat arus masuk</div>
-      </button>
-
-      <button type="button" onclick="openTransactionModal('Transfer')" class="fab-menu-card liquid-glass-dock p-3.5 rounded-2xl text-left active:scale-95 transition">
-        <div class="w-7 h-7 rounded-xl bg-vaultx-violet text-white flex items-center justify-center mb-1.5">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5-5 5 5M17 14l-5 5-5-5" /></svg>
-        </div>
-        <div class="text-xs font-extrabold">Transfer</div>
-        <div class="text-[10px] text-zinc-500 dark:text-zinc-300">Antar dompet</div>
-      </button>
-
-      <button type="button" onclick="openModal('balanceModal'); toggleFab(false);" class="fab-menu-card liquid-glass-dock p-3.5 rounded-2xl text-left active:scale-95 transition">
-        <div class="w-7 h-7 rounded-xl bg-black text-white dark:bg-white dark:text-black flex items-center justify-center mb-1.5">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l7-3 7 3M3 14l2-6 2 6a2.5 2.5 0 0 1-4 0zm14 0l2-6 2 6a2.5 2.5 0 0 1-4 0z" /></svg>
-        </div>
-        <div class="text-xs font-extrabold">Saldo Awal</div>
-        <div class="text-[10px] text-zinc-500 dark:text-zinc-300">Atur neraca</div>
-      </button>
-    </div>
-  </div>
-
-  <!-- iOS 26/27 Liquid Glass Pill Bar + Separate Floating Lime (+) Action Button -->
-  <nav id="mobileBottomNav" class="hidden md:hidden fixed inset-x-3 mobile-safe-dock z-40">
-    <div class="max-w-md mx-auto flex items-center gap-2">
-      <!-- Left: Liquid Glass 4-Tab Pill Track -->
-      <div id="mobileDockTrack" class="liquid-glass-dock relative flex-1 min-w-0 rounded-full px-1 py-1.5 flex items-center justify-between">
-        <!-- Sliding Refractive Glass Pill Highlight -->
-        <div id="iosNavLens" class="ios-nav-lens" style="width: 25%; transform: translateX(0px);"></div>
-
-        <button type="button" onclick="switchTab('overview'); toggleFab(false);" data-mob-tab="overview" data-mob-idx="0" class="mob-nav-btn relative z-10 flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-sky-500 dark:text-vaultx-lime font-bold text-[9.5px] leading-tight transition">
+      <!-- =========================================================
+           MODAL 4: RESET KE BLANK STATE (Rp 0) & SIMULASI DEMO OPSIONAL
+      ========================================================== -->
+        <button type="button" onclick="switchTab('tabungan'); toggleFab(false);" data-mob-tab="tabungan" data-mob-idx="2" class="mob-nav-btn relative z-10 flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-zinc-700 dark:text-zinc-300 font-semibold text-[9.5px] leading-tight transition">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" />
-            <rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" />
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="4.5" />
+            <circle cx="12" cy="12" r="1.2" fill="currentColor" />
           </svg>
-          <span class="truncate max-w-full">Nocturne</span>
+          <span class="truncate max-w-full">Tabungan</span>
         </button>
 
-        <button type="button" onclick="switchTab('neraca'); toggleFab(false);" data-mob-tab="neraca" data-mob-idx="1" class="mob-nav-btn relative z-10 flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-zinc-700 dark:text-zinc-300 font-semibold text-[9.5px] leading-tight transition">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3v18M5 8l7-3 7 3M3 14l2-6 2 6a2.5 2.5 0 0 1-4 0zm14 0l2-6 2 6a2.5 2.5 0 0 1-4 0z" />
-          </svg>
-          <span class="truncate max-w-full">Neraca</span>
-        </button>
-
-        <button type="button" onclick="switchTab('transaksi'); toggleFab(false);" data-mob-tab="transaksi" data-mob-idx="2" class="mob-nav-btn relative z-10 flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-zinc-700 dark:text-zinc-300 font-semibold text-[9.5px] leading-tight transition">
+        <button type="button" onclick="switchTab('transaksi'); toggleFab(false);" data-mob-tab="transaksi" data-mob-idx="3" class="mob-nav-btn relative z-10 flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-zinc-700 dark:text-zinc-300 font-semibold text-[9.5px] leading-tight transition">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M7 10l5-5 5 5M17 14l-5 5-5-5" />
           </svg>
           <span class="truncate max-w-full">Transaksi</span>
-        </button>
-
-        <button type="button" onclick="toggleFab(false); openModal('settingsModal');" data-mob-idx="3" class="mob-nav-btn relative z-10 flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-zinc-700 dark:text-zinc-300 font-semibold text-[9.5px] leading-tight transition">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="7" />
-            <path d="M20 20l-3.5-3.5" />
-          </svg>
-          <span class="truncate max-w-full">Drive</span>
         </button>
       </div>
 
@@ -1143,25 +1106,12 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Akun / Dompet</label>
-            <select id="txAkun" class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 text-xs font-semibold focus:outline-none">
-              <option value="Rekening Bank Utama" class="bg-zinc-900 text-white">Rekening Bank Utama</option>
-              <option value="Kas Tunai" class="bg-zinc-900 text-white">Kas Tunai</option>
-              <option value="E-Wallet" class="bg-zinc-900 text-white">E-Wallet</option>
-              <option value="Aset Investasi" class="bg-zinc-900 text-white">Aset Investasi</option>
-              <option value="Piutang" class="bg-zinc-900 text-white">Piutang</option>
-              <option value="Kartu Kredit" class="bg-zinc-900 text-white">Kartu Kredit</option>
-              <option value="Cicilan / Pinjaman" class="bg-zinc-900 text-white">Cicilan / Pinjaman</option>
-            </select>
+            <select id="txAkun" class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 text-xs font-semibold focus:outline-none"></select>
           </div>
 
           <div id="txAkunTujuanWrapper" class="hidden">
             <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Dompet Tujuan</label>
-            <select id="txAkunTujuan" class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 text-xs font-semibold focus:outline-none">
-              <option value="E-Wallet" class="bg-zinc-900 text-white">E-Wallet</option>
-              <option value="Kas Tunai" class="bg-zinc-900 text-white">Kas Tunai</option>
-              <option value="Rekening Bank Utama" class="bg-zinc-900 text-white">Rekening Bank Utama</option>
-              <option value="Aset Investasi" class="bg-zinc-900 text-white">Aset Investasi</option>
-            </select>
+            <select id="txAkunTujuan" class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 text-xs font-semibold focus:outline-none"></select>
           </div>
 
           <div id="txKategoriWrapper">
@@ -1196,15 +1146,140 @@
       <div class="flex items-center justify-between">
         <div>
           <h3 class="font-editorial text-xl font-bold">Saldo Awal Neraca</h3>
-          <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Default kosong (Rp 0). Isi saldo awal tiap pos di bawah.</p>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Default kosong (Rp 0). Isi saldo awal tiap dompet/pos.</p>
         </div>
-        <button type="button" onclick="closeModal('balanceModal')" class="w-8 h-8 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center text-sm font-bold">×</button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeModal('balanceModal'); openModal('walletModal');" class="px-3 py-1.5 rounded-full bg-vaultx-violet/20 text-vaultx-violet dark:text-vaultx-lavender text-[11px] font-bold">
+            + Dompet
+          </button>
+          <button type="button" onclick="closeModal('balanceModal')" class="w-8 h-8 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center text-sm font-bold">×</button>
+        </div>
       </div>
 
       <form id="openingBalanceForm" onsubmit="handleSaveOpeningBalances(event)" class="space-y-3">
         <div id="openingBalanceFields" class="space-y-2.5"></div>
         <button type="submit" class="w-full py-3 rounded-2xl bg-vaultx-violet text-white font-bold text-xs sm:text-sm shadow-lg hover:brightness-110 transition prismatic-btn">
           Simpan Posisi Saldo Awal
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 5: KELOLA & TAMBAH DOMPET KUSTOM
+  ========================================================== -->
+  <div id="walletModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="glass-frosted w-full sm:max-w-lg rounded-t-[2rem] sm:rounded-[2rem] p-6 shadow-2xl border border-vaultx-glow/40 space-y-4 max-h-[90vh] overflow-y-auto overflow-x-hidden">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-editorial text-xl font-bold">Kelola &amp; Tambah Dompet</h3>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Tambah Bank A/B, E-Wallet A/B, Cash, atau pos kustom lainnya</p>
+        </div>
+        <button type="button" onclick="closeModal('walletModal')" class="w-8 h-8 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center text-sm font-bold">×</button>
+      </div>
+
+      <form id="customWalletForm" onsubmit="handleSaveCustomWallet(event)" class="p-3.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 space-y-3">
+        <input type="hidden" id="editWalletOriginalName" value="" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Nama Dompet Kustom</label>
+            <input id="customWalletName" type="text" required placeholder="Contoh: Bank BCA / GoPay" class="w-full px-3 py-2 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 text-xs font-semibold focus:outline-none focus:border-vaultx-lime" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Jenis &amp; Kelompok</label>
+            <select id="customWalletType" class="w-full px-3 py-2 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 text-xs font-semibold focus:outline-none">
+              <option value="Aset|Bank|#7D39EB" class="bg-zinc-900 text-white">Bank (Aset)</option>
+              <option value="Aset|Digital|#38BDF8" class="bg-zinc-900 text-white">E-Wallet / Digital (Aset)</option>
+              <option value="Aset|Tunai|#C6FF33" class="bg-zinc-900 text-white">Cash / Tunai (Aset)</option>
+              <option value="Aset|Investasi|#A855F7" class="bg-zinc-900 text-white">Investasi (Aset)</option>
+              <option value="Aset|Piutang|#34D399" class="bg-zinc-900 text-white">Piutang / Lainnya (Aset)</option>
+              <option value="Kewajiban|Kredit|#FB7185" class="bg-zinc-900 text-white">Kartu Kredit (Kewajiban)</option>
+              <option value="Kewajiban|Pinjaman|#F43F5E" class="bg-zinc-900 text-white">Pinjaman / Cicilan (Kewajiban)</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="submit" id="btnSubmitWallet" class="flex-1 py-2.5 rounded-xl bg-vaultx-lime text-black font-extrabold text-xs prismatic-btn">
+            + Tambah Dompet
+          </button>
+          <button type="button" id="btnCancelEditWallet" onclick="resetCustomWalletForm()" class="hidden px-3.5 py-2.5 rounded-xl bg-black/10 dark:bg-white/10 text-xs font-bold">
+            Batal
+          </button>
+        </div>
+      </form>
+
+      <div class="space-y-2">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Daftar Dompet Aktif</div>
+        <div id="customWalletsList" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 6: TAMBAH / EDIT TARGET TABUNGAN
+  ========================================================== -->
+  <div id="savingsGoalModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="glass-frosted w-full sm:max-w-md rounded-t-[2rem] sm:rounded-[2rem] p-6 shadow-2xl border border-vaultx-glow/40 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="savingsGoalModalTitle" class="font-editorial text-xl font-bold">Target Tabungan Baru</h3>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Alokasikan tujuan finansial Anda secara terukur</p>
+        </div>
+        <button type="button" onclick="closeModal('savingsGoalModal')" class="w-8 h-8 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center text-sm font-bold">×</button>
+      </div>
+
+      <form onsubmit="handleSaveSavingsGoal(event)" class="space-y-3">
+        <input type="hidden" id="goalEditId" value="" />
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Nama Target Tabungan</label>
+          <input id="goalNameInput" type="text" required placeholder="Contoh: Haji, Dana Darurat, Laptop Baru" class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 text-xs font-semibold focus:outline-none focus:border-vaultx-lime" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Nominal Target (IDR)</label>
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-xs font-bold text-vaultx-violet dark:text-vaultx-lime">Rp</span>
+            <input id="goalTargetInput" type="text" inputmode="numeric" required placeholder="0" oninput="formatCurrencyInput(this)" class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 font-mono text-sm font-bold focus:outline-none focus:border-vaultx-lime" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Dana Awal Terkumpul (Opsional)</label>
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-xs font-bold text-zinc-500">Rp</span>
+            <input id="goalCurrentInput" type="text" inputmode="numeric" placeholder="0" oninput="formatCurrencyInput(this)" class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 font-mono text-sm font-bold focus:outline-none focus:border-vaultx-lime" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-vaultx-violet text-white font-bold text-xs sm:text-sm shadow-lg hover:brightness-110 transition prismatic-btn">
+          Simpan Target Tabungan
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 7: TAMBAH / KURANGI DANA TARGET TABUNGAN
+  ========================================================== -->
+  <div id="savingsFundModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="glass-frosted w-full sm:max-w-md rounded-t-[2rem] sm:rounded-[2rem] p-6 shadow-2xl border border-vaultx-glow/40 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="savingsFundTitle" class="font-editorial text-xl font-bold">Tambah Dana Tabungan</h3>
+          <p id="savingsFundSubtitle" class="text-[11px] text-zinc-500 dark:text-zinc-400">Target: -</p>
+        </div>
+        <button type="button" onclick="closeModal('savingsFundModal')" class="w-8 h-8 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center text-sm font-bold">×</button>
+      </div>
+
+      <form onsubmit="handleAdjustSavingsFund(event)" class="space-y-3">
+        <input type="hidden" id="fundGoalId" value="" />
+        <input type="hidden" id="fundMode" value="add" />
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Nominal Alokasi (IDR)</label>
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-xs font-bold text-vaultx-violet dark:text-vaultx-lime">Rp</span>
+            <input id="fundAmountInput" type="text" inputmode="numeric" required placeholder="0" oninput="formatCurrencyInput(this)" class="w-full pl-10 pr-3.5 py-3 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 font-mono text-lg font-extrabold focus:outline-none focus:border-vaultx-lime" />
+          </div>
+        </div>
+        <button type="submit" id="btnSubmitFund" class="w-full py-3 rounded-2xl bg-vaultx-lime text-black font-extrabold text-xs sm:text-sm shadow-lg transition prismatic-btn">
+          Konfirmasi Alokasi
         </button>
       </form>
     </div>
@@ -1274,16 +1349,18 @@
   ========================================================== -->
   <script>
     // ---------------------------------------------------------
-    // 1. SAFE STORAGE & DEFAULT BLANK STATE (Rp 0)
+    // 1. SAFE STORAGE & BLANK STATE INITIALIZATION (Rp 0)
     // ---------------------------------------------------------
-    const STORAGE_KEY = 'vaultx_finance_nocturne_v1';
-    let memoryFallbackStorage = {};
+    const STORAGE_KEY = 'vaultx_nocturne_finance_v1';
+    const memoryFallbackStorage = {};
 
     function safeGetStorage(key) {
       try {
         return window.localStorage.getItem(key);
       } catch (e) {
-        return memoryFallbackStorage[key] || null;
+        return Object.prototype.hasOwnProperty.call(memoryFallbackStorage, key)
+          ? memoryFallbackStorage[key]
+          : null;
       }
     }
 
@@ -1295,15 +1372,21 @@
       }
     }
 
-    const ACCOUNTS_CONFIG = [
-      { name: 'Rekening Bank Utama', group: 'Aset', badge: 'Bank', color: '#7D39EB' },
-      { name: 'Kas Tunai', group: 'Aset', badge: 'Tunai', color: '#C6FF33' },
-      { name: 'E-Wallet', group: 'Aset', badge: 'Digital', color: '#38BDF8' },
-      { name: 'Aset Investasi', group: 'Aset', badge: 'Investasi', color: '#A855F7' },
-      { name: 'Piutang', group: 'Aset', badge: 'Piutang', color: '#34D399' },
-      { name: 'Kartu Kredit', group: 'Kewajiban', badge: 'Kredit', color: '#FB7185' },
-      { name: 'Cicilan / Pinjaman', group: 'Kewajiban', badge: 'Pinjaman', color: '#F43F5E' }
+    const DEFAULT_ACCOUNTS = [
+      { name: 'Rekening Bank Utama', group: 'Aset', badge: 'Bank', color: '#7D39EB', isDefault: true },
+      { name: 'Kas Tunai', group: 'Aset', badge: 'Tunai', color: '#C6FF33', isDefault: true },
+      { name: 'E-Wallet', group: 'Aset', badge: 'Digital', color: '#38BDF8', isDefault: true },
+      { name: 'Aset Investasi', group: 'Aset', badge: 'Investasi', color: '#A855F7', isDefault: true },
+      { name: 'Piutang', group: 'Aset', badge: 'Piutang', color: '#34D399', isDefault: true },
+      { name: 'Kartu Kredit', group: 'Kewajiban', badge: 'Kredit', color: '#FB7185', isDefault: true },
+      { name: 'Cicilan / Pinjaman', group: 'Kewajiban', badge: 'Pinjaman', color: '#F43F5E', isDefault: true }
     ];
+
+    function getAllAccounts() {
+      return Array.isArray(state.accounts) && state.accounts.length > 0
+        ? state.accounts
+        : DEFAULT_ACCOUNTS.map(a => ({ ...a }));
+    }
 
     const CATEGORIES_BY_TYPE = {
       Pengeluaran: [
@@ -1327,15 +1410,18 @@
     };
 
     function createBlankState() {
+      const accounts = DEFAULT_ACCOUNTS.map(a => ({ ...a }));
       const openingBalances = {};
-      ACCOUNTS_CONFIG.forEach(acc => {
+      accounts.forEach(acc => {
         openingBalances[acc.name] = 0;
       });
       return {
         theme: 'dark',
         scriptUrl: '',
+        accounts,
         openingBalances,
-        transactions: []
+        transactions: [],
+        savingsGoals: []
       };
     }
 
@@ -1349,14 +1435,19 @@
         if (parsed && typeof parsed === 'object') {
           state.theme = parsed.theme === 'light' ? 'light' : 'dark';
           state.scriptUrl = typeof parsed.scriptUrl === 'string' ? parsed.scriptUrl : '';
-          if (parsed.openingBalances && typeof parsed.openingBalances === 'object') {
-            ACCOUNTS_CONFIG.forEach(acc => {
-              state.openingBalances[acc.name] = Number(parsed.openingBalances[acc.name]) || 0;
-            });
-          }
+          state.accounts = Array.isArray(parsed.accounts) && parsed.accounts.length > 0
+            ? parsed.accounts
+            : DEFAULT_ACCOUNTS.map(a => ({ ...a }));
+          state.openingBalances = {};
+          state.accounts.forEach(acc => {
+            state.openingBalances[acc.name] = parsed.openingBalances
+              ? (Number(parsed.openingBalances[acc.name]) || 0)
+              : 0;
+          });
           if (Array.isArray(parsed.transactions)) {
             state.transactions = parsed.transactions;
           }
+          state.savingsGoals = Array.isArray(parsed.savingsGoals) ? parsed.savingsGoals : [];
         }
       } catch (e) {
         state = createBlankState();
@@ -1387,6 +1478,7 @@
       }
 
       populateCategoryDropdown('Pengeluaran');
+      populateAccountDropdowns();
       setDefaultTxDate();
       renderAll();
 
@@ -1394,7 +1486,7 @@
         if (e.key === 'Escape') {
           togglePopupSidebar(false);
           toggleFab(false);
-          ['transactionModal', 'balanceModal', 'settingsModal', 'resetModal'].forEach(closeModal);
+          ['transactionModal', 'balanceModal', 'walletModal', 'savingsGoalModal', 'savingsFundModal', 'settingsModal', 'resetModal'].forEach(closeModal);
         }
       });
 
@@ -1526,7 +1618,7 @@
           : 'nav-pill w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:bg-black/5 dark:hover:bg-white/5 transition';
       });
 
-      const tabToIdx = { overview: 0, neraca: 1, transaksi: 2 };
+      const tabToIdx = { overview: 0, neraca: 1, tabungan: 2, transaksi: 3 };
       document.querySelectorAll('.mob-nav-btn[data-mob-tab]').forEach(btn => {
         const isTarget = btn.getAttribute('data-mob-tab') === tabName;
         btn.className = isTarget
@@ -1562,6 +1654,10 @@
       const el = document.getElementById(id);
       if (!el) return;
       if (id === 'balanceModal') renderOpeningBalanceInputs();
+      if (id === 'walletModal') {
+        resetCustomWalletForm();
+        renderCustomWalletsList();
+      }
       el.classList.remove('hidden');
     }
 
@@ -1572,6 +1668,7 @@
 
     function openTransactionModal(type = 'Pengeluaran') {
       toggleFab(false);
+      populateAccountDropdowns();
       setTxType(type);
       setDefaultTxDate();
       openModal('transactionModal');
@@ -1582,32 +1679,53 @@
     }
 
     function setTxType(type) {
-      const hidden = document.getElementById('txTipe');
-      if (hidden) hidden.value = type;
-
-      const btns = {
-        Pengeluaran: { el: document.getElementById('btnTypePengeluaran'), active: 'py-2 rounded-xl text-xs font-bold transition bg-rose-500 text-white' },
-        Pemasukan: { el: document.getElementById('btnTypePemasukan'), active: 'py-2 rounded-xl text-xs font-bold transition bg-vaultx-lime text-black' },
-        Transfer: { el: document.getElementById('btnTypeTransfer'), active: 'py-2 rounded-xl text-xs font-bold transition bg-vaultx-violet text-white' }
+      document.getElementById('txTipe').value = type;
+      const btnMap = {
+        Pengeluaran: { id: 'btnTypePengeluaran', active: 'py-2 rounded-xl text-xs font-bold transition bg-rose-500 text-white' },
+        Pemasukan: { id: 'btnTypePemasukan', active: 'py-2 rounded-xl text-xs font-bold transition bg-vaultx-lime text-black' },
+        Transfer: { id: 'btnTypeTransfer', active: 'py-2 rounded-xl text-xs font-bold transition bg-vaultx-violet text-white' }
       };
 
-      Object.keys(btns).forEach(k => {
-        if (!btns[k].el) return;
-        btns[k].el.className = k === type
-          ? btns[k].active
-          : 'py-2 rounded-xl text-xs font-bold transition text-zinc-500';
+      Object.entries(btnMap).forEach(([key, cfg]) => {
+        const el = document.getElementById(cfg.id);
+        if (!el) return;
+        el.className = key === type
+          ? cfg.active
+          : 'py-2 rounded-xl text-xs font-bold transition text-zinc-500 hover:text-zinc-800 dark:hover:text-white';
       });
 
+      const isTransfer = type === 'Transfer';
       const tujuanWrap = document.getElementById('txAkunTujuanWrapper');
       const katWrap = document.getElementById('txKategoriWrapper');
-      if (tujuanWrap && katWrap) {
-        if (type === 'Transfer') {
-          tujuanWrap.classList.remove('hidden');
-          katWrap.classList.add('hidden');
-        } else {
-          tujuanWrap.classList.add('hidden');
-          katWrap.classList.remove('hidden');
-          populateCategoryDropdown(type);
+      if (tujuanWrap) tujuanWrap.classList.toggle('hidden', !isTransfer);
+      if (katWrap) katWrap.classList.toggle('hidden', isTransfer);
+
+      if (!isTransfer) {
+        populateCategoryDropdown(type);
+      }
+    }
+
+    function populateAccountDropdowns() {
+      const accounts = getAllAccounts();
+      const txAkun = document.getElementById('txAkun');
+      const txAkunTujuan = document.getElementById('txAkunTujuan');
+      const prevAkun = txAkun ? txAkun.value : '';
+      const prevTujuan = txAkunTujuan ? txAkunTujuan.value : '';
+
+      const optionsHtml = accounts.map(acc =>
+        `<option value="${acc.name}" class="bg-zinc-900 text-white">${acc.name} (${acc.badge})</option>`
+      ).join('');
+
+      if (txAkun) {
+        txAkun.innerHTML = optionsHtml;
+        if (prevAkun && accounts.some(a => a.name === prevAkun)) txAkun.value = prevAkun;
+      }
+      if (txAkunTujuan) {
+        txAkunTujuan.innerHTML = optionsHtml;
+        if (prevTujuan && accounts.some(a => a.name === prevTujuan)) {
+          txAkunTujuan.value = prevTujuan;
+        } else if (accounts.length > 1) {
+          txAkunTujuan.value = accounts[1].name;
         }
       }
     }
@@ -1668,7 +1786,7 @@
       showIslandToast(`Tersimpan: ${tipe} ${formatIDR(nominal)}`);
 
       if (state.scriptUrl) {
-        pushTransactionToGoogleSheets(newTx);
+        pushFullStateToGoogleSheets(false);
       }
     }
 
@@ -1677,20 +1795,21 @@
       saveStateToStorage();
       renderAll();
       showIslandToast('Transaksi dihapus');
+      if (state.scriptUrl) pushFullStateToGoogleSheets(false);
     }
 
     function renderOpeningBalanceInputs() {
       const box = document.getElementById('openingBalanceFields');
       if (!box) return;
-      box.innerHTML = ACCOUNTS_CONFIG.map(acc => {
+      box.innerHTML = getAllAccounts().map(acc => {
         const val = Number(state.openingBalances[acc.name]) || 0;
         return `
           <div class="flex items-center justify-between gap-3 p-2.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04]">
-            <div>
-              <div class="text-xs font-bold">${acc.name}</div>
-              <div class="text-[10px] font-mono ${acc.group === 'Aset' ? 'text-emerald-500' : 'text-rose-500'}">${acc.group}</div>
+            <div class="min-w-0">
+              <div class="text-xs font-bold truncate">${acc.name}</div>
+              <div class="text-[10px] font-mono ${acc.group === 'Aset' ? 'text-emerald-500' : 'text-rose-500'}">${acc.group} • ${acc.badge}</div>
             </div>
-            <div class="relative w-40">
+            <div class="relative w-40 shrink-0">
               <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[11px] font-mono text-zinc-500">Rp</span>
               <input type="text" inputmode="numeric" data-acc-balance="${acc.name}" value="${val > 0 ? val.toLocaleString('id-ID') : ''}" placeholder="0" oninput="formatCurrencyInput(this)"
                 class="w-full pl-8 pr-3 py-2 rounded-xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/15 text-right font-mono text-xs font-bold focus:outline-none focus:border-vaultx-lime" />
@@ -1710,13 +1829,307 @@
       closeModal('balanceModal');
       renderAll();
       showIslandToast('Saldo awal neraca diperbarui');
+      if (state.scriptUrl) pushFullStateToGoogleSheets(false);
+    }
+
+    // ---------------------------------------------------------
+    // 6. CUSTOM WALLET / ACCOUNT MANAGEMENT
+    // ---------------------------------------------------------
+    function resetCustomWalletForm() {
+      const orig = document.getElementById('editWalletOriginalName');
+      const nameInp = document.getElementById('customWalletName');
+      const typeSel = document.getElementById('customWalletType');
+      const submitBtn = document.getElementById('btnSubmitWallet');
+      const cancelBtn = document.getElementById('btnCancelEditWallet');
+      if (orig) orig.value = '';
+      if (nameInp) nameInp.value = '';
+      if (typeSel) typeSel.selectedIndex = 0;
+      if (submitBtn) submitBtn.textContent = '+ Tambah Dompet';
+      if (cancelBtn) cancelBtn.classList.add('hidden');
+    }
+
+    function startEditCustomWallet(name) {
+      const acc = getAllAccounts().find(a => a.name === name);
+      if (!acc) return;
+      document.getElementById('editWalletOriginalName').value = acc.name;
+      document.getElementById('customWalletName').value = acc.name;
+      const typeVal = `${acc.group}|${acc.badge}|${acc.color}`;
+      const sel = document.getElementById('customWalletType');
+      if (sel) {
+        const matched = Array.from(sel.options).find(o => o.value === typeVal);
+        if (matched) sel.value = typeVal;
+      }
+      document.getElementById('btnSubmitWallet').textContent = 'Simpan Perubahan';
+      document.getElementById('btnCancelEditWallet').classList.remove('hidden');
+    }
+
+    function handleSaveCustomWallet(e) {
+      e.preventDefault();
+      const origName = document.getElementById('editWalletOriginalName').value.trim();
+      const newName = document.getElementById('customWalletName').value.trim();
+      const [group, badge, color] = document.getElementById('customWalletType').value.split('|');
+      if (!newName) return;
+
+      const accounts = getAllAccounts();
+      const duplicate = accounts.some(a => a.name.toLowerCase() === newName.toLowerCase() && a.name !== origName);
+      if (duplicate) {
+        showIslandToast('Nama dompet sudah digunakan');
+        return;
+      }
+
+      if (origName) {
+        const target = accounts.find(a => a.name === origName);
+        if (target) {
+          const oldBal = Number(state.openingBalances[origName]) || 0;
+          delete state.openingBalances[origName];
+          target.name = newName;
+          target.group = group;
+          target.badge = badge;
+          target.color = color;
+          state.openingBalances[newName] = oldBal;
+          state.transactions.forEach(tx => {
+            if (tx.akun === origName) tx.akun = newName;
+            if (tx.akunTujuan === origName) tx.akunTujuan = newName;
+          });
+        }
+        showIslandToast(`Dompet diperbarui: ${newName}`);
+      } else {
+        accounts.push({ name: newName, group, badge, color, isDefault: false });
+        state.openingBalances[newName] = 0;
+        showIslandToast(`Dompet ditambahkan: ${newName}`);
+      }
+
+      state.accounts = accounts;
+      saveStateToStorage();
+      resetCustomWalletForm();
+      populateAccountDropdowns();
+      renderCustomWalletsList();
+      renderAll();
+      if (state.scriptUrl) pushFullStateToGoogleSheets(false);
+    }
+
+    function deleteCustomWallet(name) {
+      const accounts = getAllAccounts();
+      if (accounts.length <= 1) {
+        showIslandToast('Minimal harus ada 1 dompet aktif');
+        return;
+      }
+      state.accounts = accounts.filter(a => a.name !== name);
+      delete state.openingBalances[name];
+      saveStateToStorage();
+      populateAccountDropdowns();
+      renderCustomWalletsList();
+      renderAll();
+      showIslandToast(`Dompet dihapus: ${name}`);
+      if (state.scriptUrl) pushFullStateToGoogleSheets(false);
+    }
+
+    function renderCustomWalletsList() {
+      const list = document.getElementById('customWalletsList');
+      if (!list) return;
+      const metrics = computeFinancialMetrics();
+      list.innerHTML = getAllAccounts().map(acc => {
+        const bal = metrics.balances[acc.name] || 0;
+        return `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-black/[0.025] dark:bg-white/[0.03] border border-black/5 dark:border-white/10">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${acc.color}"></span>
+                <span class="text-xs font-bold truncate">${acc.name}</span>
+              </div>
+              <div class="text-[10px] font-mono text-zinc-500 mt-0.5">${acc.badge} • ${acc.group} • <strong class="text-zinc-800 dark:text-zinc-200">${formatIDR(bal)}</strong></div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="startEditCustomWallet('${acc.name.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-vaultx-violet hover:text-white text-[10px] font-bold transition">
+                Edit
+              </button>
+              <button type="button" onclick="deleteCustomWallet('${acc.name.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-500 hover:bg-rose-500 hover:text-white text-[10px] font-bold transition">
+                Hapus
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 7. TARGET TABUNGAN (SAVINGS GOALS ALLOCATION)
+    // ---------------------------------------------------------
+    function openSavingsGoalModal(goalId = '') {
+      const idInp = document.getElementById('goalEditId');
+      const nameInp = document.getElementById('goalNameInput');
+      const targetInp = document.getElementById('goalTargetInput');
+      const currInp = document.getElementById('goalCurrentInput');
+      const titleEl = document.getElementById('savingsGoalModalTitle');
+
+      if (goalId) {
+        const goal = (state.savingsGoals || []).find(g => g.id === goalId);
+        if (!goal) return;
+        idInp.value = goal.id;
+        nameInp.value = goal.name;
+        targetInp.value = goal.target > 0 ? goal.target.toLocaleString('id-ID') : '';
+        currInp.value = goal.current > 0 ? goal.current.toLocaleString('id-ID') : '';
+        if (titleEl) titleEl.textContent = 'Edit Target Tabungan';
+      } else {
+        idInp.value = '';
+        nameInp.value = '';
+        targetInp.value = '';
+        currInp.value = '';
+        if (titleEl) titleEl.textContent = 'Target Tabungan Baru';
+      }
+      openModal('savingsGoalModal');
+    }
+
+    function handleSaveSavingsGoal(e) {
+      e.preventDefault();
+      const id = document.getElementById('goalEditId').value;
+      const name = document.getElementById('goalNameInput').value.trim();
+      const target = parseFormattedNumber(document.getElementById('goalTargetInput').value);
+      const current = parseFormattedNumber(document.getElementById('goalCurrentInput').value);
+      if (!name || target <= 0) return;
+
+      if (!Array.isArray(state.savingsGoals)) state.savingsGoals = [];
+      if (id) {
+        const goal = state.savingsGoals.find(g => g.id === id);
+        if (goal) {
+          goal.name = name;
+          goal.target = target;
+          goal.current = current;
+        }
+        showIslandToast(`Target diperbarui: ${name}`);
+      } else {
+        state.savingsGoals.push({
+          id: 'GOAL-' + Date.now(),
+          name,
+          target,
+          current
+        });
+        showIslandToast(`Target dibuat: ${name}`);
+      }
+
+      saveStateToStorage();
+      closeModal('savingsGoalModal');
+      renderSavingsGoals();
+      if (state.scriptUrl) pushFullStateToGoogleSheets(false);
+    }
+
+    function openSavingsFundModal(goalId, mode) {
+      const goal = (state.savingsGoals || []).find(g => g.id === goalId);
+      if (!goal) return;
+      document.getElementById('fundGoalId').value = goal.id;
+      document.getElementById('fundMode').value = mode;
+      document.getElementById('fundAmountInput').value = '';
+      document.getElementById('savingsFundTitle').textContent = mode === 'add' ? 'Tambah Dana Tabungan' : 'Kurangi Dana Tabungan';
+      document.getElementById('savingsFundSubtitle').textContent = `${goal.name} • Terkumpul ${formatIDR(goal.current)}`;
+
+      const btn = document.getElementById('btnSubmitFund');
+      btn.className = mode === 'add'
+        ? 'w-full py-3 rounded-2xl bg-vaultx-lime text-black font-extrabold text-xs sm:text-sm shadow-lg transition prismatic-btn'
+        : 'w-full py-3 rounded-2xl bg-rose-500 text-white font-extrabold text-xs sm:text-sm shadow-lg transition prismatic-btn';
+      btn.textContent = mode === 'add' ? '+ Tambah Dana' : '- Kurangi Dana';
+
+      openModal('savingsFundModal');
+      setTimeout(() => document.getElementById('fundAmountInput')?.focus(), 60);
+    }
+
+    function handleAdjustSavingsFund(e) {
+      e.preventDefault();
+      const goalId = document.getElementById('fundGoalId').value;
+      const mode = document.getElementById('fundMode').value;
+      const amt = parseFormattedNumber(document.getElementById('fundAmountInput').value);
+      if (amt <= 0) return;
+
+      const goal = (state.savingsGoals || []).find(g => g.id === goalId);
+      if (!goal) return;
+
+      if (mode === 'add') {
+        goal.current = (Number(goal.current) || 0) + amt;
+        showIslandToast(`+${formatIDR(amt)} ke ${goal.name}`);
+      } else {
+        goal.current = Math.max(0, (Number(goal.current) || 0) - amt);
+        showIslandToast(`-${formatIDR(amt)} dari ${goal.name}`);
+      }
+
+      saveStateToStorage();
+      closeModal('savingsFundModal');
+      renderSavingsGoals();
+      if (state.scriptUrl) pushFullStateToGoogleSheets(false);
+    }
+
+    function deleteSavingsGoal(goalId) {
+      state.savingsGoals = (state.savingsGoals || []).filter(g => g.id !== goalId);
+      saveStateToStorage();
+      renderSavingsGoals();
+      showIslandToast('Target tabungan dihapus');
+      if (state.scriptUrl) pushFullStateToGoogleSheets(false);
+    }
+
+    function renderSavingsGoals() {
+      const grid = document.getElementById('savingsGoalsGrid');
+      if (!grid) return;
+      const goals = state.savingsGoals || [];
+
+      if (goals.length === 0) {
+        grid.innerHTML = `
+          <div class="md:col-span-2 bento-card p-8 border-dashed text-center space-y-3">
+            <div class="text-sm font-bold">Belum ada target tabungan</div>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 max-w-md mx-auto">
+              Buat target tabungan seperti Haji, Dana Darurat, atau Pembelian Aset untuk memantau progres alokasi dana Anda.
+            </p>
+            <button type="button" onclick="openSavingsGoalModal()" class="px-5 py-2.5 rounded-full bg-vaultx-lime text-black text-xs font-extrabold prismatic-btn">
+              + Target tabungan pertama
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = goals.map(g => {
+        const current = Number(g.current) || 0;
+        const target = Math.max(1, Number(g.target) || 1);
+        const pct = Math.min(100, Math.round((current / target) * 100));
+        return `
+          <div class="bento-card p-5 sm:p-6 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-editorial text-lg font-bold truncate">${g.name}</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold ${pct >= 100 ? 'bg-vaultx-lime text-black' : 'bg-vaultx-violet/15 text-vaultx-violet dark:text-vaultx-lavender'}">${pct}%</span>
+              </div>
+              <div class="font-constantia text-2xl sm:text-3xl font-bold mt-2">${formatIDR(current)}</div>
+              <div class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 font-mono">
+                Target ${formatIDR(g.target)} • ${pct}%
+              </div>
+            </div>
+
+            <div class="w-full h-2.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-vaultx-violet to-vaultx-lime transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button type="button" onclick="openSavingsFundModal('${g.id}', 'add')" class="px-3.5 py-1.5 rounded-xl bg-vaultx-violet text-white text-xs font-bold hover:brightness-110 transition prismatic-btn">
+                Tambah dana
+              </button>
+              <button type="button" onclick="openSavingsFundModal('${g.id}', 'sub')" class="px-3.5 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs font-bold transition">
+                Kurangi
+              </button>
+              <button type="button" onclick="openSavingsGoalModal('${g.id}')" class="px-3.5 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs font-bold transition">
+                Edit
+              </button>
+              <button type="button" onclick="deleteSavingsGoal('${g.id}')" class="px-3.5 py-1.5 rounded-xl bg-rose-500 text-white text-xs font-bold hover:brightness-110 transition">
+                Hapus
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function resetToBlankState() {
-      ACCOUNTS_CONFIG.forEach(acc => {
+      getAllAccounts().forEach(acc => {
         state.openingBalances[acc.name] = 0;
       });
       state.transactions = [];
+      state.savingsGoals = [];
       saveStateToStorage();
       closeModal('resetModal');
       renderAll();
@@ -1746,15 +2159,31 @@
     }
 
     // ---------------------------------------------------------
-    // 9. GOOGLE APPS SCRIPT TWO-WAY SYNC
+    // 9. GOOGLE APPS SCRIPT TWO-WAY FULL SYNC (SHEETS)
     // ---------------------------------------------------------
+    function copyAppsScriptCode() {
+      const box = document.getElementById('appsScriptCodeBox');
+      const btn = document.getElementById('btnCopyAppsScript');
+      if (!box) return;
+      box.select();
+      box.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        if (btn) btn.textContent = 'Tersalin!';
+        showIslandToast('Kode Apps Script tersalin ke clipboard');
+        setTimeout(() => { if (btn) btn.textContent = 'Salin Kode'; }, 2000);
+      } catch (e) {
+        showIslandToast('Silakan salin kode secara manual');
+      }
+    }
+
     function saveScriptUrlFromSettings() {
       const url = document.getElementById('settingsScriptUrlInput').value.trim();
       state.scriptUrl = url;
       saveStateToStorage();
       closeModal('settingsModal');
       if (url) {
-        updateSyncIndicators('connected', 'Menghubungkan ke Drive...');
+        updateSyncIndicators('connected', 'Menghubungkan ke Sheets...');
         syncFromGoogleSheets();
       } else {
         updateSyncIndicators('local', 'Mode Lokal • URL Kosong');
@@ -1777,25 +2206,26 @@
       showIslandToast(text);
     }
 
-    async function pushTransactionToGoogleSheets(tx) {
-      if (!state.scriptUrl) return;
+    async function pushFullStateToGoogleSheets(notify = false) {
+      if (!state.scriptUrl) {
+        if (notify) openModal('settingsModal');
+        return;
+      }
+      if (notify) showIslandToast('Mengirim seluruh data ke Sheets...');
       try {
         await fetch(state.scriptUrl, {
           method: 'POST',
           mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            action: 'add_transaksi',
-            id: tx.id,
-            tanggal: tx.tanggal,
-            tipe: tx.tipe,
-            kategori: tx.kategori,
-            akun: tx.akun,
-            deskripsi: tx.deskripsi,
-            nominal: tx.nominal
+            action: 'sync_all',
+            accounts: getAllAccounts(),
+            openingBalances: state.openingBalances,
+            transactions: state.transactions,
+            savingsGoals: state.savingsGoals || []
           })
         });
-        showIslandToast('Terkirim ke Google Sheets');
+        showIslandToast('Tersinkron ke Google Sheets');
       } catch (err) {
         showIslandToast('Tersimpan Lokal (Offline)');
       }
@@ -1806,26 +2236,55 @@
         openModal('settingsModal');
         return;
       }
-      showIslandToast('Menyinkronkan Google Drive...');
+      showIslandToast('Menarik data dari Google Sheets...');
       try {
-        const res = await fetch(state.scriptUrl + '?action=all');
+        const res = await fetch(state.scriptUrl + '?action=all&t=' + Date.now());
         const json = await res.json();
-        if (json && json.status === 'success' && json.data && Array.isArray(json.data.transaksi)) {
-          state.transactions = json.data.transaksi.map((row, idx) => ({
-            id: row['ID Transaksi'] || 'SHEET-' + idx,
-            tanggal: String(row['Tanggal'] || '').slice(0, 10) || new Date().toISOString().slice(0, 10),
-            tipe: row['Tipe'] || 'Pengeluaran',
-            kategori: row['Kategori'] || 'Lainnya',
-            akun: row['Akun/Dompet'] || 'Rekening Bank Utama',
-            deskripsi: row['Deskripsi'] || '',
-            nominal: Number(row['Nominal (IDR)']) || 0
-          }));
+        if (json && json.status === 'success' && json.data) {
+          if (Array.isArray(json.data.dompet) && json.data.dompet.length > 0) {
+            state.accounts = json.data.dompet.map(row => ({
+              name: String(row['Nama Dompet'] || 'Akun'),
+              group: row['Kelompok'] === 'Kewajiban' ? 'Kewajiban' : 'Aset',
+              badge: String(row['Jenis'] || 'Bank'),
+              color: String(row['Warna'] || '#7D39EB'),
+              isDefault: false
+            }));
+            state.openingBalances = {};
+            json.data.dompet.forEach(row => {
+              const nm = String(row['Nama Dompet'] || 'Akun');
+              state.openingBalances[nm] = Number(row['Saldo Awal (IDR)']) || 0;
+            });
+          }
+
+          if (Array.isArray(json.data.transaksi)) {
+            state.transactions = json.data.transaksi.map((row, idx) => ({
+              id: row['ID Transaksi'] || 'SHEET-' + idx,
+              tanggal: String(row['Tanggal'] || '').slice(0, 10) || new Date().toISOString().slice(0, 10),
+              tipe: row['Tipe'] || 'Pengeluaran',
+              kategori: row['Kategori'] || 'Lainnya',
+              akun: row['Akun/Dompet'] || (state.accounts[0]?.name || 'Rekening Bank Utama'),
+              akunTujuan: row['Akun Tujuan'] || '',
+              deskripsi: row['Deskripsi'] || '',
+              nominal: Number(row['Nominal (IDR)']) || 0
+            }));
+          }
+
+          if (Array.isArray(json.data.tabungan)) {
+            state.savingsGoals = json.data.tabungan.map((row, idx) => ({
+              id: row['ID Target'] || 'GOAL-SHEET-' + idx,
+              name: String(row['Nama Target'] || 'Target'),
+              target: Number(row['Target (IDR)']) || 0,
+              current: Number(row['Terkumpul (IDR)']) || 0
+            }));
+          }
+
           saveStateToStorage();
+          populateAccountDropdowns();
           renderAll();
-          showIslandToast('Sinkronisasi Drive Berhasil');
+          showIslandToast('Sinkronisasi Google Sheets Berhasil');
         }
       } catch (err) {
-        showIslandToast('Gagal tarik data Drive (cek izin Web App)');
+        showIslandToast('Gagal tarik data Sheets (cek izin Web App)');
       }
     }
 
@@ -1872,15 +2331,16 @@
     }
 
     function computeFinancialMetrics() {
+      const accounts = getAllAccounts();
       const balances = {};
-      ACCOUNTS_CONFIG.forEach(acc => {
+      accounts.forEach(acc => {
         balances[acc.name] = Number(state.openingBalances[acc.name]) || 0;
       });
 
       state.transactions.forEach(tx => {
         const amt = Number(tx.nominal) || 0;
         const isLiability = (accName) => {
-          const cfg = ACCOUNTS_CONFIG.find(a => a.name === accName);
+          const cfg = accounts.find(a => a.name === accName);
           return cfg && cfg.group === 'Kewajiban';
         };
 
@@ -1904,7 +2364,7 @@
 
       let totalAssets = 0;
       let totalLiabilities = 0;
-      ACCOUNTS_CONFIG.forEach(acc => {
+      accounts.forEach(acc => {
         const b = balances[acc.name] || 0;
         if (acc.group === 'Aset') totalAssets += b;
         else totalLiabilities += b;
@@ -1952,6 +2412,7 @@
       renderRecentTransactions(metrics);
       renderNeracaViews(metrics);
       renderTransactionsTable();
+      renderSavingsGoals();
     }
 
     function renderKPIs(m) {
@@ -1989,7 +2450,8 @@
     function renderWalletStack(m) {
       const container = document.getElementById('walletFanContainer');
       if (!container) return;
-      const assetAccounts = ACCOUNTS_CONFIG.filter(a => a.group === 'Aset').slice(0, 4);
+      const accounts = getAllAccounts();
+      const assetAccounts = accounts.filter(a => a.group === 'Aset').slice(0, 4);
       const gradients = [
         'bg-zinc-900 text-white border border-white/15',
         'bg-gradient-to-r from-[#1e1b2e] to-[#2e1065] text-white border border-vaultx-glow/40',
@@ -2000,17 +2462,19 @@
       container.innerHTML = assetAccounts.map((acc, idx) => {
         const bal = m.balances[acc.name] || 0;
         return `
-          <div data-idx="${idx}" class="wallet-stack-item ${gradients[idx]} shadow-lg flex items-center justify-between">
-            <div>
+          <div data-idx="${idx}" class="wallet-stack-item ${gradients[idx]} shadow-lg flex items-center justify-between gap-2">
+            <div class="min-w-0">
               <div class="text-[10px] font-mono uppercase tracking-wider opacity-75">${acc.badge}</div>
-              <div class="text-xs font-extrabold mt-0.5">${acc.name}</div>
+              <div class="text-xs font-extrabold mt-0.5 truncate">${acc.name}</div>
             </div>
-            <div class="font-mono text-xs sm:text-sm font-extrabold">${formatIDR(bal)}</div>
+            <div class="font-mono text-xs sm:text-sm font-extrabold shrink-0">${formatIDR(bal)}</div>
           </div>
         `;
       }).join('');
 
-      const liquid = (m.balances['Rekening Bank Utama'] || 0) + (m.balances['Kas Tunai'] || 0) + (m.balances['E-Wallet'] || 0);
+      const liquid = accounts
+        .filter(a => a.group === 'Aset' && ['Bank', 'Tunai', 'Digital'].includes(a.badge))
+        .reduce((sum, a) => sum + (m.balances[a.name] || 0), 0);
       const liqEl = document.getElementById('walletLiquidTotal');
       if (liqEl) liqEl.textContent = formatIDR(liquid);
     }
@@ -2209,7 +2673,7 @@
       const debtPct = gross > 0 ? 100 - assetPct : 0;
       if (tag) tag.textContent = `${debtPct}% Utang`;
 
-      const assetItems = ACCOUNTS_CONFIG.filter(a => a.group === 'Aset');
+      const assetItems = getAllAccounts().filter(a => a.group === 'Aset');
       const assetSegments = assetItems.map(acc => {
         const v = Math.max(0, m.balances[acc.name] || 0);
         const w = m.totalAssets > 0 ? (v / m.totalAssets) * 100 : (100 / assetItems.length);
@@ -2278,17 +2742,18 @@
     }
 
     function renderNeracaViews(m) {
+      const accounts = getAllAccounts();
       const compact = document.getElementById('compactNeracaList');
       if (compact) {
-        compact.innerHTML = ACCOUNTS_CONFIG.slice(0, 5).map(acc => {
+        compact.innerHTML = accounts.slice(0, 5).map(acc => {
           const val = m.balances[acc.name] || 0;
           return `
             <div class="flex items-center justify-between text-xs py-1.5 border-b border-black/5 dark:border-white/5 last:border-0">
-              <span class="flex items-center gap-2 font-medium">
-                <i class="w-2 h-2 rounded-full inline-block" style="background:${acc.color}"></i>
-                ${acc.name}
+              <span class="flex items-center gap-2 font-medium truncate">
+                <i class="w-2 h-2 rounded-full inline-block shrink-0" style="background:${acc.color}"></i>
+                <span class="truncate">${acc.name}</span>
               </span>
-              <span class="font-mono font-bold">${formatIDR(val)}</span>
+              <span class="font-mono font-bold shrink-0">${formatIDR(val)}</span>
             </div>
           `;
         }).join('');
@@ -2302,7 +2767,7 @@
 
       const assetsTable = document.getElementById('neracaAssetsTable');
       if (assetsTable) {
-        assetsTable.innerHTML = ACCOUNTS_CONFIG.filter(a => a.group === 'Aset').map(acc => `
+        assetsTable.innerHTML = accounts.filter(a => a.group === 'Aset').map(acc => `
           <div class="flex items-center justify-between p-3 rounded-2xl bg-black/[0.025] dark:bg-white/[0.03]">
             <div>
               <div class="text-xs font-bold">${acc.name}</div>
@@ -2315,7 +2780,7 @@
 
       const liabTable = document.getElementById('neracaLiabilitiesTable');
       if (liabTable) {
-        liabTable.innerHTML = ACCOUNTS_CONFIG.filter(a => a.group === 'Kewajiban').map(acc => `
+        liabTable.innerHTML = accounts.filter(a => a.group === 'Kewajiban').map(acc => `
           <div class="flex items-center justify-between p-3 rounded-2xl bg-black/[0.025] dark:bg-white/[0.03]">
             <div>
               <div class="text-xs font-bold">${acc.name}</div>
