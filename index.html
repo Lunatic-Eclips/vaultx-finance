@@ -1475,7 +1475,19 @@
               Salin Kode
             </button>
           </div>
-          <textarea id="appsScriptCodeBox" readonly rows="5" class="w-full p-2.5 rounded-xl bg-black/80 text-vaultx-lavender font-mono text-[10px] border border-vaultx-glow/30 focus:outline-none">function doGet(e) {
+          <textarea id="appsScriptCodeBox" readonly rows="5" class="w-full p-2.5 rounded-xl bg-black/80 text-vaultx-lavender font-mono text-[10px] border border-vaultx-glow/30 focus:outline-none">function setupSheets() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ensure = (name, headers) => {
+    let sh = ss.getSheetByName(name);
+    if (!sh) { sh = ss.insertSheet(name); sh.appendRow(headers); }
+  };
+  ensure('Transaksi', ['ID Transaksi','Tanggal','Tipe','Kategori','Akun/Dompet','Akun Tujuan','Deskripsi','Nominal (IDR)']);
+  ensure('Dompet_Neraca', ['Nama Dompet','Kelompok','Jenis','Warna','Saldo Awal (IDR)']);
+  ensure('Target_Tabungan', ['ID Target','Nama Target','Target (IDR)','Terkumpul (IDR)']);
+  Logger.log('Semua tab sheet VAULTX FINANCE siap digunakan!');
+}
+
+function doGet(e) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const readSheet = (name, headers) => {
     let sh = ss.getSheetByName(name);
@@ -1513,7 +1525,7 @@ function doPost(e) {
   return ContentService.createTextOutput(JSON.stringify({ status: 'success' })).setMimeType(ContentService.MimeType.JSON);
 }</textarea>
           <p class="text-[10px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
-            Buka Google Sheets → <strong>Ekstensi &gt; Apps Script</strong> → tempel kode di atas → klik <strong>Terapkan &gt; Deployment baru &gt; Aplikasi web</strong> (Akses: <em>Siapa saja</em>), lalu tempel URL-nya di kolom atas.
+            <strong>Cara Pasang:</strong> Tempel kode di atas → pilih fungsi <code class="text-vaultx-lime">setupSheets</code> di toolbar atas → klik <strong>Run</strong> (untuk otorisasi &amp; buat 3 tab otomatis) → klik <strong>Terapkan &gt; Deployment baru &gt; Aplikasi web</strong> (Akses: <em>Siapa saja</em>), lalu salin URL Web App ke kolom atas.
           </p>
         </div>
       </div>
